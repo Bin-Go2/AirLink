@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<title>AirLink RF8 · 双探头选型试算</title>
+<style>
+:root{--paper:#f1f5f9;--panel:#fff;--ink:#132f49;--mute:#4a637b;--line:#d8e3ea;--teal:#007769;--blue:#215eb2;--wash:#e7f5f3;--soft:#ebf2fc;--amber:#964610;--warn:#fff4e6;--alert:#a22e25;--alertbg:#fbeeea;--mast:#102b45;--dim:#aec0ce}
+@media(prefers-color-scheme:dark){:root{--paper:#0c1c2c;--panel:#132b40;--ink:#e5f0ff;--mute:#b4c6d9;--line:#33506b;--teal:#64e5cb;--blue:#91bffc;--wash:#173e42;--soft:#1f3857;--amber:#ffd195;--warn:#483421;--alert:#ffaea1;--alertbg:#452b2c;--mast:#081827;--dim:#678097;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--mast);color:white}
+header>div,main{max-width:1230px;margin:auto;padding:21px 28px}
+.brand,.line,.pick,.ctrl{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.12em;color:#bfdaed}.brand strong{font-size:14px;color:#75e8d3}
+h1{font-size:clamp(21px,3.5vw,29px);margin:14px 0 4px;line-height:1.4;letter-spacing:.035em}
+header p{color:#c7dbeb}
+p{margin:4px 0}h2{margin:0;font-size:17px}h3{font-size:14px;margin:9px 0 2px}
+.pick{justify-content:flex-start;margin:0 0 16px}.pick>span{margin-right:6px;color:var(--mute)}
+button,select{background:var(--panel);font:inherit;color:var(--ink);border:1px solid var(--dim);border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
+button:hover,button[aria-pressed=true]{border-color:var(--teal);background:var(--wash);color:var(--teal)}
+button[aria-pressed=true]{box-shadow:inset 0 -2px var(--teal);font-weight:600}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(245px,300px) minmax(0,1fr);gap:16px;align-items:start}
+article,aside,section,details{background:var(--panel);border:1px solid var(--line);border-radius:11px;min-width:0;padding:18px 20px}
+section,details{margin:16px 0 0}aside h2{margin-bottom:15px}
+.control{margin:0 0 14px}label{font-weight:500}.ctrl output{color:var(--blue);font-weight:650}
+input[type=range]{display:block;width:100%;margin:5px 0 1px;accent-color:var(--blue);min-height:20px;cursor:pointer}
+.small,small,footer{font-size:12.5px;color:var(--mute)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+select{display:block;max-width:100%;width:100%;margin-top:5px;padding:6px 7px}
+legend{font-weight:600}#setting{font-size:13px;color:var(--blue)}#status{font-weight:650;border-radius:5px;padding:3px 8px}
+.tone{color:var(--teal);background:var(--wash)}.hold{color:var(--amber);background:var(--warn)}.fail{color:var(--alert);background:var(--alertbg)}
+#explain{border-left:3px solid;padding:9px 12px;margin:12px 0 2px}
+#graph{margin-top:10px;min-width:0}canvas{display:block;width:100%;height:248px;touch-action:pan-y;cursor:crosshair}
+.key{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;color:var(--mute);font-size:12px}
+.key>span{display:inline-flex;align-items:center;gap:5px}
+.key i{display:inline-block;width:18px;height:10px;background:var(--wash);border-block:1.6px solid var(--teal)}
+.key i.truth{height:1px;background:none;border-top:2px dashed var(--blue);border-bottom:none}
+.key i.sel{width:2px;height:12px;background:var(--amber);border:0}
+.key i.pass{background:var(--teal);border:none;height:6px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:13px}
+td,th{padding:8px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-weight:500;color:var(--mute);font-size:12.5px}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:600}tbody tr:last-child td{border:0}
+td.em{color:var(--teal);font-weight:600}
+#upgrade tr:first-child td{background:var(--soft)}
+#setting,#tot{margin:6px 0}
+.sir{font-weight:650;font-size:15px;color:var(--blue);margin:5px 0 2px}
+summary{cursor:pointer;font-weight:600}footer{margin-top:13px}
+@media(max-width:865px){header>div,main{padding:16px}.layout{grid-template-columns:1fr}#controls{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}article,aside,section,details{padding:15px 16px}.control{margin-bottom:12px}aside hr{margin:8px 0}.pick button{flex:1 0 auto}canvas{height:232px}}
+@media(max-width:530px){header>div,main{padding:14px 11px}body{font-size:13.5px}.key{font-size:11.5px;gap:5px 12px}.pick>span{display:none}.pick{gap:6px}button{padding:6px 8px}.pick button{font-size:13px;flex:1 1 42%}article,aside,section,details{padding:12px}.ctrl{display:block}.ctrl output{display:block}.small{font-size:12px}#controls{column-gap:13px}td,th{font-size:12px;padding:8px 2px}.layout{gap:11px}section,details{margin-top:11px}td:first-child,th:first-child{max-width:78px}.unit{display:none}#results td:first-child{width:19%}#results td:nth-child(3){width:42%}#upgrade td:last-child{width:41%}}
+@media(pointer:coarse){button,select{min-height:44px}input[type=range]{min-height:36px}}
+@media print{header{background:#fff;color:#132f49}.brand strong,header p,.brand{color:#234562}.pick button[aria-pressed=false],button#download{display:none}section,article,details{break-inside:avoid}body{background:#fff}.layout{grid-template-columns:250px minmax(0,1fr)}#controls{display:block}}
+
+#airlink-sites{display:flex;align-items:center;justify-content:space-between;
+padding:0 max(14px,3%);background:#0c2339;color:white;gap:8px;
+font:13px/1.4 system-ui,"Noto Sans CJK SC",sans-serif;border-bottom:1px solid #34536e}
+#airlink-sites a{color:#e0effb;text-decoration:none;padding:9px 0}
+#airlink-sites a:first-child{color:#84e9d6;font-weight:650}
+#airlink-sites a:hover{text-decoration:underline}
+#airlink-sites a:focus-visible{outline:2px solid #ffbd6b}
+@media print{#airlink-sites{display:none}}
+</style>
+</head>
+<body><div id="airlink-sites" role="navigation" aria-label="在线实验室"><a href="../">← 空链首页</a><a href="../measure/docs/Guide.pdf" target="_blank" rel="noopener noreferrer">使用手册 ↗</a></div>
+<header><div>
+<div class="brand"><strong>◩ AIRLINK　/　RF8</strong><span>固定台架　·　纯合成试算</span></div>
+<h1>双探头能把干扰 I 量到多弱？</h1>
+<p>把设定的信号和干扰合成两个功率读数，再检查哪些 S、I 组合也能解释它们。所有数值都是假设，未连接 DJI 设备。</p>
+</div></header>
+<main>
+<div class="pick" id="cases"><span>比较四种情况</span><button data-case="0">手册基准</button><button data-case="1">弱干扰</button><button data-case="2">方向太接近</button><button data-case="3">位置改变</button></div>
+<div class="layout">
+<aside>
+<h2>测量条件</h2>
+<div id="controls"></div>
+<label for="drift">让实际通路偏离标定</label>
+<select id="drift"><option value="0">比例保持不变</option><option value="6">Y 接收到的 S 额外增加 6 dB</option><option value="-3">Y 接收到的 I 额外减小 3 dB</option></select>
+<hr>
+<p class="small">两个总功率读数的有效范围暂设为 −58 至 −1 dBm，取自 AD8318 在 5.8 GHz 的典型连续波响应，仅用来演示量程限制。两路的 N 各设 ±2 dB，主端与辅助端独立变化。</p>
+</aside>
+<article>
+<div class="line"><h2>读数允许的干扰范围</h2><span id="status"></span></div>
+<div id="setting"></div>
+<div id="graph"><canvas id="plot" role="img" aria-label="不同信干比下的干扰可行区间"></canvas></div>
+<div class="key"><span><i class="truth"></i>设定的 I</span><span><i></i>可行范围</span><span><i class="sel"></i>选中位置</span><span><i class="pass"></i>两项宽度均通过</span></div>
+<div class="control">
+<div class="line sir"><label for="sir">S − I</label><output for="sir" id="sirValue"></output></div>
+<input type="range" min="-15" max="40" step="0.25" value="6" id="sir">
+</div>
+<div id="tot" class="small"></div>
+<table id="results"><thead><tr><th>分量</th><th>设定值</th><th>可能范围<span class="unit">（dBm）</span></th><th>宽度</th></tr></thead><tbody></tbody></table>
+<div id="explain" aria-live="polite"></div>
+<p class="small">功率单位为 dBm，宽度单位为 dB。图下沿的斜线表示 I 可低至零功率。宽度通过只描述这组方程，不能代替独立混合验证。</p>
+</article></div>
+<section>
+<div class="line"><h2>如果只改一个条件</h2><button id="download">导出当前 221 个试算点</button></div>
+<p class="small">在当前 S 和 N 下，以 0.25 dB 步长扫描 S − I。表中统计同时满足假设量程、最小方向差和两项宽度门槛的区段。采用当前失配设置。</p>
+<table id="upgrade"><thead><tr><th>对照</th><th>通过点数</th><th>通过但漏掉真值</th><th>通过区段的 S − I（dB）</th></tr></thead><tbody></tbody></table>
+</section>
+<details><summary>试算方法与边界</summary>
+<h3>需要两个独立的观测方向</h3>
+<p>这里已假设排除了遥控器自身发射 U。在毫瓦域，主路 M = S + I + Nₘ，辅助路 Y = aS + bI + Nᵧ。设 b 的标称值为 1，a 的分贝值为所选抑制量的负数。两条比例各有误差界。已知 S 与 I 只用来生成观测和查错。选择失配时，实际通路会改变，反演仍使用原来的标定。</p>
+<h3>为什么可能只有上限</h3>
+<p>先按各自误差扣除噪声得到 X = M − Nₘ 和 Z = Y − Nᵧ 的范围。非负 S 和 I 必须满足 X 的下界 ≤ S + I ≤ X 的上界，且 a 的下界乘 S 加 b 的下界乘 I 不超过 Z 的上界，a 的上界乘 S 加 b 的上界乘 I 不小于 Z 的下界。枚举边界交点即可求两个量的极值。如果某个量允许取零，换成 dBm 就没有有限下限。</p>
+<h3>为什么量程合格还可能无法使用</h3>
+<p>两个模拟读数都必须在假定的量程内。扣除两项比例误差后的方向差至少为 6 dB，每个分量的区间总宽度至多 6 dB，名义解须在区间内。这些是本项目的工程筛选条件。二者都不保证实际比例在标定界内。环境中多个干扰源相对强度改变，也会让 b 变化。</p>
+<p>本页使用同一参考面，忽略滤波和线缆插损、模拟非线性、压缩、时变与多径。实际 2.4 或 5.8 GHz 均须逐路重测有效电平范围、通带及噪声，随后检查现场适用性、独立留出样本和方向状态。数值不能解释为接收机内部功率、真实 SINR 或预测准确率。</p>
+</details>
+<footer>AirLink RF8 1.0　·　离线设计试算　·　分离推导见手册第 16 至 18 页　·　AD8318 数据表见资料 R07</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const params=[
+  ['s','主端的 S',-75,-25,1,-38,'dBm'],
+  ['n','每路 N 的中心值',-105,-60,1,-95,'dBm'],
+  ['g','Y 对 S 的抑制',0,30,1,15,'dB'],
+  ['r','a 和 b 各自误差',.1,4,.05,1,'dB'],
+  ['u','每路读数误差',.1,2,.05,.5,'dB']
+];
+const dec=(x,k=2)=>Number.isFinite(x)?x.toFixed(k).replace('-','−'):'—';
+const pm=x=>x>0?'+'+dec(x):dec(x),pow=d=>10**(.1*d),db=v=>v>0?10*Math.log10(v):null;
+const names={range:'量程外',rank:'方向差不足',incompatible:'相互矛盾',one_sided:'仅有单边界',wide:'区间过宽',conditional:'条件通过',nominal_outside:'中心解超界'};
+for(const [id,label,min,max,step,value] of params) {
+  const box=document.createElement('div');box.className='control';
+  box.innerHTML='<div class="ctrl"><label for="'+id+'">'+label+'</label><output for="'+id+'" id="'+id+'Value"></output></div><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">';
+  $('controls').appendChild(box);
+}
+function config(){
+  return Object.fromEntries([...params.map(a=>a[0]),'drift','sir'].map(key=>[key,Number($(key).value)]));
+}
+
+function at(p,d) {
+  const {s,n,g,u,r,drift}=p;
+  const i=s-d, noise=pow(n);
+  const m=pow(s)+pow(i)+noise;
+  const y=pow(s-g+Math.max(0,drift))+pow(i+Math.min(0,drift))+noise;
+  const z={s,i,d,m:db(m),y:db(y),pass:false,miss:false};
+  if(Math.min(z.m,z.y)<-58||Math.max(z.m,z.y)>-1)return {...z,state:'range'};
+  if(g-2*r<6-1e-8)return {...z,state:'rank'};
+  const a=pow(-g),t=pow(r),h=pow(u);
+  const xl=Math.max(0,m/h-pow(n+2)),xh=m*h-pow(n-2);
+  const zl=Math.max(0,y/h-pow(n+2)),zh=y*h-pow(n-2);
+  const k=Math.max(xh,zh,1e-35);
+  const rows=[[-1,0,0],[0,-1,0],[-1,-1,-xl/k],[1,1,xh/k],[a/t,1/t,zh/k],[-a*t,-t,-zl/k]];
+  let sl=Infinity,il=Infinity,sh=-Infinity,ih=-Infinity;
+  for(let j=0;j<rows.length;j++) {
+    const [b,c,v]=rows[j];
+    for(let q=0;q<j;q++) {
+      const [e,f,w]=rows[q],det=b*f-e*c;
+      if(Math.abs(det)<1e-14)continue;
+      let S=(v*f-w*c)/det,I=(b*w-e*v)/det;
+      if(rows.some(([l,m,h])=>l*S+m*I>h+2e-12*Math.max(1,Math.abs(h))))continue;
+      S=S<1e-12?0:S*k;I=I<1e-12?0:I*k;
+      sl=Math.min(sl,S);sh=Math.max(sh,S);il=Math.min(il,I);ih=Math.max(ih,I);
+    }
+  }
+  if(!Number.isFinite(sl))return {...z,state:'incompatible'};
+  const sc=(m-y)/(1-a),ic=(y-noise-a*(m-noise))/(1-a);
+  const sw=sl>0?db(sh)-db(sl):null,iw=il>0?db(ih)-db(il):null;
+  const state=sl<=0||il<=0?'one_sided':sw>6||iw>6?'wide':sc<sl||sc>sh||ic<il||ic>ih?'nominal_outside':'conditional';
+  const pass=state==='conditional';
+  const miss=pow(s)<sl*(1-1e-9)||pow(s)>sh*(1+1e-9)||pow(i)<il*(1-1e-9)||pow(i)>ih*(1+1e-9);
+  return {...z,sl:db(sl),sh:db(sh),il:db(il),ih:db(ih),sw,iw,miss,pass,state};
+}
+function series(p) {return Array.from({length:221},(_,j)=>at(p,j/4-15))}
+function groups(rows,pred){
+  const runs=[];
+  for(let i=0;i<rows.length;i++){
+    if(!pred(rows[i]))continue;
+    const lo=i;
+    while(i+1<rows.length&&pred(rows[i+1]))i++;
+    runs.push([lo,i]);
+  }
+  return runs;
+}
+function summarize(p){
+  const variants=[['当前条件',{}],['读数误差减半',{u:p.u/2}],['抑制增加 6 dB',{g:p.g+6}],['比例误差减半',{r:p.r/2}]];
+  const dest=$('upgrade').tBodies[0];dest.replaceChildren();
+  for(const [name,o] of variants){
+    const a=series({...p,...o}),good=a.filter(q=>q.pass);
+    const span=groups(a,t=>t.pass).map(([j,k])=>j===k?dec(a[j].d):dec(a[j].d)+' 至 '+dec(a[k].d)).join(' / ');
+    const row=dest.insertRow();
+    for(const text of [name,good.length,good.filter(q=>q.miss).length,span||'无']){
+      const cell=row.insertCell();cell.textContent=String(text);
+    }
+  }
+}
+function fill(p,z){
+  $('sirValue').textContent=pm(z.d)+' dB';
+  $('setting').textContent='误差扣除后的方向差 '+dec(p.g-2*p.r)+' dB　·　门槛 6 dB';
+  $('tot').textContent='模拟读数　M '+dec(z.m)+' dBm　　Y '+dec(z.y)+' dBm';
+  const body=$('results').tBodies[0];body.replaceChildren();
+  for(const a of ['s','i']){
+    const v=z[a],l=z[a+'l'],h=z[a+'h'],w=z[a+'w'];
+    const cell=body.insertRow();
+    const range=h===undefined?'—':h===null?'仅零功率':l===null?'≤ '+dec(h):dec(l)+' 至 '+dec(h);
+    for(const text of [a.toUpperCase(),dec(v),range,w===null?'无界':dec(w)]) cell.insertCell().textContent=text;
+    if(a==='i')cell.cells[2].className='em';
+  }
+  let messages={
+    conditional:'两项区间宽度均不超过 6 dB。仍需独立参考确认比例、方向和混合精度，实机才可给出条件估计。',
+    one_sided:z.il===null?'I 的下限可到零。即使有两路读数，也无法排除没有可辨干扰的情况。':'S 的下限可到零。此时不能把混合功率归为目标信号。',
+    wide:'至少一项的可行区间宽于 6 dB。保留区间，检查表中哪项调整对当前假设更有效。',
+    rank:'Y 与 M 对两个成分的区分能力不足。先检查两条传递比例能否稳定拉开。',
+    range:'至少一个总功率读数跑出了假定量程。检查通带损耗和接收链灵敏度，无法从这两个读数试算。',
+    incompatible:'没有一组非负 S、I 能解释这两个读数。请检查位置是否改变或误差是否低估。',
+    nominal_outside:'中心解在可行范围之外。当前条件下不保留点值。'
+  };
+  const mismatch=p.drift!==0;
+  const warn=mismatch||z.miss;
+  const state=warn?'fail':z.pass?'tone':'hold';
+  $('status').textContent=z.pass&&z.miss?'通过却漏掉真值':names[z.state];
+  $('status').className=state;
+  $('explain').className=state;
+  $('explain').textContent=z.miss?'设定的真值落在范围之外。辅助路实际接收比例已改变，旧标定给出了错误边界。即使宽度通过也应停止使用。':
+  (mismatch?'已模拟位置改变，先重做标定。':'')+messages[z.state];
+}
+let allRows=[],frame=0,box=null;
+function draw(){
+  const cv=$('plot'),c=cv.getContext('2d'),colors=getComputedStyle(document.documentElement);
+  const col=k=>colors.getPropertyValue('--'+k).trim();
+  const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);c.scale(dpr,dpr);
+  const p=config(),j0=Math.round((p.sir+15)*4);
+  const L=38,T=22,R=W-13,B=H-42;
+  const high=Math.ceil((p.s+20)/10)*10,low=high-70;
+  const X=j=>L+(R-L)*j/220;
+  const Y=v=>v===null?B:Math.min(B,Math.max(T,B-(v-low)*(B-T)/(high-low)));
+  box={L,R};
+  function path(pts,k,w=1,dash=[]){
+    c.beginPath();pts.forEach(([x,y],n)=>n?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col(k);c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([]);
+  }
+  function label(str,x,y,align='left'){
+    c.font='12px system-ui, sans-serif';c.textAlign=align;c.fillStyle=col('mute');c.fillText(str,x,y);
+  }
+  label('I  /  dBm',0,13);label('S − I  /  dB',R,H-2,'right');
+  for(let i=low;i<=high;i+=10){
+    const y=Y(i);path([[L,y],[R,y]],'line');label(dec(i,0),L-7,y+4,'right');
+  }
+  for(const i of W<460?[-10,0,10,20,30,40]:[-15,-10,-5,0,5,10,15,20,25,30,35,40]){
+    const x=X((i+15)*4);label(dec(i,0),x,B+25,'center');
+  }
+  c.fillStyle=col('line');c.fillRect(L,B+4,R-L,6);
+  for(const [a,b]of groups(allRows,d=>d.pass)){
+    c.fillStyle=col('teal');c.fillRect(X(a),B+4,Math.max(1,X(b)-X(a)),6);
+  }
+  for(const [a,b]of groups(allRows,d=>Number.isFinite(d.ih))){
+    const up=[],dn=[];
+    for(let j=a;j<=b;j++){up.push([X(j),Y(allRows[j].ih)]);dn.push([X(j),Y(allRows[j].il)]);}
+    const points=up.concat(dn.slice().reverse());
+    c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col('teal');c.globalAlpha=.14;c.fill();c.globalAlpha=1;
+    path(up,'teal',1.7);
+  }
+  for(const [a,b]of groups(allRows,d=>Number.isFinite(d.il))){
+    path(allRows.slice(a,b+1).map((q,j)=>[X(a+j),Y(q.il)]),'teal',1.4);
+  }
+  for(const [a,b]of groups(allRows,d=>d.il===null&&Number.isFinite(d.ih))){
+    for(let x=X(a)+1;x<=X(b)-4;x+=6)path([[x,B],[x+4,B-5]],'teal',1.1);
+  }
+  path(allRows.map((r,j)=>[X(j),Y(r.i)]),'blue',1.8,[5,4]);
+  const x=X(j0),selected=allRows[j0];
+  path([[x,T],[x,B+10]],'amber',1.6);
+  for(const [v,k] of [[selected.i,'blue'],[selected.il,'teal'],[selected.ih,'teal']]){
+    if(!Number.isFinite(v))continue;
+    c.beginPath();c.arc(x,Y(v),3.5,0,Math.PI*2);c.fillStyle=col(k);c.fill();
+  }
+  if(!allRows.some(v=>Number.isFinite(v.ih)))label('当前扫描没有可用区间',(L+R)/2,T+24,'center');
+  cv.setAttribute('aria-label','横轴信号比干扰强的分贝数，纵轴为干扰功率。当前 '+pm(p.sir)+' dB，'+$('status').textContent+'。精确范围见下表。');
+}
+function update(){
+  const p=config();
+  for(const [id,label,min,max,step,value,unit] of params){
+    $(id+'Value').textContent=(['u','r'].includes(id)?'±':'')+dec(p[id],step===1?0:2)+' '+unit;
+  }
+  for(const el of $('cases').querySelectorAll('button')){
+    const expect=preset(Number(el.dataset.case));
+    el.setAttribute('aria-pressed',String(Object.entries(expect).every(([k,v])=>p[k]===v)));
+  }
+  allRows=series(p);fill(p,allRows[4*(p.sir+15)]);
+  summarize(p);cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);
+}
+function preset(j){
+  const base=Object.fromEntries(params.map(a=>[a[0],a[5]]));
+  return {...base,sir:6,drift:0,...[{}, {sir:20},{g:6},{sir:20,drift:6}][j]};
+}
+$('cases').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  for(const [k,v]of Object.entries(preset(Number(b.dataset.case))))$(k).value=v;
+  update();
+});
+for(const el of document.querySelectorAll('input,select'))el.addEventListener('input',update);
+$('plot').addEventListener('click',e=>{
+  if(!box)return;
+  const j=Math.round(220*(e.clientX-$('plot').getBoundingClientRect().left-box.L)/(box.R-box.L));
+  $('sir').value=(Math.min(220,Math.max(0,j))/4)-15;
+  update();
+});
+$('download').addEventListener('click',()=>{
+  const p=config();
+  const rows=[['design_only','s_dbm','n_dbm','u_n_db','suppression_db','u_ratio_db','u_meter_db','delta_a_db','delta_b_db','s_minus_i_db','i_dbm','m_dbm','y_dbm','state','s_lo_dbm','s_hi_dbm','i_lo_dbm','i_hi_dbm','widths_and_nominal_pass','truth_outside']];
+  for(const e of allRows)rows.push([1,p.s,p.n,2,p.g,p.r,p.u,Math.max(0,p.drift),Math.min(0,p.drift),e.d,e.i,e.m,e.y,e.state,e.sl,e.sh,e.il,e.ih,+e.pass,e.ih===undefined?'':+e.miss]);
+  const data=rows.map(row=>row.map(v=>typeof v==='number'?Number(v.toFixed(6)):v).join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='RF8-synthetic-design.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+update();
+new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}).observe($('graph'));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+</script>
+</body></html>
