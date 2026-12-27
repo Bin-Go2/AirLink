@@ -74,3 +74,7 @@ cd ..
 3. 提交文件清单有增删时，先按文件添加到 Git 暂存区，然后运行 `python tools/release.py --refresh`，核对并暂存 `tools/release-files.txt`。脚本只纳入审阅后的在库文件。未跟踪素材不进入发行包。
 4. 运行 `python tools/release.py --check`。发行维护者可执行 `python tools/release.py --output ../release`。使用不存在的目录。完整包、离线应用包和 RF8 独立包均带文件摘要。
 5. 提交 Pull Request，说明使用的命令、通过结果和未能执行的硬件测试。提交的原创改动应与对应文件的许可证一致。
+
+### GitHub 发行流程
+
+发布维护者在 main 检查通过后，先建与 `package.json` 版本匹配的草稿，目标必须填完整的提交 SHA。推送同一提交的 `vX.Y.Z` 标签后，[附件工作流](.github/workflows/release.yml)会检查版本和目标提交，从该标签重建并核验三个压缩包，只向匹配的草稿添加文件。已有同名文件仅进行内容比对，不会覆盖。工作流不负责正式发布。维护者复核 SHA-256、试用下载内容和检查说明后再公开发行版。

@@ -1,0 +1,51 @@
+name: Attach verified release archives
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Match the tagged version and build from the checked-out commit
+        run: |
+          set -euo pipefail
+          test "v$(python -c 'import json; print(json.load(open("package.json"))["version"])')" = "$GITHUB_REF_NAME"
+          python tools/release.py --output "$RUNNER_TEMP/packages"
+          (cd "$RUNNER_TEMP/packages" && sha256sum -c SHA256SUMS.txt)
+      - name: Attach files only to the matching draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$GITHUB_REF_NAME"
+          repo="$GITHUB_REPOSITORY"
+          sha="$(git rev-parse HEAD)"
+          test "$(gh release view "$version" -R "$repo" --json isDraft --jq .isDraft)" = true
+          test "$(gh release view "$version" -R "$repo" --json targetCommitish --jq .targetCommitish)" = "$sha"
+          cd "$RUNNER_TEMP/packages"
+          for file in AirLink.zip AirLink-Offline.zip AirLink-RF8.zip SHA256SUMS.txt; do
+            existing="$(gh release view "$version" -R "$repo" --json assets --jq '.assets[].name')"
+            if grep -Fxq "$file" <<<"$existing"; then
+              mkdir -p check
+              gh release download "$version" -R "$repo" --pattern "$file" --dir check
+              cmp "$file" "check/$file"
+            else
+              gh release upload "$version" -R "$repo" "$file"
+            fi
+          done
+          sha256sum AirLink*.zip SHA256SUMS.txt
