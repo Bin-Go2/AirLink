@@ -5,6 +5,10 @@ CSV fixtures through .gitattributes. A .git directory is needed only for --refre
 """
 
 import argparse
+import json
+import posixpath
+from tempfile import TemporaryDirectory
+from urllib.parse import quote, urlsplit
 import csv
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -172,8 +176,73 @@ def check_project():
     for k in [f for f in files if f.endswith(".pdf")]:
         with files[k].open("rb") as fp:
             ensure(fp.read(5) == b"%PDF-", k)
+    ensure(check_local_links(files) >= len(links.refs), "Application links missing")
     print(f"Verified {len(files)} files and {len(links.refs)} offline destinations.")
     return files, links.refs
+
+
+MARKDOWN_LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+
+
+def internal(name, url):
+    path = urlsplit(url)
+    if path.netloc or path.scheme or not path.path:
+        return None
+    return posixpath.normpath(posixpath.join(posixpath.dirname(name), path.path))
+
+
+def check_local_links(files):
+    count = 0
+    for name, f in files.items():
+        if name.endswith(".md"):
+            hrefs = [match[1] for match in MARKDOWN_LINK.findall(f.read_text("utf-8"))]
+        elif name.endswith(".html"):
+            parser = Links()
+            parser.feed(f.read_text("utf-8"))
+            hrefs = parser.refs
+        else:
+            continue
+        for ref in hrefs:
+            loc = internal(name, ref)
+            if loc is not None:
+                ensure(
+                    loc in files or any(p.startswith(loc + "/") for p in files),
+                    f"{name} points outside the package: {ref}",
+                )
+                count += 1
+    return count
+
+
+def compact_notices(files, directory):
+    """Link references to omitted source files to the same public release tag."""
+    version = json.loads((ROOT / "package.json").read_text(encoding="utf8"))["version"]
+    base = f"https://github.com/Bin-Go2/AirLink/blob/v{version}/"
+
+    def rewrite(match, current):
+        title, url = match.groups()
+        path = internal(current, url)
+        if (
+            path is None
+            or path in files
+            or any(k.startswith(path + "/") for k in files)
+        ):
+            return match.group(0)
+        ensure(
+            (ROOT / path).is_file() and (ROOT / path).resolve().is_relative_to(ROOT),
+            path,
+        )
+        return f"[{title}（在线）]({base}{quote(path)})"
+
+    for name, f in list(files.items()):
+        if not name.endswith(".md"):
+            continue
+        src = f.read_text(encoding="utf8")
+        content = MARKDOWN_LINK.sub(lambda m, n=name: rewrite(m, n), src)
+        if content != src:
+            dest = directory / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(content.encode("utf-8"))
+            files[name] = dest
 
 
 def archive(path, root, files):
@@ -212,7 +281,16 @@ def package(out, files, links):
         "THIRD_PARTY_NOTICES.md",
         "measure/THIRD_PARTY_NOTICES.md",
         "measure/docs/Field-card.pdf",
-        "measure/Practice/README.txt",
+        "measure/O4-Field.html",
+        "measure/analysis/input/o4_iq_sources.csv",
+        "measure/analysis/method.md",
+        "docs/sources.csv",
+        "docs/o4_sources.csv",
+        "docs/o4_exhibits.csv",
+        "docs/o4_sweep_sources.csv",
+        "docs/research.md",
+        "package-lock.json",
+        "results/nist-observation.json",
         "measure/lab/COPYING.txt",
     }
     offline.update(
@@ -232,8 +310,11 @@ def package(out, files, links):
         "AirLink-Offline": {k: files[k] for k in offline},
         "AirLink-RF8": rx,
     }
-    for name, subset in sets.items():
-        archive(out / (name + ".zip"), name, subset)
+    with TemporaryDirectory(dir=out) as staging:
+        compact_notices(sets["AirLink-Offline"], Path(staging))
+        for name, subset in sets.items():
+            print(name, check_local_links(subset), "internal links checked")
+            archive(out / (name + ".zip"), name, subset)
     sums = digest({p.name: p for p in out.glob("*.zip")})
     (out / "SHA256SUMS.txt").write_bytes(sums.encode())
     print(sums, end="")

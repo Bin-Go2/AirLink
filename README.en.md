@@ -1,5 +1,7 @@
 # AirLink
 
+[![Build, reproduce and verify](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)
+
 [简体中文](README.md) · [Releases](https://github.com/Bin-Go2/AirLink/releases/latest) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
 An offline lab for UAV point-to-point video links. Explore how propagation, burst interference and video deadlines interact. Compare the assumptions against public transmitter tests and environmental measurements, then align your own passive observations with the controller display. The applications and detailed manuals are in Simplified Chinese.

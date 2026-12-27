@@ -56,8 +56,11 @@ jobs:
           python -m unittest discover -s tests -v
           python -m rfmeasure demo ../run/demo
           python -m tools.rehearsal ../run/practice
-      - name: Verify file inventory, public data and bundled reports
-        run: python tools/release.py --check
+      - name: Build all editions and verify local links, public data and checksums
+        run: |
+          python tools/release.py --output "$RUNNER_TEMP/airlink-release"
+          cd "$RUNNER_TEMP/airlink-release"
+          sha256sum --check SHA256SUMS.txt
       - name: Open offline launch page in the runner's browser
         run: |
           export CHROMIUM="$(command -v google-chrome)"

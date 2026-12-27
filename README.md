@@ -1,5 +1,7 @@
 # 空链 AirLink
 
+[![GitHub 自动检查](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)
+
 **无人机图传信道与干扰实验室**　[English](README.en.md) · [下载发行版](https://github.com/Bin-Go2/AirLink/releases/latest) · [操作指南](USER_GUIDE.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
 
 一条图传链路卡住了，究竟是信号变弱、干扰变强，还是接收端的恢复过程耗时过长？AirLink 把这个问题分成三步。先在同一航迹上做可重复的仿真，再用公开测试数据核查假设，最后把自己采集的双频记录与画面逐次对齐。
@@ -8,7 +10,7 @@
 
 ## 三分钟上手
 
-1. 下载 [离线应用](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-Offline.zip) 或 [完整项目](https://github.com/Bin-Go2/AirLink/archive/refs/heads/main.zip)，**先解压整个目录，再双击 `Start.html`**。使用桌面 Chrome 或 Edge，无需登录。GitHub 的 HTML 文件页仅显示源码。
+1. 下载 [离线应用](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-Offline.zip) 或 [完整项目](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink.zip)，**先解压整个目录，再双击 `Start.html`**。使用桌面 Chrome 或 Edge，无需登录。GitHub 的 HTML 文件页仅显示源码。
 2. 进入“点对点信道仿真”，用同一条航迹对比短突发与长突发。相同的平均干扰功率可能带来不同的帧超时结果。
 3. 进入“第一次使用”的双探头试算，依次选择“弱干扰”和“位置改变”。观察同一设定干扰如何从只能给上限变成区间很窄却偏离真值。
 4. 在“单次停帧回放”里加载 `measure/Practice/Sync-test.mp4`，核对画面停更和射频时标。示例均为合成数据。
@@ -58,7 +60,7 @@ npm run build
 npm run lab
 ```
 
-RF8 可以单独运行。从仓库根目录进入 `measure`，在独立的 Python 环境执行下列命令。第一条演示无需串口和射频设备，光学演练另需带 libx264 的 FFmpeg 和 ffprobe。
+可单独下载 [RF8 采集套件](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-RF8.zip)。从仓库根目录进入 `measure`，在独立的 Python 环境执行下列命令。第一条演示无需串口和射频设备，光学演练另需带 libx264 的 FFmpeg 和 ffprobe。
 
 ```sh
 cd measure
