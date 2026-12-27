@@ -1,0 +1,66 @@
+name: AirLink checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            measure/requirements*.txt
+      - name: Install application and test dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python -m pip install -r requirements.txt -r measure/requirements-test.txt
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Type check, build, and run simulation tests
+        run: |
+          npm run check
+          npm run build
+          git diff --exit-code -- dist measure/O4-Field.html
+          npm test
+      - name: O4 data replay and evaluation
+        run: |
+          python -m unittest discover -s tests -p "test_o4*.py" -v
+          python tools/o4_verify.py
+      - name: RF8 acquisition and optical timing, no hardware
+        working-directory: measure
+        run: |
+          python -m unittest discover -s tests -v
+          python -m rfmeasure demo ../run/demo
+          python -m tools.rehearsal ../run/practice
+      - name: Verify file inventory, public data and bundled reports
+        run: python tools/release.py --check
+      - name: Open offline launch page in the runner's browser
+        run: |
+          export CHROMIUM="$(command -v google-chrome)"
+          python tests/project_hub.py
+          cd measure
+          python tests/design.py

@@ -1,5 +1,6 @@
 """Standalone offline browser acceptance check. Usage: python tests/viewer.py timeline.html [shot-dir]"""
 
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -9,7 +10,7 @@ from playwright.sync_api import sync_playwright
 p = Path(sys.argv[1])
 with sync_playwright() as pw:
     chromium = pw.chromium.launch(
-        headless=True, executable_path=shutil.which("chromium")
+        headless=True, executable_path=os.getenv("CHROMIUM") or shutil.which("chromium")
     )
     c = chromium.new_context(offline=True, locale="zh-CN")
     page = c.new_page()

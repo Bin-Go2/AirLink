@@ -1,5 +1,6 @@
 """Offline browser smoke test of the synthetic video and control viewer."""
 
+import os
 import shutil
 import sys
 import time
@@ -18,7 +19,7 @@ def media_ready(q, cond):
 p = Path(sys.argv[1]).resolve()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
-        headless=True, executable_path=shutil.which("chromium")
+        headless=True, executable_path=os.getenv("CHROMIUM") or shutil.which("chromium")
     )
     ctx = browser.new_context(offline=True, locale="zh-CN")
     page = ctx.new_page()

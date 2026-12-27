@@ -3,6 +3,7 @@ Usage: python tests/design.py
 """
 
 import csv
+import os
 import shutil
 import sys
 import tempfile
@@ -60,7 +61,10 @@ def verify(page, p):
 
 def main():
     with sync_playwright() as pw:
-        b = pw.chromium.launch(headless=True, executable_path=shutil.which("chromium"))
+        b = pw.chromium.launch(
+            headless=True,
+            executable_path=os.getenv("CHROMIUM") or shutil.which("chromium"),
+        )
         page = b.new_page(offline=True, locale="zh-CN")
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
