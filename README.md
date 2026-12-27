@@ -2,29 +2,40 @@
 
 [![GitHub 自动检查](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)
 
-**无人机图传信道与干扰实验室**　[English](README.en.md) · [下载发行版](https://github.com/Bin-Go2/AirLink/releases/latest) · [操作指南](USER_GUIDE.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
+**[▶ 在线体验 AirLink](https://bin-go2.github.io/AirLink/)**　无需下载、安装或登录。打开浏览器即可仿真、试算与回放。
 
-一条图传链路卡住了，究竟是信号变弱、干扰变强，还是接收端的恢复过程耗时过长？AirLink 把这个问题分成三步。先在同一航迹上做可重复的仿真，再用公开测试数据核查假设，最后把自己采集的双频记录与画面逐次对齐。
+[English](README.en.md) · [离线发行版](https://github.com/Bin-Go2/AirLink/releases/latest) · [操作指南](USER_GUIDE.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
 
-[![空链实验室的三个入口与无硬件练习](docs/assets/overview.png)](https://github.com/Bin-Go2/AirLink/releases/latest)
+一条无人机图传链路卡住了，究竟是信号变弱、干扰变强，还是接收端恢复画面耗时过长？在同一航迹上反复仿真，用公开测试数据核查假设，再把双频记录与画面逐次对齐。
+
+[![进入空链在线实验室，拖动干扰功率并查看 SINR](docs/assets/overview.png)](https://bin-go2.github.io/AirLink/)
 
 ## 三分钟上手
 
-1. 下载 [离线应用](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-Offline.zip) 或 [完整项目](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink.zip)，**先解压整个目录，再双击 `Start.html`**。使用桌面 Chrome 或 Edge，无需登录。GitHub 的 HTML 文件页仅显示源码。
-2. 进入“点对点信道仿真”，用同一条航迹对比短突发与长突发。相同的平均干扰功率可能带来不同的帧超时结果。
-3. 进入“第一次使用”的双探头试算，依次选择“弱干扰”和“位置改变”。观察同一设定干扰如何从只能给上限变成区间很窄却偏离真值。
-4. 在“单次停帧回放”里加载 `measure/Practice/Sync-test.mp4`，核对画面停更和射频时标。示例均为合成数据。
+1. 打开[在线实验室](https://bin-go2.github.io/AirLink/)，拖动干扰功率滑块。信号和噪声保持不变，观察 SINR 的变化。
+2. 在[点对点信道仿真](https://bin-go2.github.io/AirLink/dist/index.html)中，用相同航迹对比短突发与长突发。相同的平均干扰功率可能带来不同的帧超时结果。
+3. 打开[双探头选型试算](https://bin-go2.github.io/AirLink/measure/Design.html)，依次选择“弱干扰”和“位置改变”。观察接收比例失准时区间怎样偏离真值。
+4. 打开[单次停帧回放](https://bin-go2.github.io/AirLink/measure/Practice/Replay.html)。合成练习片自动载入，点击播放即可核对约 467 毫秒的停帧与双频记录。
 
-若浏览器限制本地文件，安装 Node.js 20 以上版本，在项目根目录运行 `node tools/serve.mjs --lab` 并访问 [本机入口](http://127.0.0.1:3000/)。该命令只提供固定的网页和资料，默认只监听本机。
+网页在浏览器中计算和处理所选文件。连接真实探头采集数据仍需在本机运行 [RF8 采集程序](measure/)。现场敏感记录建议使用离线版处理。
+
+<details>
+<summary>离线使用和本机运行</summary>
+
+下载[离线应用](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-Offline.zip)或[完整项目](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink.zip)，解压整个目录后双击 `Start.html`。离线回放时手动选择 `measure/Practice/Sync-test.mp4`。
+
+若浏览器限制本地文件，在完整项目中安装 Node.js 20 以上版本，运行 `node tools/serve.mjs --lab` 后访问[本机入口](http://127.0.0.1:3000/)。该命令只提供固定的网页和资料，默认只监听本机。
+
+</details>
 
 ## 如何选择工具
 
 | 要研究的问题 | 可运行的入口 | 参考资料 |
 | --- | --- | --- |
-| 遮挡、反射、频谱重叠怎样影响 SINR、容量与视频帧？ | [仿真工作台](dist/index.html) | [图解手册](docs/manual.pdf) · [模型与假设](docs/model.md) · [数值检查](docs/results.md) |
-| Air 3、Air 3S 和 RC 2 的公开发射参数能说明什么？ | [O4 实证工作台](dist/AirLink-O4.html) | [实证手册](docs/O4-Guide.pdf) · [公开数据分析](docs/o4-data.md) · [分组盲测](docs/o4.md) |
-| 如何同步记录 2.4 / 5.8 GHz 和屏幕上的异常？ | [RF8 采集程序](measure/) · [标尺与复核](dist/O4-Field.html) | [操作手册](measure/docs/Guide.pdf) · [接线](measure/docs/Hardware.md) · [预算](measure/BOM.xlsx) |
-| 信号与干扰还能否分开？ | [双探头试算](measure/Design.html) · [回放](measure/Example.html) | [校准与判废](measure/docs/Calibration.md) · [软件检查](measure/docs/Checks.md) |
+| 遮挡、反射、频谱重叠怎样影响 SINR、容量与视频帧？ | [仿真工作台](https://bin-go2.github.io/AirLink/dist/index.html) | [图解手册](docs/manual.pdf) · [模型与假设](docs/model.md) · [数值检查](docs/results.md) |
+| Air 3、Air 3S 和 RC 2 的公开发射参数能说明什么？ | [O4 实证工作台](https://bin-go2.github.io/AirLink/dist/AirLink-O4.html) | [实证手册](docs/O4-Guide.pdf) · [公开数据分析](docs/o4-data.md) · [分组盲测](docs/o4.md) |
+| 如何同步记录 2.4 / 5.8 GHz 和屏幕上的异常？ | [RF8 采集程序](measure/) · [标尺与复核](https://bin-go2.github.io/AirLink/dist/O4-Field.html) | [操作手册](measure/docs/Guide.pdf) · [接线](measure/docs/Hardware.md) · [预算](measure/BOM.xlsx) |
+| 信号与干扰还能否分开？ | [双探头试算](https://bin-go2.github.io/AirLink/measure/Design.html) · [回放](https://bin-go2.github.io/AirLink/measure/Example.html) | [校准与判废](measure/docs/Calibration.md) · [软件检查](measure/docs/Checks.md) |
 
 ### 证据边界
 

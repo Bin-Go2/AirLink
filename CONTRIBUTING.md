@@ -43,6 +43,7 @@ cd ..
 
 ```sh
 python tests/project_hub.py
+python tests/pages_smoke.py
 python tests/browser_smoke.py
 python tests/o4_browser.py
 cd measure
@@ -64,6 +65,7 @@ cd ..
 | `measure/lab` | GPL-3.0-or-later 实验室接收机扩展 |
 | `docs`、`results`、`examples` | 技术资料、固定结果、可复现输入 |
 | `dist` | 由 `npm run build` 生成的可直接运行文件 |
+| `web/index.html.in`、`tools/pages.py` | 在线首页、公开文件清单、项目子路径与合成视频嵌入 |
 
 请同时提交构建后的变更。修改 `src/field` 时构建程序会同步更新 `dist/O4-Field.html` 与 `measure/O4-Field.html`。脚本共享的 RF8 命令以 [measure/README.md](measure/README.md) 为准。固件和双接收机有独立构建说明，见 [Pico](measure/docs/Hardware.md) 和 [UHD](measure/lab/README.md)。
 
@@ -78,3 +80,24 @@ cd ..
 ### GitHub 发行流程
 
 发布维护者在 main 检查通过后，先建与 `package.json` 版本匹配的草稿，目标必须填完整的提交 SHA。推送同一提交的 `vX.Y.Z` 标签后，[附件工作流](.github/workflows/release.yml)会检查版本和目标提交，从该标签重建并核验三个压缩包，只向匹配的草稿添加文件。已有同名文件仅进行内容比对，不会覆盖。工作流不负责正式发布。维护者复核 SHA-256、试用下载内容和检查说明后再公开发行版。
+
+## 5　发布在线实验室
+
+[GitHub Pages](https://bin-go2.github.io/AirLink/) 从独立的 `gh-pages` 分支根目录发布，目录内的 `.nojekyll` 保留原始静态文件。源码在 `main`。常规提交会检查网页，站点在更新 `gh-pages` 后发布。离线版继续使用 `Start.html`。
+
+`python tools/pages.py run/site` 生成一份静态站点，目标目录须为新目录。脚本只复制指定的应用、手册和资料。它会核对合成片的 SHA-256，将它嵌入练习页面，并检查站内链接能否从项目子路径访问。发布前执行 `python tests/pages_smoke.py`，测试在本机临时目录进行，无需生产站点。
+
+发布维护者可在已通过检查的 `main` 根目录执行下列命令。使用新的工作树目录并检查待提交的文件。若有移除的页面，在发布分支中核对后同步移除，避免旧地址继续返回过期内容。
+
+```sh
+git fetch origin gh-pages
+git worktree add --detach ../airlink-publish origin/gh-pages
+python tools/pages.py run/pages-build
+cp -R run/pages-build/. ../airlink-publish/
+git -C ../airlink-publish add --all
+git -C ../airlink-publish diff --cached --stat
+git -C ../airlink-publish commit -m "Update AirLink web lab"
+git -C ../airlink-publish push origin HEAD:gh-pages
+```
+
+在 [Actions](https://github.com/Bin-Go2/AirLink/actions) 中确认 Pages 部署完成，再从同一源码版本运行 `python tests/pages_smoke.py --live`。该选项会访问公开站点并核对页面内容。不要把整个源码目录、私有录像、采集输出或令牌复制到发布分支。

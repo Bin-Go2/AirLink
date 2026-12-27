@@ -2,22 +2,26 @@
 
 [![Build, reproduce and verify](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)
 
+**[▶ Open the live AirLink lab](https://bin-go2.github.io/AirLink/)**　No download, installation or sign-in required.
+
 [简体中文](README.md) · [Releases](https://github.com/Bin-Go2/AirLink/releases/latest) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
-An offline lab for UAV point-to-point video links. Explore how propagation, burst interference and video deadlines interact. Compare the assumptions against public transmitter tests and environmental measurements, then align your own passive observations with the controller display. The applications and detailed manuals are in Simplified Chinese.
+A browser-based lab for UAV point-to-point video links, also available offline. Explore how propagation, burst interference and video deadlines interact. Compare the assumptions against public transmitter tests and environmental measurements, then align your own passive observations with the controller display. The applications and detailed manuals are in Simplified Chinese.
 
-![AirLink simulation view](docs/assets/dashboard.png)
+[![Launch the AirLink simulator](docs/assets/dashboard.png)](https://bin-go2.github.io/AirLink/dist/index.html)
 
 ## Try it without hardware
 
-Download the [offline edition](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-Offline.zip) or [the full source tree](https://github.com/Bin-Go2/AirLink/archive/refs/heads/main.zip). Extract the whole directory. Open **Start.html** in a desktop browser. No account, radio or server is required. If local files are restricted, run `node tools/serve.mjs --lab` in the project directory, then visit [localhost](http://127.0.0.1:3000/).
+Drag the interference slider on the [live homepage](https://bin-go2.github.io/AirLink/) to see how SINR responds with fixed signal and noise powers. The web tools run in your browser. Live RF8 acquisition requires local software and hardware. Use the offline edition for sensitive field data.
+
+**Offline use**　Download the [offline edition](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-Offline.zip) or [the full source tree](https://github.com/Bin-Go2/AirLink/archive/refs/heads/main.zip). Extract the whole directory. Open **Start.html** in a desktop browser. No account, radio or server is required. If local files are restricted, run `node tools/serve.mjs --lab` in the project directory, then visit [localhost](http://127.0.0.1:3000/).
 
 | Question | Experiment |
 | --- | --- |
-| How can two sources with the same average power cause different frame losses? | Compare short and long bursts in the [simulator](dist/index.html). Inspect the channel, SINR, queue and frame dependency views. See the [model](docs/model.md). |
-| Which observations are specific to the devices? | The [O4 workbench](dist/AirLink-O4.html) separates public Air 3, Air 3S and RC 2 certification results from NIST spectrum observations. Review the [source index](docs/o4_sources.csv) and [blind evaluation procedure](docs/o4.md). |
-| When can two sensors separate signal and interference? | Use [RF8 Design](measure/Design.html) to change the measurement error and relative response. Compare weak interference with the effect of moving a sensor without recalibration. |
-| Can I link screen events to both power traces? | Open [Replay](measure/Practice/Replay.html) and load the matching [synthetic clip](measure/Practice/Sync-test.mp4). The [RF8 package](measure/README.md) includes Pico firmware, Python collection tools and an optional [dual-receiver extension](measure/lab/README.md). |
+| How can two sources with the same average power cause different frame losses? | Compare short and long bursts in the [simulator](https://bin-go2.github.io/AirLink/dist/index.html). Inspect the channel, SINR, queue and frame dependency views. See the [model](docs/model.md). |
+| Which observations are specific to the devices? | The [O4 workbench](https://bin-go2.github.io/AirLink/dist/AirLink-O4.html) separates public Air 3, Air 3S and RC 2 certification results from NIST spectrum observations. Review the [source index](docs/o4_sources.csv) and [blind evaluation procedure](docs/o4.md). |
+| When can two sensors separate signal and interference? | Use [RF8 Design](https://bin-go2.github.io/AirLink/measure/Design.html) to change the measurement error and relative response. Compare weak interference with the effect of moving a sensor without recalibration. |
+| Can I link screen events to both power traces? | Open the [synchronized replay](https://bin-go2.github.io/AirLink/measure/Practice/Replay.html) and press play. The synthetic clip loads automatically online. In the offline package, select the [bundled clip](measure/Practice/Sync-test.mp4). The [RF8 package](measure/README.md) includes Pico firmware, Python collection tools and an optional [dual-receiver extension](measure/lab/README.md). |
 
 ## Reproduce a run
 

@@ -67,3 +67,7 @@ jobs:
           python tests/project_hub.py
           cd measure
           python tests/design.py
+      - name: Check Pages in a project subdirectory, including embedded video playback
+        run: |
+          export CHROMIUM="$(command -v google-chrome)"
+          python tests/pages_smoke.py

@@ -1,5 +1,9 @@
 # 空链 AirLink　无人机点对点图传与信道干扰实验室
 
+[在线体验 AirLink](https://bin-go2.github.io/AirLink/)　·　[信道仿真](https://bin-go2.github.io/AirLink/dist/index.html)　·　[O4 实证](https://bin-go2.github.io/AirLink/dist/AirLink-O4.html)　·　[双探头试算](https://bin-go2.github.io/AirLink/measure/Design.html)　·　[停帧回放](https://bin-go2.github.io/AirLink/measure/Practice/Replay.html)
+
+网页版会自动载入停帧示例的合成练习片。下文的相对路径适用于已完整解压的离线项目。实物连接、串口采集和批量计算仍在本机执行。
+
 **1.2　Air 3 / Air 3S + DJI RC 2 专题**　直接打开 [O4 双频实验台](dist/AirLink-O4.html)。选择「设备校准」可查看逐频点传导功率与天线表，选择「干扰检验」可对比真实背景记录的时间与频率分辨率。最近一次分析没有取得可用于验证画面故障的目标机型配对样本，工作台中的业务中断比例不可当作真机卡顿率。
 
 - [图文指南 PDF](docs/O4-Guide.pdf)　[可独立阅读的 HTML](docs/O4-Guide.html)　[详细采集、统计与复算说明](docs/o4.md)　[公开来源索引](docs/o4_sources.csv)

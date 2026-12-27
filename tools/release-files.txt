@@ -383,6 +383,7 @@ tests/o4_proxy.test.ts
 tests/o4_replay.test.ts
 tests/o4_spatial.test.ts
 tests/ofdm.test.ts
+tests/pages_smoke.py
 tests/physics.test.ts
 tests/project_hub.py
 tests/refine_video.test.ts
@@ -430,6 +431,7 @@ tools/o4_shape.py
 tools/o4_spectrum.py
 tools/o4_sync.py
 tools/o4_verify.py
+tools/pages.py
 tools/pairs.ts
 tools/prepare_spectrum.py
 tools/probe.ts
@@ -444,3 +446,4 @@ tools/verify.py
 tools/video.ts
 tools/video_study.ts
 tsconfig.json
+web/index.html.in

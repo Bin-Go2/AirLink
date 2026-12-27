@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>空链 AirLink · 无人机图传信道与干扰在线实验室</title>
+<meta name="description" content="在线仿真无人机 2.4 GHz 与 5.8 GHz 图传，查看 DJI Air 3 与 Air 3S 的 O4 公开测试数据，试算信号和干扰分离，联动回放合成画面与双频记录。">
+<meta name="theme-color" content="#0c2339">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c2339'/%3E%3Cpath d='M5 24 15 6h3l10 18h-6L16 13l-5 11z' fill='%237ce5d1'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#102b43;--muted:#476077;--line:#d7e2e9;--page:#f1f6f9;--paper:#fff;--teal:#007367;--link:#1159aa;--navy:#0c2339;--mint:#7ce5d1}
+*{box-sizing:border-box}body{margin:0;font:15px/1.7 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--page);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}a{color:var(--link);text-decoration:none;text-underline-offset:4px}a:hover{text-decoration:underline}a:focus-visible,input:focus-visible{outline:3px solid #e99231;outline-offset:4px}
+.container{width:min(1160px,92%);margin:auto}header{background:var(--navy);color:white}
+nav,nav div,.row,.references,footer,.controls,.legend,.stat{display:flex;align-items:center;gap:9px 20px;flex-wrap:wrap}nav,.row,footer,.controls,.stat{justify-content:space-between}
+nav{padding:15px 0;border-bottom:1px solid #31506a;font-size:14px}nav a{color:#d5e8fa}nav strong{color:var(--mint);font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+nav strong span{letter-spacing:.1em;font-size:15px}nav strong svg{width:27px;height:27px}
+.hero{padding:38px 0 40px;display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:7%}
+.eyebrow,.num{font-size:12px;font-weight:650;letter-spacing:.09em;color:var(--teal)}.eyebrow{color:var(--mint);letter-spacing:.115em}
+h1{font-size:clamp(27px,3.4vw,44px);line-height:1.35;letter-spacing:.02em;margin:10px 0 12px}
+.intro p{color:#cde0ee;font-size:16px;max-width:510px}.intro .references{margin-top:22px;gap:12px 21px}.cta{padding:10px 18px;background:var(--mint);color:#09273b;border-radius:7px;font-weight:700;display:inline-flex;align-items:center;gap:24px}
+.cta:hover{background:#a1f8e6;text-decoration:none}.video{color:#edf7ff;display:inline-flex;align-items:center;gap:7px}
+.meter{min-width:0;border-radius:14px;border:1px solid #365670;background:#112f49;padding:17px 22px;box-shadow:0 8px 18px #05172526}
+.stat{margin-bottom:10px;gap:5px 12px}.stat h2{font-size:14px;font-weight:550;color:#dceaf7}.stat output{font-size:23px;line-height:1.3;font-weight:650;color:var(--mint)}
+.stat output span{font-size:12px;color:#d3e6f8;font-weight:550;letter-spacing:.06em}
+.line{display:grid;grid-template-columns:69px auto 94px;align-items:center;gap:12px;font-size:13px;color:#d3e6f8;line-height:1.9}.line>span:last-child{text-align:right}.line i{height:6px;background:#2e4a62;border-radius:4px;overflow:hidden}.line b{display:block;width:var(--length);height:100%;background:var(--bar);border-radius:inherit}
+.controls{border-top:1px solid #34536e;margin-top:11px;padding-top:10px;gap:8px 15px;font-size:13px}.controls label{font-weight:600;color:#ffcd88}.controls input{min-width:75px;width:100px;flex:1;cursor:pointer;accent-color:#ffc16b;margin:0;height:30px}
+.formula{color:#bcd2e4;margin-top:5px;font-size:12px;line-height:1.6}
+main.container{padding:25px 0 0}.row h2{font-size:20px}.row small,footer{color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:15px 0 19px}
+article{padding:21px 22px;border:1px solid var(--line);background:var(--paper);border-radius:13px;display:flex;flex-direction:column;box-shadow:0 2px 4px #16324b04}
+h3{font-size:21px;line-height:1.42;margin:8px 0}article p{color:var(--muted);flex:1}
+.go{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:19px 0 14px;border-radius:7px;background:var(--ink);color:var(--paper);font-weight:600;padding:10px 15px}
+.go:hover{background:var(--teal);text-decoration:none}.go:after{content:'→';font-size:20px;line-height:1}
+.references{gap:6px 16px;font-size:14px}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:18px 38px;margin:21px 0 18px}
+.guide section{border-left:3px solid var(--teal);padding-left:14px;font-size:14px;color:var(--muted)}.guide h2{font-size:15px;color:var(--ink);margin-bottom:3px}
+footer.container{margin-top:21px;padding:14px 0 20px;border-top:1px solid var(--line)}footer .references{font-size:13px}
+@media(max-width:960px){.hero{gap:4%;grid-template-columns:1fr 1fr}.meter{padding:14px 16px}.cards{gap:10px}article{padding:16px}.go{padding:10px 12px}.intro p{font-size:15px}.references{gap:6px 12px}.line{gap:9px}h3{font-size:19px}}
+@media(max-width:780px){.hero,.cards,.guide{grid-template-columns:1fr}.hero{gap:23px;padding:24px 0 22px}.intro p{max-width:100%}.intro .references{margin-top:16px}.cards{gap:14px}h1{font-size:clamp(24px,6.1vw,36px)}main.container{padding-top:19px}.row small{font-size:12px}h3{font-size:20px}.go{margin:13px 0 8px}.references a:not(.cta){padding:5px 0}.stat output{font-size:21px}nav{gap:8px;font-size:13px}nav div{gap:14px}nav strong span{font-size:13px}nav strong{font-size:16px;gap:6px}.line{grid-template-columns:63px auto 78px}.cta{gap:15px}.guide{gap:16px}}
+@media(max-width:450px){.intro .references{gap:10px 14px}nav strong span{display:none}nav strong svg{width:21px}nav strong{font-size:15px}nav div{gap:12px}nav{padding:13px 0}.meter{padding:14px}.cta{padding:9px 13px}.row{gap:3px}.stat{gap:3px}.stat h2{font-size:13px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e3f1fc;--muted:#bdd2e4;--line:#304c62;--page:#091a29;--paper:#142c3e;--teal:#74e6d3;--link:#93c8ff}}
+</style>
+</head>
+<body>
+<header><div class="container">
+<nav aria-label="项目链接">
+<strong><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 26 15 4h3l12 22h-7L16 13 9 26z"/><circle cx="16" cy="24" r="3" fill="#fff"/></svg>空链 <span>AIRLINK</span></strong>
+<div><a href="https://github.com/Bin-Go2/AirLink/blob/main/USER_GUIDE.zh-CN.md">使用指南</a><a href="https://github.com/Bin-Go2/AirLink/releases/latest">离线版</a><a href="https://github.com/Bin-Go2/AirLink">GitHub ↗</a></div>
+</nav>
+<div class="hero">
+<div class="intro">
+<div class="eyebrow">2.4 GHz　/　5.8 GHz　 · 　在线实验室</div>
+<h1>无人机图传信道与干扰</h1>
+<p>让同一条航迹经历不同的干扰，对比信号强度、传输时延和画面停顿。用公开数据检查假设，再用双频记录复核画面事件。</p>
+<div class="references"><a class="cta" href="dist/index.html">开始仿真 <span aria-hidden="true">→</span></a><a class="video" href="measure/Practice/Replay.html"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg>看一次合成停帧</a></div>
+</div>
+<section class="meter" aria-labelledby="meter-title">
+<div class="stat"><h2 id="meter-title">接收功率示例</h2><output for="power"><span>SINR　</span><strong id="ratio">13.8</strong> <span>dB</span></output></div>
+<div class="line"><span>S　信号</span><i aria-hidden="true"><b style="--bar:#79e2cf;--length:60%"></b></i><span>−68 dBm</span></div>
+<div class="line"><span>I　干扰</span><i aria-hidden="true"><b id="interference" style="--bar:#ffc16b;--length:40%"></b></i><span id="level">−82 dBm</span></div>
+<div class="line"><span>N　噪声</span><i aria-hidden="true"><b style="--bar:#87baff;--length:20%"></b></i><span>−96 dBm</span></div>
+<div class="controls"><label for="power">拖动干扰功率</label><input type="range" id="power" min="-110" max="-40" value="-82" step="1" aria-describedby="legend"></div>
+<p class="formula" id="legend">条形按 −110 至 −40 dBm 显示。使用线性功率计算 S / (I + N)。</p>
+</section>
+</div></div></header>
+<main class="container">
+<div class="row"><h2>选择实验</h2><small>无需登录或安装　·　文件在浏览器内处理</small></div>
+<noscript>请启用 JavaScript 以运行仿真与回放。下方手册可直接阅读。</noscript>
+<div class="cards">
+<article><div class="num">01　/　SIMULATE</div><h3>点对点信道仿真</h3><p>调整遮挡、传播路径与干扰的频谱占用。比较平均功率相同的长、短突发对视频帧的影响。</p>
+<a class="go" href="dist/index.html">打开仿真工作台</a><div class="references"><a href="dist/manual.pdf">图解手册</a><a href="dist/O4-Field.html">动态光学标尺</a></div></article>
+<article><div class="num">02　/　EVIDENCE</div><h3>Air 3 与 Air 3S</h3><p>查看 O4 的 414 条公开发射测试记录，对比环境频谱。用合成配对样本练习模型训练与盲测。</p>
+<a class="go" href="dist/AirLink-O4.html">打开 O4 实证工作台</a><div class="references"><a href="docs/O4-Guide.pdf">实证手册</a><a href="dist/O4-Field.html">录像复核</a></div></article>
+<article><div class="num">03　/　MEASURE</div><h3>RF8 双频测量</h3><p>切换不同的探头位置，检验信号和干扰的分离条件。沿时间轴对齐画面事件和两路频带记录。</p>
+<a class="go" href="measure/Example.html">打开双频事件回放</a><div class="references"><a href="measure/Design.html">双探头 S/I 试算</a><a href="measure/Practice/Replay.html">停帧与视频联动</a></div></article>
+</div>
+<div class="guide">
+<section><h2>从 467 毫秒的停帧开始</h2><p>进入<a href="measure/Practice/Replay.html">合成停帧示例</a>，练习片会自动载入。播放视频，对照上方持续更新的标尺与下方短暂停住的模拟屏幕，再检查相同时间的两条射频曲线。</p></section>
+<section><h2>测量与验证范围</h2><p>公开资料无法给出 DJI 接收机内部 SINR。真机故障预测准确率尚未验证，请勿据此做飞行安全决策。连接设备采集需在本机运行 <a href="https://github.com/Bin-Go2/AirLink/tree/main/measure">RF8 软件</a>。</p></section>
+</div>
+</main>
+<footer class="container"><span>空链 AirLink　·　独立研究项目</span>
+<div class="references"><a href="measure/docs/Guide.pdf">采集手册</a><a href="measure/BOM.xlsx" download>采购预算</a><a href="measure/docs/Sources.csv" download>资料索引</a><a href="https://github.com/Bin-Go2/AirLink/blob/main/THIRD_PARTY_NOTICES.md">许可与来源</a></div>
+</footer>
+<script>
+const power = document.getElementById('power')
+function update() {
+  const i = power.valueAsNumber
+  const level = String(i).replace('-', '−') + ' dBm'
+  document.getElementById('ratio').textContent = (-68 - 10 * Math.log10(10 ** (i / 10) + 10 ** (-96 / 10))).toFixed(1).replace('-', '−')
+  document.getElementById('level').textContent = level
+  document.getElementById('interference').style.width = (i + 110) / 70 * 100 + '%'
+  power.setAttribute('aria-valuetext', level)
+}
+power.addEventListener('input', update)
+window.addEventListener('pageshow', update)
+update()
+</script>
+</body></html>

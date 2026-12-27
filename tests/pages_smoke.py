@@ -1,0 +1,192 @@
+"""Run the Pages acceptance suite against a temporary project subpath or --live."""
+
+import argparse
+import functools
+import math
+import os
+import shutil
+import sys
+import tempfile
+import threading
+from contextlib import contextmanager
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import pages  # noqa: E402
+
+LIVE = "https://bin-go2.github.io/AirLink/"
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@contextmanager
+def serve(site):
+    handler = functools.partial(Handler, directory=str(site.parent))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/{site.name}/"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+def layout(page):
+    for w in [320, 390, 780, 1024, 1440]:
+        page.emulate_media(color_scheme="dark" if w in (390, 1024) else "light")
+        page.set_viewport_size({"width": w, "height": 940})
+        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+        assert page.evaluate("document.documentElement.scrollWidth") <= w, (page.url, w)
+
+
+def meter(page):
+    control = page.locator("#power")
+    for v in (-110, -96, -82, -68, -40):
+        control.fill(str(v))
+        # Independent check in watts, including I=N and I=S.
+        watts = [0.001 * 10 ** (x / 10) for x in (-68, v, -96)]
+        expected = 10 * math.log10(watts[0] / (watts[1] + watts[2]))
+        measured = float(page.inner_text("#ratio").replace("−", "-"))
+        assert abs(measured - expected) < 0.051, (v, measured, expected)
+    control.press("ArrowLeft")
+    expect(page.locator("#level")).to_have_text("−41 dBm")
+
+
+def simulate(page):
+    page.locator(".toolbar").wait_for()
+    expect(page.locator(".budget")).to_contain_text("17.2")
+    for band in ("2.4 GHz", "5.8 GHz"):
+        page.locator(".toolbar").get_by_role("button", name=band, exact=True).click()
+        expect(page.locator(".budget")).to_contain_text(band)
+    page.get_by_role("button", name="方法与资料", exact=True).click()
+    expect(page.locator(".research a[href='./manual.pdf']")).to_have_count(1)
+
+
+def evidence(page):
+    page.locator(".o4").wait_for()
+    expect(page.locator(".o4")).to_contain_text("414")
+    page.get_by_label("2.4 GHz 台架频点").select_option("2462.5")
+    expect(page.locator(".o-b0")).to_contain_text("24.23")
+    page.get_by_role("button", name="干扰检验", exact=True).click()
+    page.get_by_role("button", name="5825 MHz", exact=True).click()
+
+
+def kit(page):
+    page.locator("button[data-v=review]").click()
+    expect(page.locator("#review")).to_be_visible()
+    page.locator("button[data-v=target]").click()
+    expect(page.locator("#clock")).to_be_visible()
+
+
+def design(page):
+    cases = ("条件通过", "仅有单边界", "方向差不足", "通过却漏掉真值")
+    for j, status in enumerate(cases):
+        page.locator("#cases button").nth(j).click()
+        expect(page.locator("#status")).to_have_text(status)
+
+
+def events(page):
+    page.locator("#history button").nth(2).click()
+    expect(page.locator("#desc")).to_contain_text("花屏")
+    page.locator("#next").click()
+    expect(page.locator("#stamp")).to_contain_text("5280")
+
+
+def playback(page):
+    # No local fixture selection. The hosted file includes an approved synthetic clip.
+    def loaded():
+        expect(page.locator("#filmDeck")).to_be_visible(timeout=15000)
+        expect(page.locator("#filmNote")).to_contain_text("抽样摘要一致")
+        page.wait_for_function(
+            """()=>{const v=document.querySelector('video')
+                return !v.seeking && v.readyState>=2 && Math.abs(v.currentTime-388/120)<0.001}"""
+        )
+
+    loaded()
+    page.locator("video").evaluate("v=>v.play()")
+    page.wait_for_function("()=>document.querySelector('video').currentTime>3.8")
+    page.locator("video").evaluate("v=>v.pause()")
+    assert float(page.inner_text("#stamp").split()[0]) > 3400
+    expect(page.locator(".match button")).to_have_count(6)
+    page.locator("#history button").first.click()
+    page.locator("#release").click()
+    expect(page.locator("#filmDeck")).to_be_hidden()
+    page.locator("#choose").click()
+    loaded()
+
+
+def check(site, url):
+    actions = {
+        pages.SIM: simulate,
+        pages.O4: evidence,
+        "dist/O4-Field.html": kit,
+        "measure/Design.html": design,
+        "measure/Example.html": events,
+        pages.REPLAY: playback,
+    }
+    assert set(actions) == set(pages.TOOLS)
+    errors = []
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(
+            headless=True,
+            executable_path=os.getenv("CHROMIUM") or shutil.which("chromium"),
+        )
+        p = browser.new_page(locale="zh-CN", viewport={"width": 1440, "height": 940})
+        p.set_default_timeout(45000)
+        p.on("pageerror", lambda e: errors.append(str(e)))
+
+        def watch(req):
+            if req.url.startswith("http") and (
+                req.method != "GET" or not req.url.startswith(url)
+            ):
+                errors.append((req.method, req.url))
+
+        p.on("request", watch)
+        p.on("filechooser", lambda _: errors.append("Unexpected file chooser"))
+        resp = p.goto(url)
+        assert resp.status == 200 and resp.body() == (site / "index.html").read_bytes()
+        assert p.locator("a.go").count() == 3
+        layout(p)
+        meter(p)
+        print("PASS project home, linear SINR and keyboard control", flush=True)
+        for path, action in actions.items():
+            with p.expect_response(url + path) as response:
+                p.locator(f'a[href="{path}"]').first.click()
+            assert response.value.status == 200
+            assert response.value.body() == (site / path).read_bytes(), path
+            action(p)
+            layout(p)
+            manual = p.locator("#airlink-sites a").last.evaluate("a=>a.href")
+            assert manual == url + pages.TOOLS[path]
+            p.locator("#airlink-sites a").first.click()
+            expect(p).to_have_url(url)
+            expect(p.locator("#power")).to_be_visible()
+            assert not errors, errors
+            print("PASS", path, flush=True)
+        browser.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", action="store_true", help=f"Verify {LIVE} after deployment")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as root:
+        site = Path(root) / "AirLink"
+        pages.build(site)
+        if args.live:
+            check(site, LIVE)
+        else:
+            with serve(site) as url:
+                check(site, url)
+
+
+if __name__ == "__main__":
+    main()
