@@ -1,0 +1,185 @@
+{
+  "note": "Arithmetic and file integrity only. No independent DJI receiver data.",
+  "fcc": {
+    "by_product": {
+      "Air 3": 18,
+      "RC 2": 27,
+      "Air 3S": 369
+    },
+    "max_port_sum_error_dB": 0.004966140515335837,
+    "folds": 369,
+    "air3s_conditional_mae_dB": 0.23128726287262855
+  },
+  "sweeps": [
+    {
+      "band": 2.4,
+      "n2": 5409,
+      "n3": 5400,
+      "fitted_mae": 2.4707523312996855,
+      "flat_mae": 2.551245825925926
+    },
+    {
+      "band": 5.8,
+      "n2": 5409,
+      "n3": 5400,
+      "fitted_mae": 0.6610771861711962,
+      "flat_mae": 0.6488943925925926
+    }
+  ],
+  "temporal": {
+    "total": 720,
+    "valid": 648,
+    "original_split": true,
+    "files": [
+      {
+        "file": "2_4ghz_indoor",
+        "fit": 108,
+        "test": 54,
+        "occupancy": 0.8852592592592593,
+        "disagreement_1ms": 0.025185185185185185,
+        "brier_age_1ms": 0.03334785573022644
+      },
+      {
+        "file": "2_4ghz_outdoor",
+        "fit": 108,
+        "test": 54,
+        "occupancy": 0.6855370370370371,
+        "disagreement_1ms": 0.06194444444444445,
+        "brier_age_1ms": 0.10751486710374672
+      },
+      {
+        "file": "5ghz_indoor",
+        "fit": 108,
+        "test": 54,
+        "occupancy": 0.7506666666666667,
+        "disagreement_1ms": 0.013481481481481481,
+        "brier_age_1ms": 0.019521676669542232
+      },
+      {
+        "file": "5ghz_outdoor",
+        "fit": 108,
+        "test": 54,
+        "occupancy": 0.4013333333333333,
+        "disagreement_1ms": 0.07529629629629629,
+        "brier_age_1ms": 0.13429109102693962
+      }
+    ]
+  },
+  "continuous": {
+    "regions": 216,
+    "records": 24,
+    "files": [
+      {
+        "file": "2_4ghz_indoor",
+        "windows": [
+          324,
+          162,
+          54,
+          18
+        ]
+      },
+      {
+        "file": "2_4ghz_outdoor",
+        "windows": [
+          324,
+          162,
+          54,
+          18
+        ]
+      },
+      {
+        "file": "5ghz_indoor",
+        "windows": [
+          324,
+          162,
+          54,
+          18
+        ]
+      },
+      {
+        "file": "5ghz_outdoor",
+        "windows": [
+          324,
+          162,
+          54,
+          18
+        ]
+      }
+    ]
+  },
+  "matched": {
+    "read_regions": 480,
+    "protocol": "74b11614ccf7c7b6e14d336a8034b8e475f1975403d52a3d44952d1f8d53c439",
+    "files": [
+      {
+        "file": "2_4ghz_indoor",
+        "explicit_draws": 432000,
+        "records": 24,
+        "delta": 0.0132538
+      },
+      {
+        "file": "2_4ghz_outdoor",
+        "explicit_draws": 432000,
+        "records": 24,
+        "delta": -0.024873585185185162
+      },
+      {
+        "file": "5ghz_indoor",
+        "explicit_draws": 432000,
+        "records": 24,
+        "delta": -0.008989801851851845
+      },
+      {
+        "file": "5ghz_outdoor",
+        "explicit_draws": 432000,
+        "records": 24,
+        "delta": -0.003211850000000002
+      }
+    ]
+  },
+  "remote_probe": [
+    {
+      "target": "2_4ghz_indoor",
+      "holdout": 54,
+      "train": 108,
+      "lag_scenarios": 5
+    },
+    {
+      "target": "2_4ghz_outdoor",
+      "holdout": 54,
+      "train": 108,
+      "lag_scenarios": 5
+    },
+    {
+      "target": "5ghz_indoor",
+      "holdout": 54,
+      "train": 108,
+      "lag_scenarios": 5
+    },
+    {
+      "target": "5ghz_outdoor",
+      "holdout": 54,
+      "train": 108,
+      "lag_scenarios": 5
+    }
+  ],
+  "replay": {
+    "results/o4_blocks.csv": "6585217aa1f26eb8cb6ae9c5cf229018a698a10d011f7168798ee8667ce2ad90",
+    "results/o4_iq.json": "9d839962db6970acc9834a67d05a03d970bde7e6a076c83f378e0334e671475e",
+    "results/o4_iq_forecast.csv": "e1167b4dc77c2d4f1274a595e097d67108d0ee1334148010f7138acf615de75e",
+    "results/o4_iq_fraction.csv": "9b3549ae9532c3163bc4f672e00bcabd4e699aac654c0fd374dc6bcf03afab71",
+    "results/o4_iq_resolution.csv": "62cbe189bcb09b59c08bebf29fac7fbf8131f6d332a154f4c6601931e7f62fe0",
+    "results/o4_iq_sensitivity.csv": "2c40464a49ae54597e5d98862075bcb502218fc575bd73dc8a20ae2fec4ab35f",
+    "results/o4_iq_shape.csv": "764b7f7f3c9c4fcc1038fb3ea6b8e6f28fa9346bd09ff28b6f03c4c16486bf15",
+    "results/o4_iq_transfer.csv": "a3b58baaeb2d842a4483645555b70659b31c5e6a8f38bdfa5b75411dbea8eabf",
+    "results/o4_long.csv": "905cff4d44df8574987be61c1ff0d01a85458c04b8c1e74a84b726c9e06aa06b",
+    "results/o4_proxy.csv": "09b5776edc8de32be23266ba4ce72e2f73bc617bbbe3fb0b30d4fbcbe0570fad",
+    "results/o4_proxy_clocks.csv": "1f2effc3ba70995a4da6bbbe854d25ee0adc51958d37fd2adc9b6ef9915da1cd",
+    "results/o4_proxy_pairs.csv": "e9e28eede7536553b1705da5dcc98995986c21175b75c6e964fb984687b3963d",
+    "src/o4_blocks.json": "ac61fb5c814f19c08bfff440457020bdee1b84bf264f04a2597592365a383516",
+    "src/o4_iq.json": "b586a3b0c1524009f53fccd2fdb948d8b3fd39c364ea8cff14ffe253a16a05bc",
+    "src/o4_long.json": "65702765ed548dae59599b0301a929ebfd224b09e14a628b7647cf6d3eddb8f0",
+    "src/o4_proxy.json": "531918fe9ffb0a67c4c989be52e7a64bf3ba149b02f0bde83705945ac37e6bfe",
+    "src/o4_shape.json": "37c772fedf2271b8e06bc644509b68fc60ac4ba6676a382111f4a515c325593f"
+  }
+}

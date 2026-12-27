@@ -1,0 +1,2 @@
+﻿run_id,event_id,event,review,status,video_start_ms,video_end_ms,rf_start_ms,rf_end_ms,rf_onset_lo_ms,rf_onset_hi_ms,possible_input_lo_ms,possible_input_hi_ms,later_unknown,clock_bound_ms,total_bound_ms
+SIM_A3S,SIM_A3S-E0001,freeze,confirmed,aligned,3233.3333333333335,3700.0,3094.6382,3561.3688,3072.9972,3116.2793,,,False,12.6388,21.6411

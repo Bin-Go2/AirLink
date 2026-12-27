@@ -1,0 +1,6 @@
+-r requirements.txt
+# Optional validation only. Also requires a separate Chromium installation / Playwright browser.
+scipy>=1.11,<2
+playwright>=1.44,<2
+# Instrument movie checks require FFmpeg and ffprobe with libx264 in PATH.
+# The optional lab/ receiver additionally needs UHD 4.8 + FFTW3f (Linux).

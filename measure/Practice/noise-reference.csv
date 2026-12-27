@@ -1,0 +1,5 @@
+﻿run_id,port,valid_from_ms,valid_until_ms,kind,assumed_constant,n_dbm,u_n_db
+SIM_A3S,M24,0,12000,assumption,True,-83.0,2.0
+SIM_A3S,Y24,0,12000,assumption,True,-83.0,2.0
+SIM_A3S,M58,0,12000,assumption,True,-83.0,2.0
+SIM_A3S,Y58,0,12000,assumption,True,-83.0,2.0

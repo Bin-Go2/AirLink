@@ -1,0 +1,55 @@
+{
+  "source": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-602134d90c3040d79c85b0223c6076c1",
+  "bits": 240000,
+  "seed": 4173,
+  "rows": [
+    {
+      "qam": 4,
+      "es_n0_db": 16,
+      "bits": 240000,
+      "noise_free_errors": 0,
+      "measured_bit_errors": 0,
+      "ber": 0,
+      "published_pct": 15.88,
+      "airlink_pct": 15.858185639393088,
+      "theory_pct": 15.848931924611135,
+      "difference_pp": -0.02181436060691233
+    },
+    {
+      "qam": 16,
+      "es_n0_db": 19,
+      "bits": 240000,
+      "noise_free_errors": 0,
+      "measured_bit_errors": 4,
+      "ber": 0.000016666666666666667,
+      "published_pct": 11.2,
+      "airlink_pct": 11.213919445726795,
+      "theory_pct": 11.220184543019636,
+      "difference_pp": 0.013919445726795487
+    },
+    {
+      "qam": 64,
+      "es_n0_db": 23,
+      "bits": 240000,
+      "noise_free_errors": 0,
+      "measured_bit_errors": 152,
+      "ber": 0.0006333333333333333,
+      "published_pct": 7.08,
+      "airlink_pct": 7.06776567865518,
+      "theory_pct": 7.07945784384138,
+      "difference_pp": -0.012234321344820387
+    },
+    {
+      "qam": 256,
+      "es_n0_db": 30,
+      "bits": 240000,
+      "noise_free_errors": 0,
+      "measured_bit_errors": 33,
+      "ber": 0.0001375,
+      "published_pct": 3.16,
+      "airlink_pct": 3.150567737171148,
+      "theory_pct": 3.162277660168379,
+      "difference_pp": -0.009432262828852345
+    }
+  ]
+}

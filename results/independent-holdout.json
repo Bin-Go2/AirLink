@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "method": "analytic co-channel pulse intersections and Friis power on a moving 60 s route",
+  "excluded_replays": 2,
+  "windows": 712,
+  "zero_interference_windows": 371,
+  "max_abs_error_db": {
+    "signal_dbm": 4.999236580260913e-10,
+    "i_plus_n_dbm": 4.979554546480358e-10,
+    "interference_dbm": 4.976570266990166e-10,
+    "noise_dbm": 4.1170267195411725e-10,
+    "sinr_db": 4.981686174687638e-10
+  }
+}

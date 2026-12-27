@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "run": "SIM_A3S",
+    "seconds": 12,
+    "kind": "simulation",
+    "scene": "simulation",
+    "rig": "MOCK8",
+    "channels": 8,
+    "raw_sha256": "39e71daa008859d8639eebc8f800c0a9239e56114b9381c2334adf893f41ff1d",
+    "rate": 5000,
+    "step_ms": 1,
+    "planes": "external_band_sensors",
+    "quality": {
+      "24": {
+        "ms": {
+          "bad_adc": 1,
+          "conditional": 5626,
+          "extrapolation": 22,
+          "guard": 3600,
+          "incompatible": 134,
+          "no_air": 600,
+          "one_sided": 552,
+          "out_of_range": 87,
+          "own": 1200,
+          "wide": 178
+        },
+        "usable_fraction": 0.4688333333333333,
+        "total_calibrated_fraction": 0.9760833333333333,
+        "raw_fraction": 0.9999166666666667
+      },
+      "58": {
+        "ms": {
+          "bad_adc": 1,
+          "conditional": 4997,
+          "extrapolation": 441,
+          "guard": 3606,
+          "incompatible": 133,
+          "no_air": 600,
+          "one_sided": 440,
+          "out_of_range": 86,
+          "own": 1200,
+          "wide": 496
+        },
+        "usable_fraction": 0.41641666666666666,
+        "total_calibrated_fraction": 0.9760833333333333,
+        "raw_fraction": 0.9999166666666667
+      }
+    },
+    "active_link": "unobserved",
+    "edges_ms": [
+      800.0,
+      3088.0,
+      6000.0,
+      8808.0,
+      11200.0
+    ],
+    "quiet_basis": {},
+    "profile": "fixture",
+    "profile_hash": "0c1d1674080b3f854a9e5636ec04fb0e692d46de435ba52eb95bd362f0a54efc",
+    "noise": {
+      "24": "assumption",
+      "58": "assumption"
+    },
+    "noise_ref": {
+      "M24": {
+        "basis": "assumption",
+        "dbm": -83.0,
+        "u_db": 2.0
+      },
+      "Y24": {
+        "basis": "assumption",
+        "dbm": -83.0,
+        "u_db": 2.0
+      },
+      "M58": {
+        "basis": "assumption",
+        "dbm": -83.0,
+        "u_db": 2.0
+      },
+      "Y58": {
+        "basis": "assumption",
+        "dbm": -83.0,
+        "u_db": 2.0
+      }
+    },
+    "quiet_check": {
+      "24": {
+        "n": 566,
+        "mismatch": 0,
+        "withheld": false
+      },
+      "58": {
+        "n": 566,
+        "mismatch": 0,
+        "withheld": false
+      }
+    },
+    "invalid_adc_ms": 1,
+    "guard_us": 200,
+    "calibrated_ports": [
+      "M24",
+      "M58",
+      "Y24",
+      "Y58"
+    ],
+    "gated_ports": [
+      "R24",
+      "R58",
+      "A24",
+      "A58"
+    ],
+    "events_sha256": "f52f21b10725b1c5f9616eac0cbcfe22a784d4f1637643ec99bbf03dd9e138e2",
+    "event_count": 1,
+    "aligned_count": 1,
+    "lag_scenario_ms": null
+  },
+  "clock": {
+    "slope": 1.0001369837449263,
+    "intercept_ms": -139.1379980595866,
+    "duration_ms": 12383.333,
+    "calibration": "led",
+    "preview": {
+      "bytes": 189056,
+      "sample_sha256": "fdbbf292e7f4712770bb97fc4303ae6051a3473c1bb764f21619dec6b05f6d7f"
+    },
+    "interval_ms": 8.333000000000538,
+    "first_pts_ms": 0.0,
+    "first_edge_video_ms": 937.5,
+    "coverage": 0.8398385152042669,
+    "maximum_residual_ms": 2.4708452605741513,
+    "clock_bound_ms": 12.63884526057415,
+    "event_bracket_ms": 9.0,
+    "total_bound_ms": 21.64107811427849,
+    "valid_rf_ms": [
+      800.0,
+      11200.0
+    ],
+    "sync_sha256": "b01169713c6972e811d236bc42b411cbea403aff3a61a1830b62b4398b7d312e",
+    "audit_sha256": "7a491e1927785a4340508487958b0838245eb6256f671e5fc5fbf245f6a6cf12"
+  },
+  "event_map_sha256": "7dec35a350d908cbfea3f21a1fe69186ef5874fcfac0c27dc5a137a1e7b2a547"
+}

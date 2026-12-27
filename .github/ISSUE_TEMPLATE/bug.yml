@@ -1,0 +1,36 @@
+name: 问题报告 · Bug report
+description: 提交一个可用公开或合成数据复现的问题
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 模块 / Component
+      options:
+        - Simulator
+        - O4 evidence
+        - RF8
+        - Build, docs or packaging
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 项目版本及运行环境 / Version and environment
+      description: 请填版本或提交号、操作系统和浏览器、Node 或 Python 版本
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最小复现 / Steps to reproduce
+      description: 使用合成数据或公开示例。请勿上传真实航迹、原始录像、序列号、令牌或私人文件。
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: 预期和实际结果 / Expected and actual behavior
+      description: 数值问题请附单位、频段、场景与参考依据
+    validations:
+      required: true

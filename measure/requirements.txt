@@ -1,0 +1,3 @@
+# Python 3.11 or 3.12 recommended. Windows, macOS or Linux.
+numpy>=1.26,<3
+pyserial==3.5

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;media-src blob:;base-uri 'none';form-action 'none'">
+<title>AirLink · 双频观测回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17304d;background:#f1f5fa;font:14px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112c46;color:white}header>div,main{max-width:1290px;margin:auto;padding:16px 24px}
+nav,.row,.switch{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between}nav strong{font-size:17px}nav b{color:#79f5cc;letter-spacing:.08em}h1{font-size:25px;letter-spacing:.035em;margin:8px 0}
+h2{font-size:16px;margin:0 0 8px}p{margin:6px 0}.muted,small{color:#556d87}small{font-size:12px}
+.warn{border-left:3px solid #d6791a;background:#fff4e4;color:#7b4509;padding:8px 12px;margin:0 0 16px}
+.panel,.stat{background:white;border:1px solid #dce6ef;border-radius:11px;padding:15px;margin-bottom:12px;min-width:0}
+.stat{padding:12px 16px}.stat b{font-size:21px;display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:14px;align-items:start}
+.tag{display:inline-block;border-radius:4px;padding:2px 6px;background:#f1f5fa;color:#274d76;font-size:12px}
+.leg{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 5px 0 0}
+button,select,input{font:inherit;max-width:100%;color:inherit;cursor:pointer}button,select{background:white;border:1px solid #cad9e7;border-radius:6px;padding:5px 9px}button:hover,button:focus,button.chosen{background:#e6f2ff;color:#0956b8;border-color:#6faff6}
+:focus-visible{outline:3px solid #dd821b;outline-offset:1px}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+canvas{width:100%;height:167px;display:block;margin:5px 0 10px;touch-action:pan-y;cursor:crosshair}
+#history{max-height:655px;overflow:auto}#history button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px;overflow-wrap:anywhere}
+#history small{display:block}.time{color:#1461b9;font-size:17px}#current{flex:1;min-width:115px;accent-color:#1865c1}
+#desc,#range,#readings{padding:9px;background:#f1f7fb;border-radius:6px;margin-top:9px;overflow-wrap:anywhere}#readings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#readings b{display:block}#readings>div:first-child{border-right:1px solid #c7d6e8}
+footer{font-size:12px;color:#597089;padding-bottom:18px}#titleRun{overflow-wrap:anywhere}
+@media(max-width:850px){header>div,main{padding:12px}.work{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:7px}.stat{padding:8px;margin:0}.stat b{font-size:18px}.stats{margin-bottom:10px}#history{max-height:245px}.panel{padding:10px}h1{font-size:21px}.row,.switch{gap:7px}}
+@media(max-width:430px){#readings{grid-template-columns:1fr}#readings>div:first-child{border:0}canvas{height:145px}.tag{font-size:11px}}
+.filmvideo{width:100%;max-height:365px;display:block;background:#152d4d;border-radius:7px;margin:10px 0}
+#matches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.match{background:#f4f8fc;border-radius:6px;padding:9px}.match b{display:block}.match button{font-size:12px;margin:5px 0}
+@media(max-width:760px){#matches{grid-template-columns:1fr}.match button{margin:4px;display:block}}
+</style>
+<header><div><nav><strong><b>◩ AIRLINK</b>　接收侧测量</strong><span id="titleRun"></span></nav><h1>双频观测与画面事件</h1></div></header>
+<main>
+<div id="banner" class="warn"></div>
+<div class="stats" id="stats"></div>
+<div class="work">
+<section class="panel">
+<div class="bar">
+<div class="row"><label>上图 <select id="mode"><option value="m_mv">主探头 mV</option><option value="r_mv">遥控器参考 mV</option><option value="a_mv">飞机参考 mV</option><option value="y_mv">辅助探头 mV</option><option value="m_dbm">主探头总功率 dBm</option><option value="y_dbm">辅助总功率 dBm</option></select></label>
+<label>时间窗 <select id="width"><option value="0">全程</option><option value="5000">5 s</option><option value="1000">1 s</option><option value="500">500 ms</option><option value="250">250 ms</option><option value="50">50 ms</option></select></label></div>
+<div class="row"><button id="back">−10 ms</button><button id="next">+10 ms</button></div>
+</div>
+<div class="row" style="margin-top:9px"><span class="time" id="stamp"></span><input type="range" min="0" step="1" value="0" id="current" aria-label="射频时间毫秒"></div>
+<div id="desc"></div>
+<div id="film" style="margin-top:10px" hidden>
+<div class="row"><button id="choose">联动本地原片</button><input id="filmFile" type="file" accept="video/*" hidden></div>
+<small id="filmNote">只在本机打开原片。视频联动用于目视复核，数据表的时刻保持不变。</small>
+<div id="filmDeck" hidden><video class="filmvideo" id="movie" playsinline controls muted preload="metadata"></video>
+<div class="row"><button id="readMovie">定位当前帧</button><button id="firstFlash">查看第一闪</button><button id="correctFlash">把当前帧设为第一闪</button><button id="original">清零修正</button><button id="toggleControls">显示或隐藏播放条</button><button id="release">卸载影片</button></div>
+<small id="filmTime" aria-live="polite"></small></div></div>
+<div class="bar" style="margin-top:12px"><b id="name24"></b><small id="value24"></small></div>
+<canvas id="c0" aria-label="2.4 GHz 传感器时间图"></canvas>
+<div class="bar"><b id="name58"></b><small id="value58"></small></div>
+<canvas id="c1" aria-label="5.8 GHz 传感器时间图"></canvas>
+<div id="key" class="row"></div>
+<div id="readings"></div><small id="noiseInfo"></small>
+</section>
+<aside class="panel">
+<h2>逐条核对</h2>
+<label>选择事件 <select id="pick" aria-label="选择事件"></select></label>
+<div id="history"></div><small>只有同步覆盖内且可判定的起点会移动游标。每个编号对应原事件表一行。</small>
+</aside>
+</div>
+<section class="panel" id="est">
+<div class="bar"><h2>条件分离 · 有效毫秒窗</h2><div class="row"><select id="which" aria-label="条件分离频段"><option value="0">2.4 GHz</option><option value="1">5.8 GHz</option></select><span><i class="leg" style="background:#236bd8"></i>S</span><span><i class="leg" style="background:#008367"></i>I</span><span class="muted">dBm</span></div></div>
+<canvas id="c2" aria-label="条件分离功率图"></canvas><div id="range"></div>
+<p class="muted">只显示通过检验的条件点。浅色带是输入误差区间传播后的相容范围，不表示统计置信度。空白代表该处不支持同时给出两个点值。噪声来自外部探头的单独测量或假设。</p>
+</section>
+<section class="panel" id="comparison" hidden><h2>事件前 250 ms 与对照时段</h2>
+<div id="matches"></div>
+<small>单位为 mV。M 和 R 显示各时段 1 ms 电压均值的中位数。差值按事件前减去对照计算。窗口止于最早可能的显示起点之前。两侧对照按时间选择，距所有已标事件至少 2 s，最多查找 30 s。原始电压的变化不能直接解释成干扰。</small>
+</section>
+<section class="panel"><h2>怎样读图</h2>
+<p>游标单位为毫秒。橙色带为已复核的画面事件，虚线标记所选起点，游标附近淡红色为所选起点的对时范围。缩放时每列保留区间内最小与最大值，状态条显示对应列的中间时刻。导出表保留 1 ms 数据。</p>
+<p id="hints"></p><p>主探头记录通带内总能量，可能含遥控器自身发射。两条曲线不能确定哪一段承担图传。能量和故障同时发生也不能单独确定原因。</p>
+</section>
+<footer>Air 3S + RC 2　·　本地文件　·　发射机与接收端内部状态不可见　·　显示时刻与射频接收时刻分开报告</footer>
+</main>
+<script>
+'use strict'
+const d=/*RF8_DATA*/, m=d.meta, $=x=>document.getElementById(x), buf=Uint8Array.from(atob(d.data),x=>x.charCodeAt(0));d.data=null
+const q=new Int16Array(buf.buffer), N=d.n, ids=d.cols, labels={aligned:'已对时',outside_sync:'同步范围外',left_censored:'开始前已存在',masked:'起点被遮挡',uncertain:'无法判定'}
+const col=(b,k)=>{const from=(b*(ids.length+1)+(k==='status'?ids.length:ids.indexOf(k)))*N;return q.subarray(from,from+N)}
+const at=(b,k,x)=>{const v=col(b,k)[x];return v===-32768?null:v/(k.endsWith('mv')||k==='status'?1:100)}
+const names=['24','58'],bands=['2.4 GHz','5.8 GHz'],ink=['#236bd8','#008367'],f=(x,n=2)=>x==null?'—':x.toFixed(n),pc=x=>x<1&&x>.9995?'>99.9%':f(x*100,1)+'%'
+const add=(a,b,c)=>{const el=document.createElement(b);if(c!=null)el.textContent=c;a.appendChild(el);return el}
+const txt=(k,x)=>$(k).textContent=x
+const stat=(a,b,c)=>{const z=add($('stats'),'div');z.className='stat';add(z,'small',a);add(z,'b',b);add(z,'small',c)}
+txt('titleRun',m.run+'　·　'+m.channels+' 路　·　'+m.rate+' 次/秒/路')
+txt('banner',(m.kind==='simulation'?'演示 · 全部数据均为合成，不能用于评价 DJI。':m.scene==='field'?'飞行观察 · 只记录地面外部探头，不进行飞行中分离。':'地面台架 · 仅代表机外参考面，不能推断 DJI 内部 SINR。')+'  '+(m.profile?'标定方案 '+m.profile:'未载入标定，仅显示电压。'))
+for(const op of $('mode').options){
+ const key=op.value[0].toUpperCase(),need={M:2,R:4,A:6,Y:8}[key]
+ if(need>m.channels||op.value.endsWith('dbm')&&!m.calibrated_ports.includes(key+'24'))op.disabled=true
+}
+if(m.noise_ref)txt('noiseInfo','整场固定 N 参考　'+names.map((key,i)=>{
+ const v=m.noise_ref['M'+key]
+ return bands[i]+' '+f(v.dbm)+' ± '+f(v.u_db)+' dBm（'+(v.basis==='assumption'?'假设':'表征')+'）'
+}).join('　'))
+const aligned=d.events.filter(x=>x.status==='aligned')
+stat('采集时长',m.seconds+' s',m.invalid_adc_ms+' ms 存在采样异常')
+stat('已对时的事件',aligned.length+' / '+d.events.length,d.clock?'起点范围 ±'+f(d.clock.total_bound_ms,1)+' ms':'未导入视频标记')
+for(let i=0;i<2;i++){const a=m.quality[names[i]];stat(bands[i]+' · 原始可读',pc(a.raw_fraction),'有条件估计 '+pc(a.usable_fraction))}
+const swatches={drift:'#b62863',extrapolation:'#967336',relative:'#91b0ce',total_only:'#789bb3',no_air_witness:'#7e9cb0',no_air:'#ccdbe5',unqualified:'#899aac',own:'#843eb0',guard:'#d9dde1',bad_adc:'#b53234',out_of_range:'#ca4061',conditional:'#10a284',incompatible:'#e58536',one_sided:'#caa952',wide:'#cab56c',nominal_outside:'#bf6749'}
+for(let i=0;i<d.codes.length;i++){
+ const c=d.codes[i]; if(!names.some(x=>m.quality[x].ms[c]))continue
+ const el=add($('key'),'small');const leg=add(el,'i');leg.className='leg';leg.style.background=swatches[c]||'#eee';el.append(d.status[i])
+}
+$('current').max=N-1
+let pos=0, ev=null, left=0, size=N
+const pick=($('pick'))
+function selectEvent(i){
+ ev=d.events[i]||null
+ pick.value=i
+ for(const b of $('history').children)b.classList.toggle('chosen',+b.dataset.i===i)
+ if(ev&&ev.status==='aligned'){pos=Math.min(N-1,Math.round(ev.rf_start_ms));$('width').value='1000'}
+ draw();comparisons();if(ev?.status==='aligned')seek()
+}
+add(pick,'option','无选中事件').value=-1
+for(let i=0;i<d.events.length;i++){
+ const ev=d.events[i],name=d.eventNames[ev.event]
+ add(pick,'option',(i+1)+' · '+name).value=i
+ const b=add($('history'),'button');b.dataset.i=i;b.onclick=()=>selectEvent(i)
+ add(b,'b',name+'　'+f(ev.video_start_ms/1000,3)+' s');add(b,'small',labels[ev.status]+'　'+ev.event_id)
+}
+if(!d.events.length)add($('history'),'p','本文件没有事件行。')
+pick.onchange=()=>selectEvent(+pick.value)
+function chart(cv,b,keys,colors){
+ const w=cv.clientWidth,h=cv.clientHeight,s=window.devicePixelRatio||1
+ if(!w||!h)return
+ cv.width=Math.floor(w*s);cv.height=Math.floor(h*s)
+ const c=cv.getContext('2d');c.scale(s,s)
+ const x0=45,y0=9,tall=h-44,wide=w-x0-12,end=left+size
+ const X=x=>x0+wide*(x-left)/size
+ const status=col(b,'status'),data=keys.map(k=>col(b,k))
+ const scale=keys[0].endsWith('mv')?1:100
+ let lo=Infinity,hi=-Infinity
+ const area=keys.length>1?['s_lo_dbm','s_hi_dbm','i_lo_dbm','i_hi_dbm'].map(k=>col(b,k)):[]
+ for(const a of data)for(let i=left;i<end;i++)if(a[i]!==-32768){lo=Math.min(lo,a[i]);hi=Math.max(hi,a[i])}
+ const empty=lo===Infinity
+ if(empty){lo=0;hi=scale}else{
+ const pad=Math.max(scale*(area.length?6:.5),(hi-lo)*.1);lo-=pad;hi+=pad
+ }
+ const Y=v=>y0+tall*(hi-v)/(hi-lo)
+ c.fillStyle='#f7fafc';c.fillRect(x0,y0,wide,tall)
+ for(const e of aligned){if(e.rf_start_ms>=end||(e.rf_end_ms||e.rf_start_ms)<left)continue
+ const st=Math.max(x0,X(e.rf_start_ms));c.fillStyle='rgba(245,161,48,.16)';c.fillRect(st,y0,Math.max(1,Math.min(X(e.rf_end_ms||e.rf_start_ms),x0+wide)-st),tall)}
+ if(ev?.status==='aligned'){
+ const l=Math.max(x0,X(ev.rf_onset_lo_ms)),r=Math.min(x0+wide,X(ev.rf_onset_hi_ms));c.fillStyle='rgba(210,51,51,.14)';c.fillRect(l,y0,Math.max(0,r-l),tall)
+ const x=X(ev.rf_start_ms);if(x>=x0&&x<=x0+wide){c.strokeStyle='#d5872e';c.setLineDash([4,3]);c.beginPath();c.moveTo(x,y0);c.lineTo(x,y0+tall);c.stroke();c.setLineDash([])}
+ }
+ c.font='11px system-ui';c.textAlign='right'
+ for(let i=0;i<4;i++){
+ const v=lo+(hi-lo)*i/3;c.fillStyle='#60738a';if(!empty)c.fillText(f(v/scale,hi-lo<scale*10?1:0),x0-4,Y(v)+4)
+ c.fillStyle='#dae5ed';c.fillRect(x0,Y(v),wide,.8)
+ }
+ let steps=w>430?5:3
+ for(let i=0;i<=steps;i++){c.fillStyle='#63758a';c.textAlign=i===0?'left':(i===steps?'right':'center')
+ c.fillText(String(Math.round(left+size*i/steps)),x0+wide*i/steps,h-2)}
+ const inc=Math.min(wide,size),width=wide/inc
+ for(let j=0;j<inc;j++){
+ const a=left+Math.floor(j*size/inc),t=left+Math.floor((j+1)*size/inc)
+ const x=x0+j*width;c.fillStyle=swatches[d.codes[status[Math.floor((a+t-1)/2)]]]||'#ddd';c.fillRect(x,y0+tall+5,width+.6,8)
+ }
+ for(let k=0;k<data.length;k++){
+ let prev=null;c.strokeStyle=colors[k];c.fillStyle=colors[k];c.lineWidth=1.45
+ for(let j=0;j<inc;j++){
+ const a=left+Math.floor(j*size/inc),t=left+Math.floor((j+1)*size/inc)
+ let mn=Infinity,mx=-Infinity,low=Infinity,high=-Infinity,valid=0
+ for(let i=a;i<t;i++){const v=data[k][i];if(v===-32768)continue;mn=Math.min(v,mn);mx=Math.max(v,mx);valid++
+ if(area.length){low=Math.min(low,area[2*k][i]);high=Math.max(high,area[2*k+1][i])}}
+ if(!valid){prev=null;continue}
+ const x=x0+(j+.5)*width
+ if(area.length){c.globalAlpha=.16;c.fillRect(x-width*.5,Y(high),width+.3,Math.max(1,Y(low)-Y(high)));c.globalAlpha=1}
+ c.fillRect(x-.65,Y(mx),1.3,Math.max(1.5,Y(mn)-Y(mx)))
+ if(prev&&valid===t-a){c.beginPath();c.moveTo(...prev);c.lineTo(x,Y(data[k][a]));c.stroke()}
+ prev=valid===t-a?[x,Y(data[k][t-1])]:null
+ }}
+ c.fillStyle='#152d4d';c.fillRect(X(pos+.5),y0,1.2,tall+14)
+ if(empty){c.textAlign='center';c.fillText('此窗口没有合格读数',x0+wide/2,y0+tall*.5)}
+ cv.onclick=e=>{const rect=cv.getBoundingClientRect();move(left+Math.floor(size*(e.clientX-rect.left-x0)/wide))}
+}
+function move(val){pos=Math.max(0,Math.min(N-1,val));draw();seek()}
+function draw(){
+ size=Math.min(+$('width').value||N,N);left=Math.max(0,Math.min(N-size,pos-Math.floor(size/2)))
+ $('current').value=pos;txt('stamp',pos+' ms')
+ txt('desc',ev?(ev.event_id+' · '+d.eventNames[ev.event]+'　'+labels[ev.status]+(ev.status==='aligned'?'　显示起点映射 '+f(ev.rf_start_ms)+' ± '+f(ev.total_bound_ms)+' ms'+(ev.possible_input_lo_ms!==''?'　假设时延窗口 '+f(ev.possible_input_lo_ms,1)+'–'+f(ev.possible_input_hi_ms,1)+' ms':''):'　该条不做射频匹配，游标位置不变。')):'移动滑块或点击图中一点查看同步读数。')
+ const metric=$('mode').value
+ $('readings').replaceChildren()
+ for(let b=0;b<2;b++){
+ const label=names[b];txt('name'+label,bands[b]+' · '+$('mode').selectedOptions[0].text)
+ txt('value'+label,f(at(b,metric,pos),metric.endsWith('mv')?0:2)+'　'+d.status[at(b,'status',pos)])
+ chart($('c'+b),b,[metric],[ink[b]])
+ let part=add($('readings'),'div');add(part,'b',bands[b]);add(part,'div','M '+f(at(b,'m_mv',pos),0)+' mV　Y '+f(at(b,'y_mv',pos),0)+' mV')
+ add(part,'small','R '+f(at(b,'r_mv',pos),0)+' mV　A '+f(at(b,'a_mv',pos),0)+' mV')
+ }
+ $('est').hidden=!m.noise||!Object.keys(m.noise).length
+ if(!$('est').hidden){const b=+$('which').value;chart($('c2'),b,['s_dbm','i_dbm'],ink)
+ const fmt=k=>f(at(b,k+'_dbm',pos))+' ['+f(at(b,k+'_lo_dbm',pos))+', '+f(at(b,k+'_hi_dbm',pos))+']'
+ txt('range','S '+fmt('s')+' dBm　I '+fmt('i')+' dBm　N '+fmt('n')+' dBm（'+(m.noise[names[b]]==='assumption'?'假设值':'参考面表征')+'）　SINR '+f(at(b,'sinr_db',pos))+' ['+f(at(b,'sinr_lo_db',pos))+', '+f(at(b,'sinr_hi_db',pos))+'] dB　— 表示无合格点值或无有限 dB 边界。')}
+}
+const mv=$('movie'),clock=d.clock
+let filmSource='',ready=false,offset=0,ticket=0,playStep=0
+$('film').hidden=!clock
+function filmStatus(note,bad=false){
+ const target=$('filmNote');target.textContent=note;target.style.color=bad?'#9c352b':'#3f556e'
+}
+function unload(){
+ ticket++;ready=false;mv.pause()
+ if(filmSource)URL.revokeObjectURL(filmSource)
+ filmSource='';mv.removeAttribute('src');mv.load();$('filmDeck').hidden=true;$('filmFile').value='';offset=0
+ filmStatus('只在本机打开原片。视频联动用于目视复核，数据表的时刻保持不变。')
+}
+async function attach(file){
+ unload()
+ if(!file)return
+ const id=ticket
+ try{
+   const tag=clock.preview
+   let verified=false
+   if(tag&&file.size!==tag.bytes)throw Error('文件大小与对时所用原片不同。')
+   if(tag&&globalThis.crypto?.subtle){
+     const n=Math.min(65536,file.size),a=new Uint8Array(n*4)
+     for(let i=0;i<4;i++){
+       const from=Math.floor(i*(file.size-n)/3)
+       a.set(new Uint8Array(await file.slice(from,from+n).arrayBuffer()),i*n)
+     }
+     const bytes=await crypto.subtle.digest('SHA-256',a)
+     const code=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')
+     if(code!==tag.sample_sha256)throw Error('原片抽样摘要不一致。请检查架次、剪辑或转码。')
+     verified=true
+   }
+   if(id!==ticket)return
+   mv.onloadedmetadata=()=>{
+     if(id!==ticket)return
+     if(!Number.isFinite(mv.duration)||Math.abs(mv.duration*1000-clock.duration_ms)>Math.max(120,clock.interval_ms*3)){
+        unload();filmStatus('时长与同步记录不符，已停用联动。请使用对时的未剪辑实时录像。',true);return
+     }
+     ready=true;$('filmDeck').hidden=false
+     const leading=clock.first_pts_ms!=null&&Math.abs(clock.first_pts_ms)>5
+     filmStatus((verified?'原片大小和抽样摘要一致。':'未能核对摘要，请人工确认录像与场次。')+(leading?' 首帧 PTS 非零，请对准第一次闪灯。':' 请复查第一闪。')+' 浏览器定位只用于复核。',!verified||leading)
+     seek()
+   }
+   mv.onerror=()=>{if(id===ticket){unload();filmStatus('浏览器无法播放此片，请改用支持原片格式的浏览器。',true)}}
+   filmSource=URL.createObjectURL(file)
+   mv.controls=true;mv.src=filmSource
+ }catch(e){if(id===ticket)filmStatus(e.message,true)}
+}
+function seek(){
+ if(!ready)return
+ mv.pause()
+ if(pos<clock.valid_rf_ms[0]||pos>clock.valid_rf_ms[1]){
+    txt('filmTime','超出同步标记范围，视频停在上次位置。');return
+ }
+ const v=(pos-clock.intercept_ms)/clock.slope+offset
+ if(v>=0&&v<mv.duration*1000){
+   mv.currentTime=v/1000
+   txt('filmTime','游标对应 '+f(v,1)+' ms　预览修正 '+f(offset,1)+' ms')
+ }
+}
+function follow(time){
+ if(!ready)return
+ const rf=(time*1000-offset)*clock.slope+clock.intercept_ms
+ if(rf<clock.valid_rf_ms[0]||rf>clock.valid_rf_ms[1]){
+   txt('filmTime','同步标记之外，射频游标已暂停。');return
+ }
+ txt('filmTime','播放 '+f(time*1000,1)+' ms　预览修正 '+f(offset,1)+' ms')
+ pos=Math.max(0,Math.min(N-1,Math.round(rf)));draw()
+}
+$('choose').onclick=()=>$('filmFile').click()
+$('toggleControls').onclick=()=>{mv.controls=!mv.controls}
+$('filmFile').onchange=e=>attach(e.target.files[0])
+$('release').onclick=unload
+$('firstFlash').onclick=()=>{if(ready){mv.pause();mv.currentTime=(clock.first_edge_video_ms+offset)/1000}}
+$('correctFlash').onclick=()=>{
+ if(!ready)return
+ const adj=mv.currentTime*1000-clock.first_edge_video_ms
+ if(Math.abs(adj)>150){txt('filmTime','当前画面离第一闪太远，未修正。');return}
+ offset=adj;pos=Math.ceil(clock.valid_rf_ms[0]);draw()
+ txt('filmTime','已指向首个有线标记。预览修正 '+f(offset,1)+' ms，未改变数据表。')
+}
+$('original').onclick=()=>{offset=0;seek()}
+$('readMovie').onclick=()=>{mv.pause();follow(mv.currentTime)}
+mv.ontimeupdate=()=>{if(!mv.paused&&!mv.requestVideoFrameCallback)follow(mv.currentTime)}
+mv.onplay=()=>{
+ if(!mv.requestVideoFrameCallback)return
+ const epoch=++playStep
+ function tick(t,meta){
+    if(!ready||epoch!==playStep||mv.paused)return
+    follow(meta.mediaTime)
+    mv.requestVideoFrameCallback(tick)
+ }
+ mv.requestVideoFrameCallback(tick)
+}
+addEventListener('pagehide',()=>{if(filmSource)unload()})
+const refs=d.controls||[], labels2={pre:'事件前',control_earlier:'前侧对照',control_later:'后侧对照'}
+function comparisons(){
+ const a=$('matches');a.replaceChildren()
+ const chosen=refs.filter(x=>x.event_id===ev?.event_id)
+ $('comparison').hidden=!chosen.length
+ for(const x of chosen){
+   const b=add(a,'div');b.className='match'
+   const note={no_control:'附近无合适对照',outside_sync:'界外',other_event:'有其他事件',coverage_low:'有效数据不足'}
+   add(b,'b',x.band_ghz+' GHz　'+labels2[x.role])
+   if(x.status!=='ok'){add(b,'div',note[x.status]||x.status);continue}
+   let btn=add(b,'button',x.start_ms+' 至 '+x.end_ms+' ms')
+   btn.onclick=()=>{$('width').value=500;move(Math.floor((+x.start_ms + +x.end_ms)/2))}
+   const value=s=>s===''?'—':f(+s,1)
+   add(b,'div','M '+value(x.m_p50_mv)+'　R '+value(x.r_p50_mv))
+   if(x.role!=='pre')add(b,'small','差值　M '+value(x.delta_m_p50_mv)+'　R '+value(x.delta_r_p50_mv))
+ }
+}
+txt('hints','M 是主探头，Y 是辅助探头，R 靠近遥控器，A 为台架飞机侧参考。电压转成功率需要校准，AD8318 常随输入变强而降低，ADL5902 通常相反。')
+$('back').onclick=()=>move(pos-10);$('next').onclick=()=>move(pos+10)
+$('current').oninput=e=>move(+e.target.value)
+for(const key of ['mode','width','which'])$(key).onchange=draw
+window.addEventListener('resize',draw);selectEvent(d.events.findIndex(e=>e.status==='aligned'))
+</script>
+</html>

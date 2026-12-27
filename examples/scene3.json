@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "scene": "field",
+  "name": "郊野巡航",
+  "seed": 4173,
+  "stepMs": 20,
+  "direction": "down",
+  "policy": "auto",
+  "ground": {
+    "x": 0,
+    "y": 0,
+    "z": 1.6
+  },
+  "track": [
+    {
+      "t": 0,
+      "x": 95,
+      "y": -62,
+      "z": 50,
+      "yaw": 63,
+      "pitch": 0,
+      "roll": 0
+    },
+    {
+      "t": 50,
+      "x": 720,
+      "y": 152,
+      "z": 88,
+      "yaw": 86,
+      "pitch": 0,
+      "roll": 0
+    },
+    {
+      "t": 107,
+      "x": 1510,
+      "y": 74,
+      "z": 100,
+      "yaw": 100,
+      "pitch": 0,
+      "roll": 0
+    },
+    {
+      "t": 165,
+      "x": 2310,
+      "y": -225,
+      "z": 116,
+      "yaw": 111,
+      "pitch": 0,
+      "roll": 0
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "t",
+      "name": "林带",
+      "kind": "trees",
+      "height": 17,
+      "polygon": [
+        {
+          "x": 166,
+          "y": -9
+        },
+        {
+          "x": 242,
+          "y": -9
+        },
+        {
+          "x": 242,
+          "y": 30
+        },
+        {
+          "x": 166,
+          "y": 30
+        }
+      ]
+    },
+    {
+      "id": "r",
+      "name": "低丘",
+      "kind": "ridge",
+      "height": 45,
+      "polygon": [
+        {
+          "x": 812,
+          "y": 5
+        },
+        {
+          "x": 1072,
+          "y": 5
+        },
+        {
+          "x": 1072,
+          "y": 125
+        },
+        {
+          "x": 812,
+          "y": 125
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "center": 2437,
+      "bw": 20,
+      "airEirp": 19,
+      "groundEirp": 18,
+      "airGain": 2,
+      "groundGain": 4,
+      "nfAir": 7,
+      "nfGround": 5.5,
+      "calibration": {
+        "bias100": 0,
+        "exponent": 2,
+        "sigma": 0,
+        "source": "初始自由空间"
+      }
+    },
+    {
+      "center": 5789.5,
+      "bw": 20,
+      "airEirp": 25,
+      "groundEirp": 23,
+      "airGain": 2,
+      "groundGain": 4,
+      "nfAir": 8,
+      "nfGround": 6.5,
+      "calibration": {
+        "bias100": 0,
+        "exponent": 2,
+        "sigma": 0,
+        "source": "初始自由空间"
+      }
+    }
+  ],
+  "antenna": {
+    "pointing": "omni",
+    "azimuth": 90,
+    "elevation": 12,
+    "hpbw": 82,
+    "airPattern": true,
+    "bodyLoss": 2,
+    "polFloor": 12,
+    "branches": 2,
+    "corr": 0.45,
+    "miscLoss": 1.5
+  },
+  "channel": {
+    "mode": "fading",
+    "reflect": true,
+    "diffraction": true,
+    "polarization": "TM",
+    "groundEps": 9,
+    "conductivity": 0.025,
+    "roughness": 0.022,
+    "sigma": 1.6,
+    "decorrelation": 32,
+    "crossBand": 0.68,
+    "kLoS": 13,
+    "kNLoS": -3,
+    "delayNs": 26,
+    "foliage": 0.28,
+    "noiseTemp": 290,
+    "acsDb": 32,
+    "bins": 16
+  },
+  "service": {
+    "videoMbps": 9,
+    "commandMbps": 0.25,
+    "deadlineMs": 175,
+    "overhead": 0.68,
+    "downShare": 0.8,
+    "threshold": 5,
+    "margin": 1.5,
+    "filterMs": 200,
+    "holdMs": 500,
+    "hysteresisDb": 1.3,
+    "switchMs": 110,
+    "gapDb": 3.5
+  },
+  "sources": [
+    {
+      "id": "a",
+      "name": "民居热点",
+      "x": -150,
+      "y": -30,
+      "z": 2,
+      "active": true,
+      "center": 2437,
+      "bw": 20,
+      "eirp": 14,
+      "duty": 0.12,
+      "onMs": 30,
+      "extraLoss": 9,
+      "exponent": 2.35,
+      "leakageDb": 29
+    }
+  ],
+  "traces": [
+    null,
+    null
+  ]
+}

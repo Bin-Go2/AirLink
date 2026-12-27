@@ -1,0 +1,13 @@
+﻿run_id,time_block,scene,planned_mode,planned_band_code,seconds,observed_band,mode_evidence,air_fw,rc_fw,fly_version,rig,temperature_c,enhanced_4g,raw_file,video_file,review_a,review_b,exceptions
+B01,1,bench,fixed,24,60,,,,,,,,,,,,,
+B02,1,bench,fixed,58,60,,,,,,,,,,,,,
+B03,1,bench,fixed,58,60,,,,,,,,,,,,,
+B04,1,bench,fixed,24,60,,,,,,,,,,,,,
+B05,2,bench,fixed,58,60,,,,,,,,,,,,,
+B06,2,bench,fixed,24,60,,,,,,,,,,,,,
+B07,2,bench,fixed,24,60,,,,,,,,,,,,,
+B08,2,bench,fixed,58,60,,,,,,,,,,,,,
+B09,3,bench,fixed,24,60,,,,,,,,,,,,,
+B10,3,bench,fixed,58,60,,,,,,,,,,,,,
+B11,3,bench,fixed,24,60,,,,,,,,,,,,,
+B12,3,bench,fixed,58,60,,,,,,,,,,,,,

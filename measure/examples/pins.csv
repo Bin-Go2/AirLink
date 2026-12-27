@@ -1,0 +1,12 @@
+﻿gpio,physical_pin,direction,purpose,connection
+GP14,19,in,optional_PPS,"3.3 V conditioned only, normal kit open"
+GP15,20,out,LED,"470 ohm then LED anode, cathode to GND"
+GP16,21,in,DOUTA,AD7606 DB7
+GP17,22,out,CS,AD7606 CS
+GP18,24,out,SCLK,AD7606 RD/SCLK
+GP19,25,in,FRSTDATA,"first word flag, not MOSI"
+GP20,26,in,BUSY,AD7606 BUSY
+GP21,27,out,CONVST,both ADC CONVST A and B together
+GP22,29,out,RESET,active high
+GND,18/23/28,gnd,common ground,see Hardware.md
+3V3 OUT,36,supply,optional VDRIVE only,"isolated digital rail only, check board, NEVER connect 5 V"

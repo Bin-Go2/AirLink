@@ -1,0 +1,17 @@
+name: 功能与研究建议 · Proposal
+description: 提出模型、测量方法或使用体验改进建议
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: 要解决的具体问题 / Question
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 适用范围、可用证据与验证方法 / Scope and validation
+      description: 提供可公开的论文、规范或脱敏统计。请勿上传真实飞行录像和原始射频内容。
+    validations:
+      required: true

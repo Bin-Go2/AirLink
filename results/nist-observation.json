@@ -1,0 +1,95 @@
+{
+  "doi": "https://doi.org/10.18434/T44S3N",
+  "directory": "https://s3.amazonaws.com/nist-ics-wireless/measurements/passive_meas/NIST%20MachineShop/",
+  "sha256": {
+    "Loc1_MidSouth_freqs_1.txt": "32e71aabda24509148d0d791f601234ed5defc6bec3fe9c2b5b8fe35f648c0f2",
+    "Loc1_MidSouth_r_one_001.csv": "7c59979e87edcaedc219160e03c5df2b811a5ee86c9431661d426abe33e73537",
+    "Loc1_MidSouth_freqs_2.txt": "7c7c6898de0cbfb273460c421abf37fce3c95e3a23fcfff009653ecd6633d9bc",
+    "Loc1_MidSouth_r_two_001.csv": "450fe4592daf8dc7390eaa2513f736977b4ffc8a09156ae1ed37edaf63746f04"
+  },
+  "run": "Loc1_MidSouth / 001",
+  "date": "2015-04-07",
+  "channels": [
+    {
+      "center": 2412,
+      "rbwHz": 100000.0,
+      "stepHz": 100000.0,
+      "sweepS": 0.266933,
+      "bins": 16,
+      "p05": -0.600921085274426,
+      "p95": 20.316215525466742,
+      "maximum": 34.21827789985554,
+      "above3": 141,
+      "above6": 84,
+      "above10": 51
+    },
+    {
+      "center": 2437,
+      "rbwHz": 100000.0,
+      "stepHz": 100000.0,
+      "sweepS": 0.266933,
+      "bins": 16,
+      "p05": -0.6485300552404072,
+      "p95": 11.888380525839786,
+      "maximum": 17.76591128822083,
+      "above3": 111,
+      "above6": 94,
+      "above10": 56
+    },
+    {
+      "center": 2462,
+      "rbwHz": 100000.0,
+      "stepHz": 100000.0,
+      "sweepS": 0.266933,
+      "bins": 16,
+      "p05": -0.5655902589612087,
+      "p95": 6.153427369346493,
+      "maximum": 12.320048344775216,
+      "above3": 83,
+      "above6": 33,
+      "above10": 1
+    },
+    {
+      "center": 5745,
+      "rbwHz": 100000.0,
+      "stepHz": 101379.310345,
+      "sweepS": 0.280333,
+      "bins": 16,
+      "p05": -0.4936906655558834,
+      "p95": 0.4567029829134853,
+      "maximum": 0.764825453405539,
+      "above3": 0,
+      "above6": 0,
+      "above10": 0
+    },
+    {
+      "center": 5789.5,
+      "rbwHz": 100000.0,
+      "stepHz": 101379.310345,
+      "sweepS": 0.280333,
+      "bins": 16,
+      "p05": -0.5841200463174387,
+      "p95": 7.7441359356920145,
+      "maximum": 10.683791433599563,
+      "above3": 93,
+      "above6": 44,
+      "above10": 8
+    },
+    {
+      "center": 5825,
+      "rbwHz": 100000.0,
+      "stepHz": 101379.310345,
+      "sweepS": 0.280333,
+      "bins": 16,
+      "p05": -0.496244472455021,
+      "p95": 0.4424748010973817,
+      "maximum": 0.8256997087747043,
+      "above3": 0,
+      "above6": 0,
+      "above10": 0
+    }
+  ],
+  "median_interval_s": 2.352,
+  "n": 601,
+  "span_s": 1420.139
+}

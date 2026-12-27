@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-24",
+  "pages": [
+    {
+      "name": "平台首页",
+      "url": "https://aichannex.bjtu.edu.cn/",
+      "desc": "研究定位、任务入口、场景、硬件和案例"
+    },
+    {
+      "name": "关于我们",
+      "url": "https://aichannex.bjtu.edu.cn/about/",
+      "desc": "北京交通大学现代通信研究所及团队信息"
+    },
+    {
+      "name": "智能预测",
+      "url": "https://aichannex.bjtu.edu.cn/online-simulation/",
+      "desc": "大尺度、地图、小尺度与选址配置"
+    },
+    {
+      "name": "模型广场",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/",
+      "desc": "九个模型条目及详情"
+    },
+    {
+      "name": "应用案例",
+      "url": "https://aichannex.bjtu.edu.cn/application-case/",
+      "desc": "来源标签、案例及频段"
+    },
+    {
+      "name": "模型验证",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate",
+      "desc": "公开验证场景与任务选择"
+    },
+    {
+      "name": "实时推演",
+      "url": "https://aichannex.bjtu.edu.cn/real-time-simulation/",
+      "desc": "多节点案例、回放与权限说明"
+    },
+    {
+      "name": "推演配置",
+      "url": "https://aichannex.bjtu.edu.cn/real-time-simulation/create",
+      "desc": "节点、路径与结果配置"
+    }
+  ],
+  "models": [
+    {
+      "name": "基于Transformer的大尺度预测模型",
+      "task": "大尺度预测",
+      "band": "200 MHz – 5.9 GHz",
+      "where": "城市 / 郊区 / 乡村",
+      "date": "2026-11-20",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-341058723f06455ba169493141a81457",
+      "desc": "遥感、地形和收发端几何特征分支，结合 Swin Transformer 与迁移。列表下限为 200 MHz，详情实验描述从 30 MHz 起。",
+      "note": "郊区 RMSE 4.71 dB 为站方数据。用本地航线留出检验距离与遮挡残差。"
+    },
+    {
+      "name": "基于多模态MoE的大尺度基座模型",
+      "task": "大尺度预测",
+      "band": "800 MHz – 5.9 GHz",
+      "where": "城市 / 郊区",
+      "date": "2026-11-20",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-05350c29d1e04004b569d8d94837cc44",
+      "desc": "以多模态特征和专家路由刻画传播条件，联合估计路径损耗和功率时延谱。",
+      "note": "用损耗替换信号的传播项。路径损耗不能单独确定同频占用或误码率。"
+    },
+    {
+      "name": "基于地物识别的大尺度预测模型",
+      "task": "大尺度预测",
+      "band": "5.9 GHz",
+      "where": "城市",
+      "date": "2026-11-20",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-d24b108ccdbc4c27b048f79a5604a781",
+      "desc": "从地物语义中区分道路、建筑和植被，利用卷积模型预测大尺度损耗。",
+      "note": "本平台用有高度的地物多边形。5.9 GHz 案例不能视作 5.8 GHz 实测。"
+    },
+    {
+      "name": "基于神经传播场的无线电地图模型",
+      "task": "无线电地图",
+      "band": "1 GHz – 10 GHz",
+      "where": "城市 / 郊区",
+      "date": "2026-11-20",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-c2e1f0d4a40f42d09bf2e7371c3166cb",
+      "desc": "以距离项和环境残差重建覆盖，候选直达、反射与透射信息进入条件查询。",
+      "note": "站方在杭州、郑州 112 张室外验证图报告 RMSE 4.097、MAE 2.654 dB。2.6 / 5.8 GHz 属于另留的未见频段。"
+    },
+    {
+      "name": "基于UNet的无线电地图模型",
+      "task": "无线电地图",
+      "band": "200 MHz – 5.9 GHz",
+      "where": "乡村",
+      "date": "2026-11-20",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-578fd9aac5f1490ebd9eea07fcb8b894",
+      "desc": "物理先验结合乡村覆盖分割与多站融合。",
+      "note": "同制式协作信号要区分相位条件。独立共存设备在此按非相干功率叠加。"
+    },
+    {
+      "name": "基于多模态MoE的小尺度基座模型",
+      "task": "小尺度预测",
+      "band": "800 MHz – 5.9 GHz",
+      "where": "城市 / 郊区",
+      "date": "2026-11-20",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-4fdb1bbc44e5469ebec0f51c4386aaa9",
+      "desc": "模型广场单列小尺度任务，详情同样介绍多模态 MoE 与联合学习。",
+      "note": "PDP 约束抽头的功率与时延。只有功率时，不能唯一确定各径相位。"
+    },
+    {
+      "name": "基于Resnet的小尺度预测模型",
+      "task": "小尺度预测",
+      "band": "5.8 GHz",
+      "where": "城市 / 郊区",
+      "date": "2026-11-20",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-f298c826f63c439bbc0d2d0e772ebfe4",
+      "desc": "全局与局部两路影像特征、语义分割与几何信息，输出抽头时延线特征。",
+      "note": "最贴近 5.8 GHz 的公开对照。先比 RMS 时延扩展，再比相同带宽下的频率选择性。"
+    },
+    {
+      "name": "【辅助模型】基站选址",
+      "task": "基站选址",
+      "band": "--",
+      "where": "城市 / 郊区 / 乡村",
+      "date": "2026-11-20",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-0b854fb606794864a62986acf80cf022",
+      "desc": "遗传算法与无线电地图预测配合，按站数或覆盖率优化。",
+      "note": "多站覆盖和单站图传目标不同。工作台可移动地面站，单独观察链路变化。"
+    },
+    {
+      "name": "【辅助模型】通信物理层评估",
+      "task": "物理层通信",
+      "band": "--",
+      "where": "城市 / 郊区 / 乡村",
+      "date": "2026-11-20",
+      "url": "https://aichannex.bjtu.edu.cn/model-square/components/model-detail?modelId=MODEL-602134d90c3040d79c85b0223c6076c1",
+      "desc": "调制、信道、均衡到 BER、EVM 与吞吐，涵盖 PSK、QAM、OOK、OFDM 和 ZF / MMSE。",
+      "note": "平台内置单流星座试验与队列层，适合拆开信道估计、编码和业务假设。"
+    }
+  ],
+  "cases": [
+    {
+      "name": "城区场景1路径损耗预测",
+      "task": "大尺度预测",
+      "model": "基于地物识别的大尺度预测模型",
+      "measured": true,
+      "date": "2026-01-30",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=7f80baad-c8ae-4f95-9b51-6be8ee63ad7f",
+      "freq": 5900.0
+    },
+    {
+      "name": "城区场景2路径损耗预测",
+      "task": "大尺度预测",
+      "model": "基于地物识别的大尺度预测模型",
+      "measured": true,
+      "date": "2026-01-29",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=da6603ee-f452-4b4f-9788-8e62f350d970",
+      "freq": 5900.0
+    },
+    {
+      "name": "城区场景3路径损耗预测",
+      "task": "大尺度预测",
+      "model": "基于多模态MoE的大尺度基座模型",
+      "measured": false,
+      "date": "2026-11-23",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=f0aec6de-c404-47af-9f57-970d76a0447d",
+      "freq": 5900.0
+    },
+    {
+      "name": "城区场景4路径损耗预测",
+      "task": "大尺度预测",
+      "model": "基于多模态MoE的大尺度基座模型",
+      "measured": false,
+      "date": "2026-11-22",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=cee689b9-164a-4584-af46-9dbc05c8db9a",
+      "freq": 1400.0
+    },
+    {
+      "name": "郊区场景1路径损耗预测",
+      "task": "大尺度预测",
+      "model": "基于Transformer的大尺度预测模型",
+      "measured": true,
+      "date": "2026-01-31",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=9e7612e9-5166-4601-b223-10f6c4e413a2",
+      "freq": 425.0
+    },
+    {
+      "name": "郊区场景2路径损耗预测",
+      "task": "大尺度预测",
+      "model": "基于Transformer的大尺度预测模型",
+      "measured": true,
+      "date": "2026-01-21",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=a985a63a-0c3d-44ed-b3fc-f8abffb50626",
+      "freq": 4150.0
+    },
+    {
+      "name": "郊区场景3路径损耗预测",
+      "task": "大尺度预测",
+      "model": "基于Transformer的大尺度预测模型",
+      "measured": true,
+      "date": "2026-01-30",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=9f6f4567-97fd-4562-aebb-ca18525209d0",
+      "freq": 247.5
+    },
+    {
+      "name": "城区场景1无线电地图",
+      "task": "无线电地图",
+      "model": "基于神经传播场的无线电地图模型",
+      "measured": false,
+      "date": "2026-11-12",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=21238cf4-2ec6-4bd7-ad10-02271f2db9fe",
+      "freq": 3500.0
+    },
+    {
+      "name": "郊区场景1无线电地图",
+      "task": "无线电地图",
+      "model": "基于神经传播场的无线电地图模型",
+      "measured": false,
+      "date": "2026-11-13",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=97bf71ad-4d80-4992-b032-cf166e7e8837",
+      "freq": 2100.0
+    },
+    {
+      "name": "乡村场景1无线电地图",
+      "task": "无线电地图",
+      "model": "基于UNet的无线电地图模型",
+      "measured": false,
+      "date": "2026-01-29",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=83c938be-eb72-4871-8a2c-5fedd05b1718",
+      "freq": 5900.0
+    },
+    {
+      "name": "城区场景1功率时延谱估计",
+      "task": "小尺度预测",
+      "model": "基于Resnet的小尺度预测模型",
+      "measured": true,
+      "date": "2026-03-06",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=80c47cb0-08eb-47f1-b788-5b712e4d3f4b",
+      "freq": 5800.0
+    },
+    {
+      "name": "城区场景2功率时延谱估计",
+      "task": "小尺度预测",
+      "model": "基于Resnet的小尺度预测模型",
+      "measured": true,
+      "date": "2026-03-06",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=eac31871-18e7-44e7-97bc-245a76ef92f8",
+      "freq": 5800.0
+    },
+    {
+      "name": "城区场景3功率时延谱估计",
+      "task": "小尺度预测",
+      "model": "基于多模态MoE的小尺度基座模型",
+      "measured": false,
+      "date": "2026-11-21",
+      "url": "https://aichannex.bjtu.edu.cn/model-validate?caseId=9db4d292-78a7-42b3-b4a3-27cf90c19483",
+      "freq": 1400.0
+    }
+  ],
+  "replay": [
+    {
+      "name": "北京城区多链路信道参数推演4",
+      "freq": 1400.0,
+      "date": "11/24",
+      "url": "https://aichannex.bjtu.edu.cn/real-time-simulation/create?mode=replay&caseId=OFFLINE-CASE-752d41a6-e4c3-47e1-8e3b-d71c7197234a",
+      "nodes": [
+        "车辆节点",
+        "基站车辆节点",
+        "基站固定节点",
+        "行人手持节点",
+        "基站无人机节点"
+      ]
+    },
+    {
+      "name": "北京城区多链路信道参数推演3",
+      "freq": 2600.0,
+      "date": "11/23",
+      "url": "https://aichannex.bjtu.edu.cn/real-time-simulation/create?mode=replay&caseId=OFFLINE-CASE-349eaffe-2f6d-413f-836f-5cdb430c933a",
+      "nodes": [
+        "基站车辆节点",
+        "基站无人机节点",
+        "行人手持节点",
+        "无人机节点",
+        "基站固定节点",
+        "基站固定节点"
+      ]
+    },
+    {
+      "name": "北京城区多链路信道参数推演2",
+      "freq": 5900.0,
+      "date": "11/23",
+      "url": "https://aichannex.bjtu.edu.cn/real-time-simulation/create?mode=replay&caseId=OFFLINE-CASE-574d2c5f-18ea-4830-af5d-758f9c719e6c",
+      "nodes": [
+        "基站车辆节点",
+        "行人手持节点",
+        "无人机节点",
+        "基站无人机节点",
+        "基站固定节点",
+        "基站固定节点"
+      ]
+    },
+    {
+      "name": "北京城区多链路信道参数推演1",
+      "freq": 5800.0,
+      "date": "11/22",
+      "url": "https://aichannex.bjtu.edu.cn/real-time-simulation/create?mode=replay&caseId=OFFLINE-CASE-c737462a-0fd3-4510-96d3-97978bfb86fb",
+      "nodes": [
+        "车辆节点",
+        "基站无人机节点",
+        "行人手持节点",
+        "基站车辆节点",
+        "基站固定节点",
+        "基站固定节点"
+      ]
+    }
+  ]
+}

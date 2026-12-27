@@ -1,0 +1,25 @@
+{
+  "scope": "Synthetic stress and integrity test only. Not DJI performance.",
+  "cli_sha256": "efb17797c30d9d65f54b96f2dce13a115eb67d6619cf3d23720a5684ae359676",
+  "node": "v24.22.3",
+  "system": "Linux",
+  "full": true,
+  "runs": 180,
+  "pool_consistency": true,
+  "modelled_targets": 4,
+  "step_ms": 1,
+  "rf_rows": 32400000,
+  "rf_bytes": 1580001468,
+  "dev_runs": 108,
+  "test_runs": 72,
+  "development_features": 191160,
+  "test_features": 128160,
+  "test_scores_verified": true,
+  "peak_child_rss_kib": 808772,
+  "wall_seconds": {
+    "generate": 34.06,
+    "fit": 141.29,
+    "blind": 79.87,
+    "reveal": 73.9
+  }
+}

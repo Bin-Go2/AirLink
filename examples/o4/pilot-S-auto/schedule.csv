@@ -1,0 +1,13 @@
+﻿run_id,block_id,split,aircraft,rc,mode,position,paired_layout,planned_GHz,planned_seconds,planned_direct_mark_seconds,site_id,date,actual_GHz,actual_center_MHz,actual_width_MHz,verified_by,actual_duration_ms,mean_background_class,qc_status,notes
+PSU01R1,PSU01,pilot,Air3S,RC2,auto,1,G2,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU01R2,PSU01,pilot,Air3S,RC2,auto,2,G2,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU01R3,PSU01,pilot,Air3S,RC2,auto,3,G1,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU01R4,PSU01,pilot,Air3S,RC2,auto,4,G1,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU01R5,PSU01,pilot,Air3S,RC2,auto,5,G0,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU01R6,PSU01,pilot,Air3S,RC2,auto,6,G0,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU02R1,PSU02,pilot,Air3S,RC2,auto,1,G1,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU02R2,PSU02,pilot,Air3S,RC2,auto,2,G1,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU02R3,PSU02,pilot,Air3S,RC2,auto,3,G2,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU02R4,PSU02,pilot,Air3S,RC2,auto,4,G2,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU02R5,PSU02,pilot,Air3S,RC2,auto,5,G0,auto,60,2 15 30 45 58,,,,,,,,,,
+PSU02R6,PSU02,pilot,Air3S,RC2,auto,6,G0,auto,60,2 15 30 45 58,,,,,,,,,,

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; media-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>空链 · O4 采集与画面复核</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23205fea'/%3E%3Cpath fill='white' d='M5 24 15 6h3l10 18h-6L16 13l-5 11z'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style></head>
+<body><header><div class="wrap"><div class="brand"><span>◢</span> 空链 <b>AirLink</b></div><div class="right"><i></i>本地处理 · 无上传</div></div></header>
+<main class="wrap">
+<div class="heading"><div><small>FIELD TOOLS　/　AIR 3 · AIR 3S × RC 2</small><h1>图传采集与画面复核</h1></div><div class="nav" id="tabs"><button data-v="target" class="sel">动态标尺</button><button data-v="review">录像复核</button><button data-v="info">场次登记</button></div></div>
+<p id="msg" hidden role="alert"></p>
+<section id="target" class="view">
+<div class="card screen"><div class="top"><b>地面静态测试</b><span class="muted" id="state">标尺待机</span>
+<div class="spacer"></div><button id="start" class="primary">启动标尺</button><button id="full">全屏</button></div>
+<canvas width="1440" height="810" id="clock" aria-label="20 位格雷码时标与移动图案"></canvas></div>
+<div class="twocol"><article class="card"><small>01　布置</small><h2>让两个时标进入同一帧</h2><p>按厂商要求拆桨、固定机体并保持散热。让机载相机拍到全屏标尺，用另一台相机同时拍直视标尺和 RC 2 的实时画面。锁定对焦和曝光，优先 120 fps 或更高的恒速录制。先短录检查快门条纹、裁边和反光。</p></article>
+<article class="card"><small>02　复核</small><h2>先排除录像本身的停顿</h2><p>标尺使用 60 格/秒的计数基准，实际刷新由浏览器和屏幕决定。直视标尺若也停止、相机丢帧或跳帧，请将该段标为未知。RF 同步须用摄入镜头的独立直视标记，不能用经过图传后的时标。</p></article></div>
+</section>
+<section id="review" hidden class="view">
+<div class="card top"><b>场次</b><input id="run" value="A001" aria-label="场次编号" size="11" maxlength="60"><label class="pick primary">载入本地录像<input id="videoInput" type="file" accept="video/*"></label><span id="mediaLabel">支持浏览器可解码的 MP4 / WebM</span><div class="spacer"></div><button id="saveProject">保存复核进度</button><label class="pick">恢复进度<input id="loadProject" type="file" accept=".json"></label></div>
+<div class="reviewgrid">
+<div class="column"><div class="card media">
+<div id="viewport"><video id="video" muted playsinline preload="metadata"></video><span id="empty">视频留在本机。载入后按空格播放或暂停。</span><div id="rect"></div></div>
+<div id="rail"><div id="marks"></div><div id="cursor"></div></div>
+<input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="录像进度">
+<div class="row"><button id="play">播放</button><button id="prev" title="约前一帧">− 帧</button><button id="next" title="约后一帧">+ 帧</button><select id="cameraFps" aria-label="录像帧率"><option>30</option><option>60</option><option selected>120</option><option>240</option><option>25</option><option>50</option></select><span class="muted">fps</span><b id="now">0 ms</b><span class="muted" id="len"></span></div>
+<p class="fine">← → 按设置的帧率近似步进。变帧率和慢动作录像先核对时间基准。标注使用播放器当前时间，可人工修正毫秒数。</p>
+<div class="row"><button id="roi1">框选 RC 2 码带</button><button id="roi2">框选直视码带</button><button id="roi3">框选直视同步灯</button><button id="cancelROI" hidden>取消</button></div><p id="roi" class="fine">只框住两行黑白码带，含两端定位格。框选坐标用于可选的光学检测脚本。</p>
+</div>
+<div class="card"><h2>弱图传文字提示　·　选填</h2>
+<p>只标 DJI Fly 明确提示实时图传弱的首次出现。连续显示只记一次。信号格变化、遥控失联、4G 提示和图传已断开分开记录。</p>
+<div class="row"><label>首次可见<input type="number" min="0" step="any" id="warningMs" placeholder="视频 ms"></label><button id="captureWarning">取当前画面时刻</button><button id="addWarning">记一次提示</button></div>
+<div id="warningList"></div>
+<label class="check"><input type="checkbox" id="warningDone"> 全程能读提示区，已独立核对全部弱图传文字提示（包括零次）</label>
+<p class="fine">不确定或状态栏被遮挡时请勿勾选。保存进度后，可在采集工具里统计这些提示是否早于故障。</p>
+</div>
+<div class="card"><div class="row"><h2>同步标记</h2><div class="spacer"></div><label class="pick">导入<input id="syncImport" type="file" accept=".csv"></label><button id="syncExport">导出 sync.csv</button></div>
+<div class="row"><label>直视标记 <input type="number" id="videoMs" min="0" step="any" placeholder="视频 ms"></label><button id="syncMark">取当前帧</button><label>记录仪 <input type="number" id="rfMs" step="any" placeholder="RF ms"></label><button id="addSync">添加</button></div>
+<p id="syncText" class="fine"></p><div id="syncList"></div></div>
+</div>
+<div class="column"><div class="card"><div class="row"><h2>事件标注</h2><div class="spacer"></div><span class="muted" id="count"></span></div>
+<div class="row stamp"><label>起点 ms<input type="number" step="any" id="a" min="0"><button id="markA">设为起点 [</button></label>
+<label>终点 ms<input type="number" step="any" id="b" min="0"><button id="markB">设为终点 ]</button></label></div>
+<div class="row"><select id="kind" aria-label="画面事件"><option value="freeze">卡顿</option><option value="artifact">花屏</option><option value="video_down">图传中断</option><option value="rc_lost">遥控失联</option><option value="unknown">无法判定</option></select>
+<select id="status" aria-label="复核状态"><option value="uncertain">待复核</option><option value="confirmed">已证实</option></select><button id="add" class="primary">添加事件</button><button hidden id="cancel">取消修改</button></div>
+<p id="criterion" class="hint"></p>
+<div class="row"><label class="pick">导入事件或候选<input id="annImport" type="file" accept=".csv"></label><button id="annExport">导出 events.csv</button></div>
+<div id="annList"></div></div>
+<div class="card"><h2>负样本也要复核</h2><p>待复核及无法判定的片段会从评分中排除。确认完整观看、源画面正常且所有不可用时间均已标注后，才在场次登记中勾选已复核。</p><button id="toInfo">前往场次登记　→</button></div>
+</div></div></section>
+<section id="info" class="view" hidden><div class="card"><div class="row"><h2>本场信息</h2><div class="spacer"></div><label class="pick">按 ID 读取排程<input id="scheduleImport" type="file" accept=".csv" hidden /></label><button id="syncForm">取录像时长</button><button id="videoSummary">导出画面统计</button><button class="primary" id="runExport">导出 runs.csv</button></div>
+<p class="fine">每个场次使用独立目录。只用匿名短标识，不录入地理坐标或设备序列号。重要信息缺失时请保留“仅画面复核”。</p><div id="fields"></div>
+<div class="row"><h2>现场记录　·　试采选填</h2><div class="spacer"></div><button id="saveHere" class="primary">保存本场进度</button></div>
+<p class="fine">由现场记录人员在独立复核后填写。选择「按 ID 读取排程」只会补全分组、分区、机型和选频方式。全程实际频段请依据仪器或设置证据登记。无法确认或使用自动模式时，频率和带宽留空。</p>
+<div id="siteLog">
+<label>核对后实际频段<select id="log_actual_ghz"><option value="">未知或自动</option><option value="2.4">2.4 GHz</option><option value="5.8">5.8 GHz</option></select></label>
+<label>实际中心 MHz<input id="log_actual_center_mhz" type="number" step="any" min="2400" max="5850"/></label>
+<label>实际带宽 MHz<input id="log_actual_width_mhz" type="number" step="any" min="1" max="80"/></label>
+<label>核对依据或档案号<input id="log_verified_by" maxlength="96" placeholder="匿名记录编号"/></label>
+<label>现场质检状态<select id="log_qc_status"><option value="">未登记</option><option value="ok">合格</option><option value="partial">部分可用</option><option value="reject">剔除</option><option value="skipped">未采集</option></select></label>
+<label>情况与排除理由<input id="log_notes" maxlength="280" placeholder="简短说明"/></label>
+</div>
+<label class="verified"><input id="reviewed" type="checkbox">已完整复核本场录像，遮挡和缺帧等不可判定时段已标记</label><p id="formNote" class="hint"></p><p class="hint" id="videoTotals"></p></div>
+<div class="twocol"><article class="card"><small>记录边界</small><h2>只看录像也有价值</h2><p>仅作画面复核时导出事件与进度即可。记录到的卡顿可能由图传、解码、屏幕、散热或录屏引起。请对照直视标尺、原始录像和提示，不把信号格数当作 dBm。</p></article>
+<article class="card"><small>进入评估</small><h2>准备四份 CSV</h2><p>有独立 RF 测量时，配合预处理工具生成 rf.csv。同一站点同一天使用同一分组，全组只能进入一个集合。版本、地区、采集方式或图传设置改变后另开批次。</p></article></div></section>
+<footer>AirLink 1.2　·　地面实验与授权观察　/　关闭窗口前请保存，工具不会自动上传或持久存储。</footer>
+</main><script>/*SCRIPT*/</script></body></html>
+

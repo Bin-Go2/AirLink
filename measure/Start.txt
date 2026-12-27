@@ -1,0 +1,32 @@
+AirLink RF8 1.0   |   Air 3S + RC 2   |   双频外部观测
+
+01  先看 docs/Guide.pdf 第 1、5、7、8、10、22 页。
+    打开 Design.html 试算分离条件。先点“弱干扰”，再点“位置改变”，观察真值是否落在范围内。
+    预算样价和借用数量在 BOM.xlsx，黄色格可编辑。先买一对原理图明确的检波板试装。
+
+02  不接任何设备也可以直接练习。
+    用桌面浏览器打开 Example.html，切换事件，移动游标。这里的 8 个事件都是合成的。
+    打开 Practice/Replay.html，点“联动本地原片”，选择同目录 Sync-test.mp4。
+    上排是光学源，下排模拟屏上图像，右下角是直视时标。练习片里只有一条停帧。
+    文件要先解压到本地。原始录像不需要上传。
+
+03  在解压后的项目根目录打开终端。推荐 Python 3.11 或 3.12。
+    python -m pip install -r requirements.txt
+    python -m rfmeasure demo demo01
+    python -m rfmeasure init work
+    使用新目录名。要处理真实视频，再另装 FFmpeg 6+ 和 ffprobe。
+
+04  实装使用专用原版 Pico RP2040。仅向 Pico 烧写 firmware/airlink-rf8.uf2。
+    先核实 AD7606 的数字 I/O 为 3.3 V。不要将 5 V、参考时钟、射频接口接入 GPIO。
+    自检、DC 电阻梯、模拟输出范围、实际通带、阶跃、背景与自身发射逐项通过后再录。
+    录像用实时 60 或 120 fps。直拍 RC 2 和独立有线 LED。台架再加直视动态标尺。
+    采集机不连接飞机或 RC 2 的 USB。不要上传、改写或解码 DJI 固件或私有通信。
+
+05  现场优先级
+    两路只看双频混合电压。四路增加近 RC 2 参考。先录再验证，切勿凭电压直接报 dBm。
+    正常飞行仅用两路或四路地面观测。台架须拆桨、散热、不启动电机。全程被动接收。
+    六路仅在双方静默的已验证时段估计背景。八路的点值要通过独立验证，条件见第 17 页。
+    外部探头与 RC 2 内部不同。不可按“能量峰值等于干扰”判案。
+
+进一步说明在 README.md、docs/Calibration.md、docs/Hardware.md 与 lab/README.md。
+

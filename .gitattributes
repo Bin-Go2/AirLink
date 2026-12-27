@@ -1,0 +1,22 @@
+# Preserve byte-exact captures, reference data, protocol hashes and bundled artifacts.
+* text=auto eol=lf
+*.csv -text
+*.json -text
+*.geojson -text
+*.txt -text
+*.pdf binary
+*.xlsx binary
+*.png binary
+*.uf2 binary
+*.mp4 binary
+/dist/** -text linguist-generated=true
+/results/** -text linguist-generated=true
+/measure/Practice/** -text linguist-generated=true
+/measure/Example.html -text linguist-generated=true
+/measure/O4-Field.html -text linguist-generated=true
+/measure/analysis/input/** -text linguist-vendored=true
+/measure/analysis/results/** -text linguist-generated=true
+/docs/*.html -text linguist-generated=true
+/measure/docs/Guide.html -text linguist-generated=true
+/docs/licenses/** -text linguist-vendored=true
+/measure/firmware/licenses/** -text linguist-vendored=true

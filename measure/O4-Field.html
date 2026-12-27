@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; media-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>空链 · O4 采集与画面复核</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23205fea'/%3E%3Cpath fill='white' d='M5 24 15 6h3l10 18h-6L16 13l-5 11z'/%3E%3C/svg%3E">
+<style>* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  font:
+    14px/1.6 system-ui,
+    'PingFang SC',
+    'Microsoft Yahei',
+    sans-serif;
+  color: #152f50;
+  background: #f3f6fa;
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+p {
+  color: #516985;
+  margin: 10px 0 2px;
+}
+.wrap {
+  margin: auto;
+  width: min(94%, 1320px);
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid #d8e0ee;
+}
+header .wrap,
+.heading,
+.row,
+.top,
+.nav,
+.brand,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header .wrap,
+.heading {
+  justify-content: space-between;
+}
+header .wrap {
+  height: 65px;
+}
+.heading {
+  margin: 26px 0 18px;
+}
+.brand {
+  font-size: 19px;
+  font-weight: 740;
+  gap: 6px;
+}
+.brand b {
+  font-size: 16px;
+  letter-spacing: -0.5px;
+}
+.brand span {
+  display: inline-grid;
+  place-content: center;
+  background: #205ee8;
+  color: white;
+  border-radius: 9px;
+  height: 33px;
+  width: 33px;
+  margin-right: 6px;
+}
+.right,
+.muted,
+.fine,
+footer {
+  font-size: 13px;
+  color: #657c95;
+}
+.right i {
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: #08a182;
+}
+.nav {
+  background: #e6edf6;
+  border-radius: 12px;
+  padding: 5px;
+  gap: 1px;
+}
+button,
+input,
+select,
+.pick {
+  font: inherit;
+  border: 1px solid #d4deeb;
+  outline-offset: 3px;
+  border-radius: 8px;
+  background: white;
+  color: #183454;
+  padding: 7px 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+select,
+.pick {
+  cursor: pointer;
+}
+.pick input {
+  display: none;
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+}
+.nav button {
+  border: 0;
+  color: #55718a;
+  background: transparent;
+}
+.nav button.sel {
+  background: white;
+  color: #1c5ce4;
+  box-shadow: 0 1px 5px #17386318;
+  font-weight: 650;
+}
+button:hover,
+.pick:hover {
+  border-color: #3366dd;
+  color: #184bc2;
+}
+.primary {
+  color: white;
+  background: #225ee5;
+  border-color: #225ee5;
+}
+.primary:hover {
+  background: #1247c6;
+  color: white;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.spacer {
+  flex: 1;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  color: #1761d9;
+  font-weight: 750;
+}
+h1 {
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.6px;
+}
+h2 {
+  font-size: 17px;
+}
+footer {
+  margin: 28px 0;
+}
+.card {
+  background: #fff;
+  border: 1px solid #dfe6f0;
+  border-radius: 15px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 2px 4px #36567906;
+}
+.view,
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.screen {
+  display: grid;
+  place-items: center;
+  background: #09162a;
+  padding: 0;
+  overflow: hidden;
+}
+.screen .top {
+  width: 100%;
+  background: white;
+  color: #122949;
+  padding: 13px 20px;
+}
+#clock {
+  display: block;
+  width: min(100%, 115vh);
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+}
+#clock:fullscreen {
+  width: 100vw;
+  max-height: none;
+  height: 100vh;
+  background: #09162a;
+  object-fit: contain;
+}
+.twocol,
+.reviewgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.reviewgrid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(390px, 1fr);
+  align-items: start;
+}
+.row + .row,
+.stamp,
+.fine + .row {
+  margin-top: 12px;
+}
+#viewport {
+  position: relative;
+  background: #0c1b33;
+  border-radius: 9px;
+  overflow: hidden;
+  user-select: none;
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+}
+#empty {
+  color: #c5d5eb;
+  padding: 30px;
+  position: absolute;
+  max-width: 100%;
+  text-align: center;
+}
+video {
+  width: 100%;
+  display: block;
+}
+#viewport:not(.loaded) {
+  aspect-ratio: 16/9;
+}
+#rect {
+  pointer-events: none;
+  position: absolute;
+  border: 2px solid #54fed6;
+  box-shadow: 0 0 0 1px #111;
+  display: none;
+}
+#rail {
+  height: 10px;
+  position: relative;
+  background: #eaf0f7;
+  overflow: hidden;
+  margin-top: 16px;
+  border-radius: 4px;
+}
+#marks span,
+#cursor {
+  position: absolute;
+  height: 100%;
+  min-width: 2px;
+  background: #1969ea;
+}
+#cursor {
+  width: 2px;
+  background: #0b233e;
+}
+#seek {
+  padding: 0;
+  margin: 3px 0 9px;
+  width: 100%;
+  accent-color: #2465ec;
+}
+#now {
+  font-size: 16px;
+  color: #1554c9;
+  margin-left: auto;
+}
+.stamp label {
+  flex: 1;
+  min-width: 96px;
+  font-size: 13px;
+  color: #62718b;
+}
+.stamp input,
+.stamp button {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.stamp button {
+  color: #1859cb;
+  background: #f3f7ff;
+}
+#videoMs,
+#rfMs {
+  width: 114px;
+}
+#roi,
+#mediaLabel,
+#msg {
+  overflow-wrap: anywhere;
+}
+.hint,
+#msg {
+  background: #eef5ff;
+  border: 1px solid #dfeafa;
+  color: #294b83;
+  margin: 15px 0;
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 13px;
+}
+#msg {
+  background: #fff6e5;
+  border-color: #efd69d;
+  color: #7b4e00;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+#annList,
+#syncList {
+  max-height: 39vh;
+  overflow: auto;
+  margin-top: 10px;
+}
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e6edf4;
+  font-size: 13px;
+}
+.entry span {
+  flex: 1;
+  min-width: 115px;
+  overflow-wrap: anywhere;
+}
+.entry button {
+  font-size: 12px;
+  padding: 4px 7px;
+}
+#fields,
+#siteLog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(206px, 1fr));
+  gap: 17px;
+  margin: 21px 0;
+}
+#fields > label,
+#siteLog > label {
+  display: grid;
+  gap: 5px;
+  color: #45617e;
+  font-size: 13px;
+}
+.verified {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.verified input {
+  accent-color: #185bda;
+}
+@media (max-width: 950px) {
+  .reviewgrid,
+  .twocol {
+    grid-template-columns: 1fr;
+  }
+  .card:not(.screen) {
+    padding: 14px;
+  }
+  .heading {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .row,
+  .top {
+    gap: 6px;
+  }
+  button,
+  select,
+  input,
+  .pick {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  .right {
+    font-size: 11px;
+  }
+  .card:not(.screen) {
+    padding: 12px;
+  }
+  #fields,
+  #siteLog {
+    grid-template-columns: 1fr;
+  }
+  .nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .nav button {
+    flex: 1;
+  }
+  .screen .top {
+    padding: 10px;
+  }
+  #state {
+    display: none;
+  }
+  #now {
+    margin-left: 0;
+  }
+}
+</style></head>
+<body><header><div class="wrap"><div class="brand"><span>◢</span> 空链 <b>AirLink</b></div><div class="right"><i></i>本地处理 · 无上传</div></div></header>
+<main class="wrap">
+<div class="heading"><div><small>FIELD TOOLS　/　AIR 3 · AIR 3S × RC 2</small><h1>图传采集与画面复核</h1></div><div class="nav" id="tabs"><button data-v="target" class="sel">动态标尺</button><button data-v="review">录像复核</button><button data-v="info">场次登记</button></div></div>
+<p id="msg" hidden role="alert"></p>
+<section id="target" class="view">
+<div class="card screen"><div class="top"><b>地面静态测试</b><span class="muted" id="state">标尺待机</span>
+<div class="spacer"></div><button id="start" class="primary">启动标尺</button><button id="full">全屏</button></div>
+<canvas width="1440" height="810" id="clock" aria-label="20 位格雷码时标与移动图案"></canvas></div>
+<div class="twocol"><article class="card"><small>01　布置</small><h2>让两个时标进入同一帧</h2><p>按厂商要求拆桨、固定机体并保持散热。让机载相机拍到全屏标尺，用另一台相机同时拍直视标尺和 RC 2 的实时画面。锁定对焦和曝光，优先 120 fps 或更高的恒速录制。先短录检查快门条纹、裁边和反光。</p></article>
+<article class="card"><small>02　复核</small><h2>先排除录像本身的停顿</h2><p>标尺使用 60 格/秒的计数基准，实际刷新由浏览器和屏幕决定。直视标尺若也停止、相机丢帧或跳帧，请将该段标为未知。RF 同步须用摄入镜头的独立直视标记，不能用经过图传后的时标。</p></article></div>
+</section>
+<section id="review" hidden class="view">
+<div class="card top"><b>场次</b><input id="run" value="A001" aria-label="场次编号" size="11" maxlength="60"><label class="pick primary">载入本地录像<input id="videoInput" type="file" accept="video/*"></label><span id="mediaLabel">支持浏览器可解码的 MP4 / WebM</span><div class="spacer"></div><button id="saveProject">保存复核进度</button><label class="pick">恢复进度<input id="loadProject" type="file" accept=".json"></label></div>
+<div class="reviewgrid">
+<div class="column"><div class="card media">
+<div id="viewport"><video id="video" muted playsinline preload="metadata"></video><span id="empty">视频留在本机。载入后按空格播放或暂停。</span><div id="rect"></div></div>
+<div id="rail"><div id="marks"></div><div id="cursor"></div></div>
+<input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="录像进度">
+<div class="row"><button id="play">播放</button><button id="prev" title="约前一帧">− 帧</button><button id="next" title="约后一帧">+ 帧</button><select id="cameraFps" aria-label="录像帧率"><option>30</option><option>60</option><option selected>120</option><option>240</option><option>25</option><option>50</option></select><span class="muted">fps</span><b id="now">0 ms</b><span class="muted" id="len"></span></div>
+<p class="fine">← → 按设置的帧率近似步进。变帧率和慢动作录像先核对时间基准。标注使用播放器当前时间，可人工修正毫秒数。</p>
+<div class="row"><button id="roi1">框选 RC 2 码带</button><button id="roi2">框选直视码带</button><button id="roi3">框选直视同步灯</button><button id="cancelROI" hidden>取消</button></div><p id="roi" class="fine">只框住两行黑白码带，含两端定位格。框选坐标用于可选的光学检测脚本。</p>
+</div>
+<div class="card"><h2>弱图传文字提示　·　选填</h2>
+<p>只标 DJI Fly 明确提示实时图传弱的首次出现。连续显示只记一次。信号格变化、遥控失联、4G 提示和图传已断开分开记录。</p>
+<div class="row"><label>首次可见<input type="number" min="0" step="any" id="warningMs" placeholder="视频 ms"></label><button id="captureWarning">取当前画面时刻</button><button id="addWarning">记一次提示</button></div>
+<div id="warningList"></div>
+<label class="check"><input type="checkbox" id="warningDone"> 全程能读提示区，已独立核对全部弱图传文字提示（包括零次）</label>
+<p class="fine">不确定或状态栏被遮挡时请勿勾选。保存进度后，可在采集工具里统计这些提示是否早于故障。</p>
+</div>
+<div class="card"><div class="row"><h2>同步标记</h2><div class="spacer"></div><label class="pick">导入<input id="syncImport" type="file" accept=".csv"></label><button id="syncExport">导出 sync.csv</button></div>
+<div class="row"><label>直视标记 <input type="number" id="videoMs" min="0" step="any" placeholder="视频 ms"></label><button id="syncMark">取当前帧</button><label>记录仪 <input type="number" id="rfMs" step="any" placeholder="RF ms"></label><button id="addSync">添加</button></div>
+<p id="syncText" class="fine"></p><div id="syncList"></div></div>
+</div>
+<div class="column"><div class="card"><div class="row"><h2>事件标注</h2><div class="spacer"></div><span class="muted" id="count"></span></div>
+<div class="row stamp"><label>起点 ms<input type="number" step="any" id="a" min="0"><button id="markA">设为起点 [</button></label>
+<label>终点 ms<input type="number" step="any" id="b" min="0"><button id="markB">设为终点 ]</button></label></div>
+<div class="row"><select id="kind" aria-label="画面事件"><option value="freeze">卡顿</option><option value="artifact">花屏</option><option value="video_down">图传中断</option><option value="rc_lost">遥控失联</option><option value="unknown">无法判定</option></select>
+<select id="status" aria-label="复核状态"><option value="uncertain">待复核</option><option value="confirmed">已证实</option></select><button id="add" class="primary">添加事件</button><button hidden id="cancel">取消修改</button></div>
+<p id="criterion" class="hint"></p>
+<div class="row"><label class="pick">导入事件或候选<input id="annImport" type="file" accept=".csv"></label><button id="annExport">导出 events.csv</button></div>
+<div id="annList"></div></div>
+<div class="card"><h2>负样本也要复核</h2><p>待复核及无法判定的片段会从评分中排除。确认完整观看、源画面正常且所有不可用时间均已标注后，才在场次登记中勾选已复核。</p><button id="toInfo">前往场次登记　→</button></div>
+</div></div></section>
+<section id="info" class="view" hidden><div class="card"><div class="row"><h2>本场信息</h2><div class="spacer"></div><label class="pick">按 ID 读取排程<input id="scheduleImport" type="file" accept=".csv" hidden /></label><button id="syncForm">取录像时长</button><button id="videoSummary">导出画面统计</button><button class="primary" id="runExport">导出 runs.csv</button></div>
+<p class="fine">每个场次使用独立目录。只用匿名短标识，不录入地理坐标或设备序列号。重要信息缺失时请保留“仅画面复核”。</p><div id="fields"></div>
+<div class="row"><h2>现场记录　·　试采选填</h2><div class="spacer"></div><button id="saveHere" class="primary">保存本场进度</button></div>
+<p class="fine">由现场记录人员在独立复核后填写。选择「按 ID 读取排程」只会补全分组、分区、机型和选频方式。全程实际频段请依据仪器或设置证据登记。无法确认或使用自动模式时，频率和带宽留空。</p>
+<div id="siteLog">
+<label>核对后实际频段<select id="log_actual_ghz"><option value="">未知或自动</option><option value="2.4">2.4 GHz</option><option value="5.8">5.8 GHz</option></select></label>
+<label>实际中心 MHz<input id="log_actual_center_mhz" type="number" step="any" min="2400" max="5850"/></label>
+<label>实际带宽 MHz<input id="log_actual_width_mhz" type="number" step="any" min="1" max="80"/></label>
+<label>核对依据或档案号<input id="log_verified_by" maxlength="96" placeholder="匿名记录编号"/></label>
+<label>现场质检状态<select id="log_qc_status"><option value="">未登记</option><option value="ok">合格</option><option value="partial">部分可用</option><option value="reject">剔除</option><option value="skipped">未采集</option></select></label>
+<label>情况与排除理由<input id="log_notes" maxlength="280" placeholder="简短说明"/></label>
+</div>
+<label class="verified"><input id="reviewed" type="checkbox">已完整复核本场录像，遮挡和缺帧等不可判定时段已标记</label><p id="formNote" class="hint"></p><p class="hint" id="videoTotals"></p></div>
+<div class="twocol"><article class="card"><small>记录边界</small><h2>只看录像也有价值</h2><p>仅作画面复核时导出事件与进度即可。记录到的卡顿可能由图传、解码、屏幕、散热或录屏引起。请对照直视标尺、原始录像和提示，不把信号格数当作 dBm。</p></article>
+<article class="card"><small>进入评估</small><h2>准备四份 CSV</h2><p>有独立 RF 测量时，配合预处理工具生成 rf.csv。同一站点同一天使用同一分组，全组只能进入一个集合。版本、地区、采集方式或图传设置改变后另开批次。</p></article></div></section>
+<footer>AirLink 1.2　·　地面实验与授权观察　/　关闭窗口前请保存，工具不会自动上传或持久存储。</footer>
+</main><script>"use strict";(()=>{var je=2*Math.PI,He=Math.PI/180;function Z(e){if(e.length>2e7)throw Error("文件超过 20 MB，请截取任务片段。");e=e.replace(/^\uFEFF/,"").replaceAll(`\r
+`,`
+`).replaceAll("\r",`
+`);let t=[],n=!1,r="",i=[];for(let s=0;s<=e.length;s++){let l=s===e.length?`
+`:e[s];l==='"'?n&&e[s+1]==='"'?(r+='"',s++):n=!n:!n&&(l===","||l===`
+`)?(i.push(r.trim()),r="",l===`
+`&&(i.some(Boolean)&&t.push(i),i=[])):r+=l}if(n)throw Error("CSV 含未闭合引号。");if(t.length<2)throw Error("需要带表头且至少含一行数据的 CSV。");let o=t.shift().map(s=>s.toLowerCase());if(o.some(s=>!s)||new Set(o).size!==o.length)throw Error("CSV 表头为空或重复。");return t.map((s,l)=>{if(s.length!==o.length)throw Error("CSV 第 "+(l+2)+" 行列数不正确。");return Object.fromEntries(o.map((d,c)=>[d,s[c]]))})}function N(e){let t=n=>{if(n==null||typeof n=="number"&&Number.isNaN(n))return"";if(typeof n=="number")return Number.isFinite(n)?String(+n.toFixed(9)):n<0?"-Inf":"Inf";let r=String(n),i=/^\s*[=+@-]/.test(r)?"'"+r:r;return/[",\r\n]/.test(i)?'"'+i.replace(/"/g,'""')+'"':i};return"\uFEFF"+e.map(n=>n.map(t).join(",")).join(`\r
+`)+`\r
+`}var ve=["freeze","artifact","video_down","rc_lost"];var C={runs:"run_id,block_id,split,site_id,date,aircraft,air_fw,rc_fw,fly_version,region,profile_id,monitor,mode,fps,duration_ms,reviewed,s_error_db,d_error_db,n_error_db,sync_error_ms,enhanced_4g",sync:"run_id,video_ms,rf_ms",events:"run_id,start_video_ms,end_video_ms,event,review",rf:"run_id,start_ms,end_ms,freq_mhz,bw_mhz,signal_dbm,i_plus_n_dbm,noise_dbm,status"};function xe(e,t,n=!1){let r=e.replace(/^\uFEFF/,"").trim().split(/\r?\n/,1)[0].replaceAll('"',"").split(",").map(i=>i.trim().toLowerCase());if(new Set(r).size!==r.length||C[t].split(",").some(i=>!r.includes(i)))throw Error(t+".csv 表头不匹配，需要 "+C[t]);return n&&!e.trim().includes(`
+`)?[]:Z(e)}function B(e,t){if(!e||e.length>96||!/^[a-zA-Z0-9_\u3400-\u9fff][\w. /:+\-\u3400-\u9fff]*$/u.test(e))throw Error(t+" 缺失或含特殊字符。请使用匿名短标识。");return e}function M(e,t,n,r){let i=Number(e);if(!e?.trim()||!Number.isFinite(i)||i<n||i>r)throw Error(t+" 须为 "+n+"–"+r+" 的数值。");return i}function se(e,t){if(e.length<3)throw Error("至少记录三个直视同步标记，覆盖开头、中间与末尾。");let n=e.length,r=e.reduce((d,c)=>d+c.v,0)/n,i=e.reduce((d,c)=>d+c.r,0)/n;for(let d=1;d<n;d++)if(e[d].v<=e[d-1].v||e[d].r<=e[d-1].r)throw Error("同步标记须在两个时钟中均严格递增。");let o=e.reduce((d,c)=>d+(c.v-r)*(c.r-i),0)/e.reduce((d,c)=>d+(c.v-r)**2,0),s=i-o*r,l=e.reduce((d,c)=>Math.max(d,Math.abs(c.v*o+s-c.r)),0);if(!(Math.abs(o-1)<=.002))throw Error("同步漂移超过 ±2000 ppm，请检查单位、掉帧和标记顺序。");if(!(l+t<=50+1e-9))throw Error("时钟拟合最大残差加计时误差超过 50 ms，请重新对齐。");return{n,slope:o,offset:s,residual:l,uncertainty:t+l,first:e[0].v*o+s,last:e[n-1].v*o+s}}function K(e,t){let n=[];for(let r of[...e].sort((i,o)=>i.a-o.a)){let i=n.at(-1);i&&r.a<=i.b+t?i.b=Math.max(i.b,r.b):n.push({...r})}return n}var j=["actual_ghz","actual_center_mhz","actual_width_mhz","verified_by","qc_status","notes"];function ae(e){let t={actual_ghz:"",actual_center_mhz:"",actual_width_mhz:"",verified_by:"",qc_status:"",notes:""};if(e==null)return t;if(typeof e!="object"||Array.isArray(e))throw Error("现场记录格式错误。");for(let n of j){let r=e[n];if(r!==void 0){if(typeof r!="string"||r.length>280)throw Error("现场记录字段应为短文本。");t[n]=r.trim()}}if(!["","2.4","5.8"].includes(t.actual_ghz)||!["","ok","partial","reject","skipped"].includes(t.qc_status))throw Error("检查现场频段及质检状态。");return t}function Ee(e,t){let n=Z(e).filter(i=>i.run_id===t);if(n.length!==1||n[0].rc!=="RC2")throw Error("请先填入排程中的场次 ID，再选择对应的 schedule.csv。");let r=n[0];if(B(r.block_id,"分组"),!["pilot","train","cal","test"].includes(r.split)||!["Air3","Air3S"].includes(r.aircraft)||!["fixed","auto"].includes(r.mode))throw Error("排程分区、机型或选频方式不符。");return{block_id:r.block_id,split:r.split,aircraft:r.aircraft,mode:r.mode}}function ce(e,t){if(e!==void 0&&(!e||typeof e.reviewed!="boolean"||!Array.isArray(e.times_ms)||e.times_ms.length>1e4||e.times_ms.some((n,r)=>!Number.isFinite(n)||n<0||n>=t||r>0&&n<=e.times_ms[r-1])))throw Error("弱图传提示的起点须为片长内严格递增的真实视频毫秒。")}var _t=[...ve,"any_video"];var ue=e=>e.reduce((t,n)=>t+n.b-n.a,0);function le(e,t){if(!(t>0&&t<=144e5&&Number.isFinite(t))||e.some(s=>s.a<0||!(s.b>s.a&&s.b<=t+.01)))throw Error("请先设定录像时长并复核起止时间。");let n=K(e.filter(s=>s.k==="unknown"||s.review==="uncertain"),0),r=t-ue(n);if(r<=.001)throw Error("本场没有可判定的画面时长。");let i=s=>!n.some(l=>s.a>=l.a&&s.a<l.b),o=["freeze","artifact","video_down","rc_lost","any_video"].map(s=>{let l=e.filter(S=>S.review==="confirmed"&&(s==="any_video"?S.k!=="unknown"&&S.k!=="rc_lost":S.k===s)),d=K(l,500),c=d.filter(S=>S.a>0&&i(S)).length,_=Math.max(0,ue(K([...n,...l],0))-ue(n));return{kind:s,events:d.length,onsets:c,affectedMs:_,fraction:_/r}});return{known:r,excludedMs:t-r,results:o}}function Me(e,t,n,r){if(!r)throw Error("请先在场次登记勾选已完整复核。未复核时仍可保存进度。");let i=le(e,t);return N([["run_id","duration_ms","reviewable_ms","masked_ms","event","merged_episodes","observable_starts","affected_ms","affected_fraction","starts_per_min_reviewable"],...i.results.map(o=>[n,t,i.known,i.excludedMs,o.kind,o.events,o.onsets,o.affectedMs,o.fraction,o.onsets*6e4/i.known])])}var a=e=>document.getElementById(e),b=e=>a(e).value,p=(e,t)=>{a(e).value=String(t)},D=(e,t)=>{a(e).hidden=t},f=(e,t)=>{a(e).textContent=t},v=e=>{f("msg",e),D("msg",!e)},F=e=>+e.toFixed(3);function ne(e){return()=>{v("");try{e()}catch(t){v(t.message)}}}var m=(e,t)=>a(e).addEventListener("click",ne(t));function X(e,t){let n=document.createElement("a"),r=URL.createObjectURL(new Blob([t],{type:e.endsWith("csv")?"text/csv;charset=utf-8":"application/json"}));n.download=e,n.href=r,document.body.append(n),n.click(),n.remove(),setTimeout(()=>URL.revokeObjectURL(r),6e3)}function re(e,t){let n=a(e);n.onchange=async()=>{let r=n.files?.[0];if(n.value="",!!r)try{if(v(""),r.size>1e7)throw Error("进度或标注文件超过 10 MB。");t(await r.text())}catch(i){v(i.message)}}}var Se="target",de=a("clock"),x=de.getContext("2d"),Q=-1,z=!1,O=0,fe=0;function Ne(e){let t=Math.floor(e*.06)%1048576,n=t^t>>>1,r=[1],i=0;for(let c=19;c>=0;c--){let _=n>>>c&1;r.push(_),i^=_}r.push(i,0,1),x.fillStyle="#09162a",x.fillRect(0,0,1440,810);let o=(c,_,S,Be,Oe="#fcfdff")=>{x.font=Be,x.fillStyle=Oe,x.fillText(c,_,S)};o("AIRLINK     /     OPTICAL REFERENCE",72,76,"bold 27px sans-serif","#8da9cf"),o(z?"RUN   •   "+String(t).padStart(7,"0"):"STANDBY",1040,76,"bold 29px monospace","#5fe5cf");let s=Math.floor(e/1e3),l=c=>String(c).padStart(2,"0");o(l(Math.floor(s/3600))+":"+l(Math.floor(s/60)%60)+":"+l(s%60)+"."+String(Math.floor(e)%1e3).padStart(3,"0"),75,272,"bold 164px monospace");for(let c=0;c<24;c++)for(let _=0;_<2;_++)x.fillStyle=r[c]!==_?"#fff":"#000",x.fillRect(72+c*54,343+_*81,54,81);x.fillStyle="#253c60",x.fillRect(72,590,1296,90);for(let c=0;c<24;c++){let _=72+c*54;(c+Math.floor(t/3))%4===0&&(x.fillStyle="#4d7bf2",x.fillRect(_,590,53,90))}let d=72+e%3900/3900*1236;x.fillStyle="#52e6c3",x.fillRect(d,567,60,136),o("60 TICKS / S      •      GRAY 20 + PARITY",72,764,"26px monospace","#a3bbd5"),o("DIRECT VIEW  +  RC 2",1013,764,"26px monospace","#a3bbd5")}function Te(e){if(!z)return;Q<0&&(Q=e);let t=O;O=e-Q,O-t>50&&fe++,Ne(O),f("state","计时 "+(O/1e3).toFixed(1)+" s　·　刷新间隔超过 50 ms 共 "+fe+" 次"),requestAnimationFrame(Te)}function pe(){z=!1,f("start","重新开始"),f("state","已暂停 · 请勿将这一段标为卡顿")}m("start",()=>{if(z){pe();return}Q=-1,O=fe=0,z=!0,f("start","暂停标尺"),requestAnimationFrame(Te)});m("full",()=>{de.requestFullscreen?de.requestFullscreen().catch(()=>v("浏览器未允许全屏，可用窗口最大化。")):v("此浏览器不支持画布全屏，可用窗口最大化。")});document.addEventListener("visibilitychange",()=>{document.hidden&&z&&pe()});Ne(0);var Re={freeze:"卡顿",artifact:"花屏",video_down:"图传中断",rc_lost:"遥控失联",unknown:"无法判定"},Ge={freeze:"连续至少 250 ms 未出现新画面。须确认直视源仍有运动、录像无掉帧。起点记第一次应更新却未更新的时刻。",artifact:"出现局部马赛克、条带或画块破损。对照原始场景或机内录像，排除运动模糊、遮挡和二次录屏压缩。",video_down:"有明确图传断开提示或独立视频传输中断证据。黑屏或长静帧本身不足以确认，恢复点以新画面重新连续出现为准。",rc_lost:"遥控链路明确失联，单独登记。避免从返航、信号格数或视频停顿推断。",unknown:"录屏中断、时间跳变、画面被遮挡、源画面不更新或证据冲突时，屏蔽整个不可判定区间。"},R=a("warningDone"),L=[],w=[],g=[],ee=-1,y=!1,h=a("video"),be=()=>F(h.currentTime*1e3),u=()=>Number.isFinite(h.duration)?F(h.duration*1e3):0,G=()=>B(b("run").trim(),"run_id");function W(e){if(!u())throw Error("请先载入对应录像。");h.pause(),h.currentTime=Math.max(0,Math.min(u(),e))/1e3}function Le(){if(!u())throw Error("请先载入录像。");h.paused?h.play().catch(()=>v("录像无法播放，请检查浏览器视频编码支持。")):h.pause()}function V(){let e=be();p("seek",e),f("now",e.toFixed(1)+" ms"),a("cursor").style.left=(u()?e/u()*100:0)+"%",h.paused||requestAnimationFrame(V)}function Fe(e){e!=="target"&&z&&pe(),e!=="review"&&h.pause(),Se=e;for(let t of document.querySelectorAll("#tabs button")){let n=t.dataset.v;t.classList.toggle("sel",e===n),D(n,e!==n)}e==="info"&&p("f_run_id",b("run")),v("")}for(let e of document.querySelectorAll("#tabs button"))e.onclick=()=>Fe(e.dataset.v);m("toInfo",()=>Fe("info"));m("play",Le);function te(e){W(be()+e*1e3/+b("cameraFps"))}m("prev",()=>te(-1));m("next",()=>te(1));h.onplay=()=>{f("play","暂停"),V()};h.onpause=()=>{f("play","播放"),V()};h.onseeked=V;a("seek").oninput=ne(()=>W(+b("seek")));var I="",T="",ke=0;async function qe(e){let t=Math.min(65536,e.size),n=String(e.size),r=Math.floor((e.size-t)/2);if(!globalThis.crypto?.subtle)return n;let i=await new Blob([e.slice(0,t),e.slice(r,r+t),e.slice(e.size-t)]).arrayBuffer();return n+"-"+Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",i)),o=>o.toString(16).padStart(2,"0")).join("")}function Ie(e,t){return!e||!t||(e.includes("-")&&t.includes("-")?e===t:e.split("-")[0]===t.split("-")[0])}a("videoInput").onchange=async()=>{let e=a("videoInput"),t=e.files?.[0];if(e.value="",!t)return;let n=++ke;try{let r=await qe(t);if(n!==ke)return;if(T&&!Ie(T,r)&&(w.length||g.length||L.length||R.checked||a("reviewed").checked||Object.keys($).length||Object.values(Ce()).some(Boolean)))throw Error("此录像和已有记录不匹配。请保存当前进度，再在新窗口复核另一份文件。");let i=r.includes("-")&&T===r;if(!i&&(w.length||g.length||L.length||R.checked)&&!confirm("无法自动核实同一份录像。请确认属于同一场次且时间基准不变。"))return;i||(A(),R.checked=!1),T=r,I&&URL.revokeObjectURL(I),I=URL.createObjectURL(t),h.src=I,f("mediaLabel",t.name),v(r.includes("-")?"":"本环境只核对文件大小。请人工确认原片与场次。")}catch(r){v(r.message)}};h.onloadedmetadata=()=>{a("seek").max=String(u()),D("empty",!0),a("viewport").classList.add("loaded"),f("len","/ "+(u()/1e3).toFixed(2)+" s"),V(),p("f_duration_ms",u()),k()};h.onerror=()=>{T="",A(),v("浏览器无法解码此文件。请用保留原始时间戳和帧率的兼容副本进行复核。")};function H(e){if(!u())throw Error("请先载入录像。");h.pause(),p(e,be())}m("markA",()=>H("a"));m("markB",()=>H("b"));m("syncMark",()=>H("videoMs"));m("captureWarning",()=>H("warningMs"));m("addWarning",()=>{if(!u())throw Error("请先载入原片。");let e=M(b("warningMs"),"提示时间 ms",0,u()),t=[...L,e].sort((n,r)=>n-r);ce({reviewed:!1,times_ms:t},u()),L=t,R.checked=!1,p("warningMs",""),y=!0,k()});R.onchange=()=>{y=!0};document.addEventListener("keydown",e=>{if(Se!=="review"||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|BUTTON|TEXTAREA/.test(e.target?.tagName))return;let t={" ":Le,"[":()=>H("a"),"]":()=>H("b"),ArrowLeft:()=>te(-1),ArrowRight:()=>te(1)};Object.hasOwn(t,e.key)&&(e.preventDefault(),ne(t[e.key])())});var he=()=>f("criterion",Ge[b("kind")]);a("kind").onchange=he;he();function A(){y=!0,a("reviewed").checked=!1}function J(){ee=-1,p("a",""),p("b",""),p("status","uncertain"),f("add","添加事件"),D("cancel",!0)}m("cancel",J);function oe(e){if(!Object.hasOwn(Re,e.k)||!["confirmed","uncertain"].includes(e.review)||!Number.isFinite(e.a)||e.a<0||!Number.isFinite(e.b)||e.b<=e.a||e.b>(u()||144e5)+.01)throw Error("请检查事件类型、复核状态和非空时间区间。");if(e.k==="freeze"&&e.review==="confirmed"&&e.b-e.a<249.9999)throw Error("已确认的卡顿须至少 250 ms。");return e}m("add",()=>{let e=oe({a:M(b("a"),"起点",0,144e5),b:M(b("b"),"终点",0,144e5),k:b("kind"),review:b("status")});ee>=0?w[ee]=e:w.push(e),J(),A(),k()});m("addSync",()=>{let e=M(b("videoMs"),"直视标记",0,u()||144e5),t=M(b("rfMs"),"记录仪时刻",-864e5,864e5);if(g.some(n=>n.v===e))throw Error("该时刻已有标记。");g.push({v:e,r:t}),A(),p("videoMs",""),p("rfMs",""),k()});function me(e,t,n){let r=document.createElement("div");r.className="entry";let i=document.createElement("span");i.textContent=t,r.append(i);for(let[o,s]of n){let l=document.createElement("button");l.textContent=o,l.onclick=ne(s),r.append(l)}a(e).append(r)}function k(){ie();for(let e of["annList","syncList","marks","warningList"])a(e).replaceChildren();L.forEach((e,t)=>me("warningList","弱图传提示　"+F(e)+" ms",[["定位",()=>W(e)],["删除",()=>{L.splice(t,1),R.checked=!1,y=!0,k()}]])),f("count",w.length+" 段 · 待复核 "+w.filter(e=>e.review==="uncertain").length),w.forEach((e,t)=>{if(me("annList",Re[e.k]+(e.review==="confirmed"?"":" · 待核")+"　"+F(e.a)+"–"+F(e.b)+" ms",[["定位",()=>W(e.a-100)],["修改",()=>{p("a",e.a),p("b",e.b),p("kind",e.k),p("status",e.review),he(),ee=t,f("add","保存修改"),D("cancel",!1)}],["删除",()=>{w.splice(t,1),J(),A(),k()}]]),u()){let n=document.createElement("span");n.style.left=e.a/u()*100+"%",n.style.width=(e.b-e.a)/u()*100+"%",n.style.background=e.review==="uncertain"?"#ec923a":"#3376f4",a("marks").append(n)}}),g.sort((e,t)=>e.v-t.v),g.forEach((e,t)=>me("syncList",e.v+" ms → "+e.r+" ms",[["定位",()=>W(e.v)],["删除",()=>{g.splice(t,1),A(),k()}]]));try{let e=se(g,Number(b("f_sync_error_ms"))||0);f("syncText","RF = "+e.slope.toFixed(8)+" × 视频 + "+F(e.offset)+" ms　·　最大残差 "+F(e.residual)+" ms。"+(u()&&g.at(-1).v-g[0].v<.8*u()?"标记未覆盖 80% 时长。":"请另计标记读取误差。"))}catch(e){f("syncText",e.message)}}m("annExport",()=>{let e=G();w.forEach(oe),X("events.csv",N([C.events.split(","),...[...w].sort((t,n)=>t.a-n.a).map(t=>[e,t.a,t.b,t.k,t.review])]))});m("syncExport",()=>{let e=G();X("sync.csv",N([C.sync.split(","),...g.map(t=>[e,t.v,t.r])]))});function ze(e,t){let n=G(),r=xe(e,t,!0);if(r.some(o=>o.run_id!==n))throw Error("请使用只含当前场次 "+n+" 的表。");let i=o=>M(o,"标注时间",-864e5,864e5);if(t==="events"){let o=r.map(s=>oe({a:i(s.start_video_ms),b:i(s.end_video_ms),k:s.event,review:s.review}));if(w.length&&!confirm("确认以导入表替换此窗口的事件？"))return;w=o}else{let o=r.map(s=>({v:M(s.video_ms,"视频时间",0,u()||144e5),r:i(s.rf_ms)}));if(g.length&&!confirm("确认替换当前同步标记？"))return;g=o}J(),A(),k()}re("annImport",e=>ze(e,"events"));re("syncImport",e=>ze(e,"sync"));var U={run_id:["场次 ID","A001"],block_id:["同站同日分组",""],split:["预设分区","pilot",["pilot","train","cal","test"]],site_id:["站点别名",""],date:["采集日期",""],aircraft:["飞机","Air3S",["Air3","Air3S"]],air_fw:["飞机固件",""],rc_fw:["RC 2 固件",""],fly_version:["DJI Fly 版本",""],region:["区域配置","SRRC",["SRRC","FCC","CE","MIC","other"]],profile_id:["试验方案或设置代号",""],monitor:["射频口径","video_only",["video_only","background","observer","bench"]],enhanced_4g:["增强图传 4G","unknown",["unknown","off","on"]],mode:["选频模式","fixed",["fixed","auto"]],fps:["实时画面 fps","30",["30","60"]],duration_ms:["视频时长 ms",""],s_error_db:["S 误差上界 dB",""],d_error_db:["I+N 误差上界 dB",""],n_error_db:["N 误差上界 dB",""],sync_error_ms:["标记读取上界 ms",""]},Ke={pilot:"试采（不训练）",train:"训练",cal:"选阈值",test:"最后盲测",video_only:"仅画面复核",background:"仅独立背景，未测 S",observer:"独立旁路观测",bench:"校准参考台架",fixed:"固定频点",auto:"自动选频",unknown:"未核对",off:"已确认关闭或未安装",on:"启用增强图传"};for(let[e,[t,n,r]]of Object.entries(U)){let i=document.createElement("label");i.textContent=t;let o=document.createElement(r?"select":"input");if(o instanceof HTMLSelectElement)for(let s of r)o.add(new Option(Ke[s]||s,s));else o instanceof HTMLInputElement&&(e==="date"&&(o.type="date"),/_db$|_ms$/.test(e)&&(o.type="number",o.step="any",o.min="0"));o.id="f_"+e,o.value=n,i.append(o),a("fields").append(i),o.oninput=()=>{y=!0,e==="run_id"&&p("run",o.value),e==="monitor"&&ge(),e==="sync_error_ms"&&k(),e==="duration_ms"&&ie()}}a("run").oninput=()=>{p("f_run_id",b("run")),y=!0};a("reviewed").onchange=()=>{y=!0,ie()};function ie(){try{if(!a("reviewed").checked){f("videoTotals","完整复核后可导出画面故障次数及时长，不要求 RF 记录。");return}let e=le(w,+b("f_duration_ms")),t=e.results[4];f("videoTotals","可判定 "+(e.known/1e3).toFixed(2)+" 秒，任一图传画面异常占 "+(t.fraction*100).toFixed(2)+"%。同类事件相隔 500 ms 以内合并计次，时长去重且扣除未知段。遥控失联单列。")}catch(e){f("videoTotals",e.message)}}m("videoSummary",()=>{let e=+b("f_duration_ms");if(u()&&Math.abs(u()-e)>.02)throw Error("请先取当前录像时长。");X("video-summary.csv",Me(w,e,G(),a("reviewed").checked))});function ge(){let e=b("f_monitor")==="background";a("f_s_error_db").disabled=e,e&&p("f_s_error_db",""),f("formNote",e?"仅背景模式不提供 S 或 SINR，要求分离本机能量的独立 I+N。signal_dbm 与 s_error_db 均留空。":b("f_monitor")==="video_only"?"仅画面复核可保存进度、导出 events.csv 和同步表。不生成 RF 风险训练记录。":"四项误差上界应来自仪器、时钟和重复测量记录。请保存试验方案，并在登记表中填写对应代号。")}ge();function Ae(){return Object.fromEntries(Object.keys(U).map(e=>[e,b("f_"+e).trim()]))}m("syncForm",()=>{if(!u())throw Error("请先载入录像。");p("f_duration_ms",u()),y=!0,ie()});m("runExport",()=>{let e=Ae();if(u()&&Math.abs(u()-Number(e.duration_ms))>.02)throw Error("录像时长与登记值不一致。请先取当前录像时长。");if(!/^\d{4}-\d\d-\d\d$/.test(e.date)&&e.monitor!=="video_only")throw Error("请填写采集日期。");if(e.monitor==="video_only")throw Error("仅画面复核请在录像复核页保存进度和事件表。");for(let r of Object.keys(e))(r!=="s_error_db"||e.monitor!=="background")&&B(e[r],U[r][0]);let t=M(e.duration_ms,"录像时长",4e3,144e5);for(let r of e.monitor==="background"?["d","n"]:["s","d","n"])M(e[r+"_error_db"],r+" 误差",.001,20);if(se(g,M(e.sync_error_ms,"同步误差",.001,50)),g.at(-1).v-g[0].v<.8*t||g.at(-1).v>t)throw Error("请使同步标记覆盖至少 80% 片长，并位于录像内。");e.reviewed=a("reviewed").checked?"1":"0";let n=C.runs.split(",");X("runs.csv",N([n,n.map(r=>e[r])]))});var $={};function Pe(){f("roi",Object.entries($).map(([e,t])=>(e==="rc"?"RC 2　--rc ":e==="led"?"同步灯　--led ":"直视　--source ")+t).join("　　 ")||"只框住画面内两行黑白码带，含两端定位格。框选坐标用于光学检测脚本。")}var Y="",E=null,P=a("viewport");function q(e){if(e&&!u())throw Error("请先载入录像。");h.pause(),Y=e,E=null,D("cancelROI",!e),P.style.cursor=e?"crosshair":"",P.style.touchAction=e?"none":"auto",a("rect").style.display="none",e==="led"?f("roi","只框外部相机直接拍到的同步灯发光面。它须和 RF 采集器共用触发源。"):e?f("roi","请从左上到右下拖框选定"+(e==="rc"?" RC 2 画面":"直视画面")+"中的两行黑白码带。"):Pe()}m("roi1",()=>q("rc"));m("roi2",()=>q("source"));m("roi3",()=>q("led"));m("cancelROI",()=>q(""));function we(e){let t=h.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-t.left)/t.width)),y:Math.max(0,Math.min(1,(e.clientY-t.top)/t.height))}}P.onpointerdown=e=>{Y&&(e.preventDefault(),P.setPointerCapture(e.pointerId),E=we(e))};P.onpointermove=e=>{if(!E)return;let t=we(e),n=a("rect");Object.assign(n.style,{display:"block",left:Math.min(E.x,t.x)*100+"%",top:Math.min(E.y,t.y)*100+"%",width:Math.abs(E.x-t.x)*100+"%",height:Math.abs(E.y-t.y)*100+"%"})};P.onpointerup=e=>{if(!E)return;let t=we(e),n=h.videoWidth,r=h.videoHeight,i=Math.floor(Math.min(E.x,t.x)*n),o=Math.floor(Math.min(E.y,t.y)*r),s=Math.floor(Math.abs(t.x-E.x)*n),l=Math.floor(Math.abs(t.y-E.y)*r);Y==="led"&&(s<4||l<4)?v("同步灯框至少 4 × 4 像素。"):Y!=="led"&&(s<120||l<12)?v("框太小。码带至少需要 120 × 12 像素。"):($[Y]=[i,o,s,l].join(","),y=!0),q("")};P.onpointercancel=()=>q("");re("scheduleImport",e=>{let t=G(),n=Ee(e,t);for(let[r,i]of Object.entries(n))p("f_"+r,i);y=!0,v("已按 "+t+" 读入分组、分区、机型和选频方式。未代填实际频段。")});for(let e of j)a("log_"+e).oninput=()=>{y=!0};function Ce(){return ae(Object.fromEntries(j.map(e=>[e,b("log_"+e)])))}m("saveHere",()=>a("saveProject").click());m("saveProject",()=>{X(G()+"-review.json",JSON.stringify({format:"AirLink-Review-1",media_identity:T,info:Ae(),field_log:Ce(),reviewed:a("reviewed").checked,weak_video:{reviewed:R.checked,times_ms:L},events:w,markers:g,rois:$},null,2)),y=!1});re("loadProject",e=>{let t=JSON.parse(e);if(t.format!=="AirLink-Review-1"||!t.info||!Array.isArray(t.events)||!Array.isArray(t.markers)||!t.rois||t.markers.some(o=>!Number.isFinite(o.v)||!Number.isFinite(o.r)))throw Error("进度文件格式不正确。");B(t.info.run_id,"run_id");let n=t.media_identity??"";if(typeof n!="string"||n&&!/^\d+(-[a-f0-9]{64})?$/.test(n))throw Error("录像核对字段无效。");if(I&&!Ie(n,T))throw Error("进度与已载入的录像不匹配。请先选用同一原片。");if(I&&u()&&t.info.duration_ms&&Math.abs(u()-Number(t.info.duration_ms))>.02)throw Error("录像时长与进度文件不一致。");let r=ae(t.field_log),i=t.events.map(oe);if(ce(t.weak_video,Number(t.info.duration_ms)||u()||144e5),!(y&&!confirm("确认使用进度文件替换当前记录？"))){for(let o of Object.keys(U))p("f_"+o,typeof t.info[o]=="string"?t.info[o]:U[o][1]);for(let o of j)p("log_"+o,r[o]);p("run",b("f_run_id")),a("reviewed").checked=t.reviewed===!0,I||(T=n),w=i,L=t.weak_video?.times_ms??[],R.checked=t.weak_video?.reviewed===!0,g=t.markers,$=t.rois,y=!1,J(),ge(),Pe(),k()}});window.addEventListener("beforeunload",e=>{y&&(e.preventDefault(),e.returnValue=!0)});k();})();
+</script></body></html>
+

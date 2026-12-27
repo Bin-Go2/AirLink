@@ -1,0 +1,13 @@
+﻿run_id,block_id,split,aircraft,rc,mode,position,paired_layout,planned_GHz,planned_seconds,planned_direct_mark_seconds,site_id,date,actual_GHz,actual_center_MHz,actual_width_MHz,verified_by,actual_duration_ms,mean_background_class,qc_status,notes
+PAU01R1,PAU01,pilot,Air3,RC2,auto,1,G2,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU01R2,PAU01,pilot,Air3,RC2,auto,2,G2,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU01R3,PAU01,pilot,Air3,RC2,auto,3,G1,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU01R4,PAU01,pilot,Air3,RC2,auto,4,G1,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU01R5,PAU01,pilot,Air3,RC2,auto,5,G0,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU01R6,PAU01,pilot,Air3,RC2,auto,6,G0,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU02R1,PAU02,pilot,Air3,RC2,auto,1,G1,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU02R2,PAU02,pilot,Air3,RC2,auto,2,G1,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU02R3,PAU02,pilot,Air3,RC2,auto,3,G2,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU02R4,PAU02,pilot,Air3,RC2,auto,4,G2,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU02R5,PAU02,pilot,Air3,RC2,auto,5,G0,auto,60,2 15 30 45 58,,,,,,,,,,
+PAU02R6,PAU02,pilot,Air3,RC2,auto,6,G0,auto,60,2 15 30 45 58,,,,,,,,,,

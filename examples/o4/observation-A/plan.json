@@ -1,0 +1,14 @@
+{
+  "aircraft": "Air3",
+  "mode": "auto",
+  "phase": "observation",
+  "seed": 404,
+  "total_runs": 12,
+  "scheduled_seconds": 2160,
+  "video_GB_at_100Mbps": 27.0,
+  "RF_intervals_at_1ms": 2160000,
+  "schedule_sha256": "ddf5db27e570dae73e224ca4031c885f5ba2d1a4eabf4455e912b6290d249be2",
+  "scope": "Pre-existing or independently scheduled routine observations only. No new flights, route changes, fault induction or pilot actions required. Use the predefined time origin, include early terminations. Test only. No planned frequency or antenna manipulation.",
+  "groups": 12,
+  "first": 1
+}

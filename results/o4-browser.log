@@ -1,0 +1,13 @@
+Chromium 156.0.8078.79
+PASS standalone O4 markup via offline in-memory load, default page and RF tab
+PASS product, matched RF points, antenna sheet, SRRC cap and scene export
+PASS 900 ms per-frame fractions, quarter-second windows and continuous replay export
+PASS paired-site holdout points, delay sensitivity and export
+PASS matched training clips and the two synthetic mask exports
+PASS power-only example, 1,000 intervals, timing law and half-open RF scenario
+PASS conditional fixed-band planning, including zero-rate scenario
+PASS prepare the schedule from 12 local video reviews without filling planned frequencies
+PASS 12 reviewed video-only runs match CLI with paired site-day differences
+PASS local CSV stream, worker, synthetic demo, results, ledger and insufficient-event guard
+PASS local optical target, video playback, ROI, candidate review, clock, CSV and wrong-file rejection
+PASS 320–1360 px mobile and desktop, zero external HTTP requests and console or page errors

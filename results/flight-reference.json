@@ -1,0 +1,160 @@
+{
+  "ucsb": {
+    "source": "https://doi.org/10.3390/s19163479",
+    "table": 1,
+    "credit": "Nekrasov, Allen, Artamonova & Belding (2019), CC BY 4.0",
+    "data_catalog": "https://doi.org/10.25349/D9KS3W",
+    "method": "Rounded altitude labels, 46 m anchor (150 ft), elevated TX 0.5 m, horizontal RX, road. Treat baseline range class 101–125 m at its midpoint, then test endpoints. 12 non-anchor heights, uniformly weighted. GLM estimates conditioned on received packets, not raw RSSI. ZINB values are a distinct model. No calibration of the drone video link.",
+    "reference_height_m": 46,
+    "ground_height_m": 0.5,
+    "baseline_rssi_glm_dbm": -87.2114,
+    "vertical_minus_horizontal_db": -2.411200000000008,
+    "vertical_prr": 0.125,
+    "horizontal_prr": 0.204,
+    "points": [
+      {
+        "height_m": 9,
+        "rssi_glm_dbm": -84.1888,
+        "prr_zinb": 0.1859,
+        "relative_db": 3.022599999999997,
+        "friis_relative_db": 0.6280465042104373
+      },
+      {
+        "height_m": 12,
+        "rssi_glm_dbm": -84.2479,
+        "prr_zinb": 0.2025,
+        "relative_db": 2.9634999999999962,
+        "friis_relative_db": 0.6078016048412329
+      },
+      {
+        "height_m": 15,
+        "rssi_glm_dbm": -84.5907,
+        "prr_zinb": 0.2147,
+        "relative_db": 2.6206999999999994,
+        "friis_relative_db": 0.5816235386102335
+      },
+      {
+        "height_m": 18,
+        "rssi_glm_dbm": -85.2649,
+        "prr_zinb": 0.2117,
+        "relative_db": 1.9465000000000003,
+        "friis_relative_db": 0.549619501735292
+      },
+      {
+        "height_m": 21,
+        "rssi_glm_dbm": -85.1696,
+        "prr_zinb": 0.2025,
+        "relative_db": 2.041799999999995,
+        "friis_relative_db": 0.511918512297984
+      },
+      {
+        "height_m": 24,
+        "rssi_glm_dbm": -85.8722,
+        "prr_zinb": 0.2234,
+        "relative_db": 1.339199999999991,
+        "friis_relative_db": 0.46866972757642206
+      },
+      {
+        "height_m": 27,
+        "rssi_glm_dbm": -85.6163,
+        "prr_zinb": 0.21,
+        "relative_db": 1.5951000000000022,
+        "friis_relative_db": 0.4200405567807591
+      },
+      {
+        "height_m": 30,
+        "rssi_glm_dbm": -85.7763,
+        "prr_zinb": 0.213,
+        "relative_db": 1.4350999999999914,
+        "friis_relative_db": 0.3662146170787718
+      },
+      {
+        "height_m": 46,
+        "rssi_glm_dbm": -87.2114,
+        "prr_zinb": 0.204,
+        "relative_db": 0.0,
+        "friis_relative_db": -0.0
+      },
+      {
+        "height_m": 61,
+        "rssi_glm_dbm": -86.8529,
+        "prr_zinb": 0.1897,
+        "relative_db": 0.35849999999999227,
+        "friis_relative_db": -0.44205786675997893
+      },
+      {
+        "height_m": 76,
+        "rssi_glm_dbm": -88.1146,
+        "prr_zinb": 0.1563,
+        "relative_db": -0.9031999999999982,
+        "friis_relative_db": -0.9503730840838044
+      },
+      {
+        "height_m": 91,
+        "rssi_glm_dbm": -87.4706,
+        "prr_zinb": null,
+        "relative_db": -0.259200000000007,
+        "friis_relative_db": -1.4996378637297356
+      },
+      {
+        "height_m": 122,
+        "rssi_glm_dbm": -87.7332,
+        "prr_zinb": null,
+        "relative_db": -0.5217999999999989,
+        "friis_relative_db": -2.6841397854889926
+      }
+    ],
+    "range_checks": [
+      {
+        "horizontal_m": 101,
+        "other_heights": 12,
+        "rms_curve_difference_db": 1.571028096802617,
+        "max_abs_difference_db": 2.5623232208717046
+      },
+      {
+        "horizontal_m": 113,
+        "other_heights": 12,
+        "rms_curve_difference_db": 1.57774807698331,
+        "max_abs_difference_db": 2.39455349578956
+      },
+      {
+        "horizontal_m": 125,
+        "other_heights": 12,
+        "rms_curve_difference_db": 1.5914794047469485,
+        "max_abs_difference_db": 2.5022687229037954
+      }
+    ]
+  },
+  "nasa": {
+    "source": "https://ntrs.nasa.gov/citations/20180005226",
+    "table": 2,
+    "method": "C-band 5030–5091 MHz. Selected published fade depths F at 1%, 50%, 99% of time. Loss L=FSPL+F. Not an extrapolation to 5.8 GHz.",
+    "F_db": {
+      "seawater": [
+        -7.76,
+        -2.08,
+        5.9
+      ],
+      "freshwater": [
+        -6.99,
+        -1.14,
+        7.03
+      ],
+      "suburban": [
+        -6.97,
+        -0.42,
+        9.61
+      ],
+      "near_urban": [
+        -6.82,
+        -0.37,
+        6.18
+      ],
+      "hilly": [
+        -3.93,
+        1.7,
+        11.16
+      ]
+    }
+  }
+}

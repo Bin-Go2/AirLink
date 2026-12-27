@@ -1,0 +1,61 @@
+{
+  "name": "airlink-lab",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "AirLink · 无人机图传信道、干扰建模与双频被动测量",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "sim": "tsx tools/sim.ts",
+    "start": "node tools/serve.mjs",
+    "examples": "tsx tools/examples.ts && tsx tools/pairs.ts && tsx tools/video_study.ts",
+    "study": "tsx tools/studies.ts",
+    "mc": "tsx tools/studies.ts mc",
+    "refine": "tsx tools/refinement.ts",
+    "verify": "python3 tools/verify.py",
+    "browser": "python3 tests/browser_smoke.py",
+    "fmt": "prettier --write \"src/**/*.ts\" \"src/**/*.tsx\" \"tests/*.ts\" \"tools/*.ts\" \"tools/*.mjs\" \"src/**/*.css\" package.json tsconfig.json",
+    "video": "tsx tools/video.ts",
+    "awgn": "tsx tools/awgn.ts",
+    "docs": "python3 tools/generate_docs.py",
+    "manual": "python3 tools/report.py",
+    "o4": "tsx tools/o4.ts",
+    "o4:report": "python3 tools/o4_report.py",
+    "o4:verify": "python3 tools/o4_verify.py",
+    "o4:browser": "python3 tests/o4_browser.py",
+    "lab": "node tools/serve.mjs --lab",
+    "test:python": "python3 -m unittest discover -s tests -p 'test_o4*.py' -v",
+    "test:rf8": "cd measure && python3 -m unittest discover -s tests -v",
+    "test:hub": "python3 tests/project_hub.py",
+    "release:check": "python3 tools/release.py --check",
+    "release:build": "python3 tools/release.py --output ../release"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.27.0",
+    "prettier": "3.6.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bin-Go2/AirLink.git"
+  },
+  "homepage": "https://github.com/Bin-Go2/AirLink#readme",
+  "bugs": {
+    "url": "https://github.com/Bin-Go2/AirLink/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

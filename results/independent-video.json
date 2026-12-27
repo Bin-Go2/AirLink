@@ -1,0 +1,31 @@
+{
+  "method": "Cumulative payload curve inversion vs slot-wise service integration",
+  "rows": 23670,
+  "cases": {
+    "scene0": {
+      "rows": 11070,
+      "mismatched_labels": 0,
+      "max_finish_difference_s": 6.826802234627394e-09
+    },
+    "short": {
+      "rows": 3150,
+      "mismatched_labels": 0,
+      "max_finish_difference_s": 2.010230204518848e-09
+    },
+    "long": {
+      "rows": 3150,
+      "mismatched_labels": 0,
+      "max_finish_difference_s": 2.018630596012372e-09
+    },
+    "sync": {
+      "rows": 3150,
+      "mismatched_labels": 0,
+      "max_finish_difference_s": 7.845528671168722e-10
+    },
+    "alternate": {
+      "rows": 3150,
+      "mismatched_labels": 0,
+      "max_finish_difference_s": 7.845528671168722e-10
+    }
+  }
+}

@@ -1,0 +1,2 @@
+port,enr_db,u_enr_db,hot_dbm,u_hot_dbm,cold_dbm,u_cold_dbm,cold_k,u_cold_k,enbw_hz,u_enbw_hz,antenna_k,u_antenna_k
+EXAMPLE_20M,15,0.1,-49.4850,0.05,-59,0.05,290,3,20000000,100000,290,20

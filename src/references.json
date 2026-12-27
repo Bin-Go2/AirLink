@@ -1,0 +1,380 @@
+[
+  {
+    "group": "设备公开规格",
+    "name": "DJI Mini 4 Pro · 图传规格",
+    "scope": "厂商规格",
+    "note": "O4 支持 2.4000–2.4835、5.170–5.250 和 5.725–5.850 GHz。2.4 / 5.8 的 SRRC 标称 EIRP 分别 <20 / <30 dBm，CE <20 / <14，FCC 均 <33。四天线 2T4R 的实现细节未公开。",
+    "url": "https://www.dji.com/mini-4-pro/specs"
+  },
+  {
+    "group": "设备公开规格",
+    "name": "DJI Air 3S · 图传规格",
+    "scope": "厂商规格",
+    "note": "同样列出双频功率范围。无阻挡、无干扰的图传最远距离附带测试条件，不能据此反解唯一的噪声系数和接收灵敏度。",
+    "url": "https://www.dji.com/air-3s/specs"
+  },
+  {
+    "group": "设备公开规格",
+    "name": "DJI O4 Air Unit 系列",
+    "scope": "厂商规格",
+    "note": "独立图传模块列出 5.1 和 5.8 GHz，与双频航拍机产品线区分。5789.5 MHz 是系列页面中的示例中心频率。",
+    "url": "https://www.dji.com/o4-air-unit/specs"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.525-5 · 自由空间损耗",
+    "scope": "公式",
+    "note": "各向同性点对点收发，L = 20 log₁₀(4πd/λ)。给定距离与 EIRP 时，高频段损耗更大。",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.525-5-202411-I!!PDF-E.pdf"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.526-16 · 绕射",
+    "scope": "公式",
+    "note": "§2.1、§4.1 第一菲涅耳区及孤立单刀刃近似。应用只取主导边缘，复杂屋群须用多刃或射线追踪复核。",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.526-16-202511-I!!PDF-E.pdf"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.2040-4 · 材料与结构",
+    "scope": "公式",
+    "note": "平面界面的 TE / TM 复反射系数，见式 (31a)、(31b)。镜面路径单独合成，粗糙度为附加近似。",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.2040-4-202509-I!!PDF-E.pdf"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.527-6 · 地表电特性",
+    "scope": "方法背景",
+    "note": "地面介电性质与类型、含水率、频率和温度相关。预设使用可调常数，未逐点解材料色散。",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.527-6-202109-I!!PDF-E.pdf"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.833 · 植被",
+    "scope": "范围对照",
+    "note": "林带经验衰减、深度饱和及频率依赖。应用的每米系数与 35 dB 上限为可解释简化。",
+    "url": "https://www.itu.int/rec/R-REC-P.833/en"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.2108 · 杂波损耗",
+    "scope": "范围对照",
+    "note": "缺少实体地物时可考虑统计模型，已按建筑计算损耗时要避免重复计入。",
+    "url": "https://www.itu.int/rec/R-REC-P.2108/en"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.2109 · 建筑进入损耗",
+    "scope": "范围对照",
+    "note": "室内外链路的额外损耗。应用对端点位于实体内给出警告，不自动添加固定穿透常数。",
+    "url": "https://www.itu.int/rec/R-REC-P.2109/en"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.1411-13 · 短距离室外传播",
+    "scope": "范围对照",
+    "note": "街道、屋顶与短距无线系统的模型选择参考。地面热点和空地目标链路采用不同传播假设。",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.1411-13-202509-I!!PDF-E.pdf"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.528-5 · 航空移动和导航",
+    "scope": "范围对照",
+    "note": "长距空地链路可用的传播方法，适用于研究绕地、视距和时间变动。未在局部平地内核中实现。",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.528-5-202109-I!!PDF-E.pdf"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "ITU-R P.372-18 · 无线电噪声",
+    "scope": "方法背景",
+    "note": "区分天线外部噪声与可辨识共存源。已包含环境干扰的实测底噪不应再次作为独立源相加。",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.372-18-202609-I!!PDF-E.pdf"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "NIST · Boltzmann 常量",
+    "scope": "常数",
+    "note": "k = 1.380649 × 10⁻²³ J/K。带宽按等效噪声带宽处理，噪声因子参考温度为 290 K。",
+    "url": "https://physics.nist.gov/cgi-bin/cuu/Value?k"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "Tse & Viswanath · 第 2 章",
+    "scope": "理论",
+    "note": "无线信道的带通信号、复基带、时间和频率选择性、多普勒与相干尺度。",
+    "url": "https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter2.pdf"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "Tse & Viswanath · 第 5 章",
+    "scope": "理论",
+    "note": "高斯信道容量、并行信道和快慢衰落。把干扰视为附加高斯噪声是一种条件近似。",
+    "url": "https://web.stanford.edu/~dntse/Chapters_PDF/Fundamentals_Wireless_Communication_chapter5.pdf"
+  },
+  {
+    "group": "传播与噪声",
+    "name": "Rahimi & Recht · Random Features",
+    "scope": "理论",
+    "note": "使用随机傅里叶特征构造连续空间相关场，避免同一点重访或改变步长时独立抽取阴影。",
+    "url": "https://papers.nips.cc/paper_files/paper/2007/file/013a006f03dbc5392effeb8f18fda755-Paper.pdf"
+  },
+  {
+    "group": "空地与仿真",
+    "name": "Khawaja 等 · 空地传播模型综述",
+    "scope": "综述",
+    "note": "环境、飞行高度、机体、天线、路径损耗、时延和多普勒的测量依据与建模分类。",
+    "url": "https://arxiv.org/abs/1801.01656"
+  },
+  {
+    "group": "空地与仿真",
+    "name": "Al-Hourani 等 · 最优低空平台高度",
+    "scope": "书目信息",
+    "note": "仰角与视距概率用于无地图覆盖研究。已知建筑轮廓时宜保留确定遮挡。",
+    "url": "https://doi.org/10.1109/LWC.2014.2342736"
+  },
+  {
+    "group": "空地与仿真",
+    "name": "3GPP TR 38.901 v18.0.0",
+    "scope": "范围对照",
+    "note": "§7.4 的 UMa / UMi 常用终端高度上限 22.5 m，§7.6.3 讨论空间一致性。不能把常规地面适用域任意外推到飞行高度。",
+    "url": "https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/18.00.00_60/tr_138901v180000p.pdf"
+  },
+  {
+    "group": "空地与仿真",
+    "name": "3GPP TR 36.777 v15.0.0",
+    "scope": "技术报告包",
+    "note": "空中 UE、蜂窝上下行干扰与天线方向性研究。蜂窝接入与点对点图传的基站、功控和调度不同。",
+    "url": "https://www.3gpp.org/ftp/Specs/archive/36_series/36.777/36777-f00.zip"
+  },
+  {
+    "group": "空地与仿真",
+    "name": "NVIDIA Sionna RT",
+    "scope": "工具文档",
+    "note": "有三角网格、材料和天线参数时可求多路径与覆盖。应用从公开 RT 链路表独立回归，运行时无需 GPU。",
+    "url": "https://nvlabs.github.io/sionna/rt/"
+  },
+  {
+    "group": "空地与仿真",
+    "name": "QuaDRiGa",
+    "scope": "工具文档",
+    "note": "适于多天线、轨迹时变、簇演化和空间一致性研究。可作为简化散射簇之外的进一步对照。",
+    "url": "https://quadriga-channel-model.de/"
+  },
+  {
+    "group": "空地与仿真",
+    "name": "ns-3 · Spectrum 模块",
+    "scope": "工具文档",
+    "note": "多制式频率网格、信道与功率谱共存。可用于验证频谱积分。",
+    "url": "https://www.nsnam.org/docs/models/html/spectrum.html"
+  },
+  {
+    "group": "空地与仿真",
+    "name": "ns-3 · Wi-Fi 架构",
+    "scope": "工具文档",
+    "note": "需要竞争退避、包长、重传与相互载波感知时，应进一步用协议级网络仿真。独立突发过程仅表示占用。",
+    "url": "https://www.nsnam.org/docs/models/html/wifi-design.html"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "Alex 等 · 双城 UAV Wi-Fi 射线数据",
+    "scope": "用于回归",
+    "note": "慕尼黑训练，佛罗伦萨整城留出，各 9 万行，2.4 / 5 / 6 GHz。模拟数据。无路径记录单列，不当作零损耗。",
+    "url": "https://doi.org/10.6084/m9.figshare.34704303.v1"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "NIST · 工业场所无线电测量",
+    "scope": "用于相对谱",
+    "note": "盖瑟斯堡机械车间的两段被动扫频记录。使用 Loc1 MidSouth 第一批，按 20 MHz 窗口做相对统计。",
+    "url": "https://doi.org/10.18434/T44S3N"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "NIST · 工业无线测量下载页",
+    "scope": "原始数据",
+    "note": "被动测量列表提供频率设置、RBW、检波器与带时间戳的样本。数据处理脚本检查频率单元和时间。",
+    "url": "https://www.nist.gov/elisdindex/networked-control-systems-group/project-downloads-wireless-systems-industrial"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "Smith 等 · NASA 空地窄带传播统计",
+    "scope": "实测论文",
+    "note": "表 2 的 C 频段为 5030–5091 MHz。地形与反射可造成相对自由空间的正负偏差，不能直接套作 5.8 GHz 参数。",
+    "url": "https://ntrs.nasa.gov/citations/20180005226"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "NASA · 水面空地宽带信道",
+    "scope": "实测论文",
+    "note": "水面镜面和偶发多径会改变时延扩展。平台的平面镜像未包括波谱与移动散射体。",
+    "url": "https://ntrs.nasa.gov/citations/20140010366"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "低空无人机 2.5 GHz 莱斯 K 因子",
+    "scope": "实测论文",
+    "note": "天线布置、简单与复杂环境对 K 有影响。2.5 GHz 研究支持按环境拟合，不给出通用 K。",
+    "url": "https://doi.org/10.3390/drones9020086"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "UCSB · 2.4 GHz 802.15.4 航空采集",
+    "scope": "实测论文",
+    "note": "表 1 为 GLM / ZINB 模型估计。实验使用独立无线电，RSSI 与成功接收相关，飞行平台品牌不能代表图传协议。",
+    "url": "https://doi.org/10.3390/s19163479"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "5.8 GHz 低空无人机杂波研究",
+    "scope": "书目信息",
+    "note": "有针对性的 5.8 GHz 外部参考。仅核查书目信息，没有从摘要反推实测参数。",
+    "url": "https://doi.org/10.1109/LAWP.2021.3128747"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "物理辅助的低空链路损耗与不确定性",
+    "scope": "实测论文",
+    "note": "433、740、1500、3300 MHz。借鉴按时间和场景划分验证集的思路，未移植其系数。",
+    "url": "https://doi.org/10.3390/drones10100727"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "Zhu 等 · 城郊、农田与水面 CIR",
+    "scope": "数据说明",
+    "note": "1.4 / 3.2 / 4.9 GHz，含实测与射线结果。频率和数据来源要分别标注。未用于本平台训练。",
+    "url": "https://doi.org/10.17632/pztzfz4vy4.2"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "Zhu 等 · 多场景空地 CIR",
+    "scope": "数据说明",
+    "note": "3.6 GHz 空地实测数据目录，供抽头和时间对齐格式参考。未直接载入。",
+    "url": "https://doi.org/10.17632/8p6r8ft4fz.2"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "无人机控制与图传信号采样",
+    "scope": "元数据",
+    "note": "实验室信号录制可研究波形与占用，不能单独验证户外距离损耗或图传服务率。",
+    "url": "https://doi.org/10.5281/zenodo.4264467"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "2.4 GHz 室内 ISM 频谱占用",
+    "scope": "元数据",
+    "note": "室内四种环境的占用数据目录，不作为默认突发参数依据。",
+    "url": "https://doi.org/10.21227/2zh7-zk86"
+  },
+  {
+    "group": "智能信道研究",
+    "name": "He 等 · AI 赋能信道预测范式",
+    "scope": "预印本",
+    "note": "物理与数据协同、环境表征和链路预测。与站点模型说明互证研究方向，不据此推断线上权重。",
+    "url": "https://arxiv.org/abs/2601.09205"
+  },
+  {
+    "group": "智能信道研究",
+    "name": "COST INTERACT · 智能信道建模框架",
+    "scope": "论文稿",
+    "note": "连接测量、环境描述、学习任务、评估与迁移的结构。本平台对应保留独立传播、数据和评估层。",
+    "url": "https://arxiv.org/abs/2411.11798"
+  },
+  {
+    "group": "智能信道研究",
+    "name": "Huang 等 · AI 无线传播 I",
+    "scope": "书目信息",
+    "note": "信道表征和天线与信道的联合优化。模型广场所引论文。",
+    "url": "https://doi.org/10.1109/TAP.2022.3149663"
+  },
+  {
+    "group": "智能信道研究",
+    "name": "Huang 等 · AI 无线传播 II",
+    "scope": "书目信息",
+    "note": "场景识别与建模。模型广场所引论文。",
+    "url": "https://doi.org/10.1109/TAP.2022.3149665"
+  },
+  {
+    "group": "智能信道研究",
+    "name": "Qiu 等 · 增强卫星影像的 CNN 损耗预测",
+    "scope": "书目信息",
+    "note": "为地物识别和特征提取提供研究线索。",
+    "url": "https://doi.org/10.1109/LAWP.2023.3321037"
+  },
+  {
+    "group": "智能信道研究",
+    "name": "Wang 等 · 卫星影像与深度损耗预测",
+    "scope": "书目信息",
+    "note": "遥感几何与距离先验的进一步研究线索。",
+    "url": "https://doi.org/10.1109/TMLCN.2024.3454019"
+  },
+  {
+    "group": "频段与使用边界",
+    "name": "47 CFR § 2.106 · 国际脚注 5.150",
+    "scope": "频率划分",
+    "note": "脚注所列 ISM 应用范围为 2400–2500 与 5725–5875 MHz 等。具体图传产品的使用子段和工作条件需另查。",
+    "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-B/section-2.106"
+  },
+  {
+    "group": "频段与使用边界",
+    "name": "47 CFR § 15.247 · 部分扩频和数字调制设备",
+    "scope": "美国条文",
+    "note": "含 2400–2483.5、5725–5850 MHz。此处用于区分频段概念，不自动判定产品归属、合规功率或使用地区。",
+    "url": "https://www.law.cornell.edu/cfr/text/47/15.247"
+  },
+  {
+    "group": "频段与使用边界",
+    "name": "ETSI EN 300 328 V2.2.2",
+    "scope": "欧洲标准",
+    "note": "2.4 GHz 宽带数据传输设备的射频与接入要求。工程掩模和矩形积分不能代替标准一致性测试。",
+    "url": "https://www.etsi.org/deliver/etsi_en/300300_300399/300328/02.02.02_60/en_300328v020202p.pdf"
+  },
+  {
+    "group": "频段与使用边界",
+    "name": "无人驾驶航空器飞行管理暂行条例",
+    "scope": "中国政府网",
+    "note": "第十五条涉及无线电管理、特定频率和型号核准等条件。参数输入范围不代表操作许可。",
+    "url": "https://www.gov.cn/zhengce/content/202306/content_6888799.htm"
+  },
+  {
+    "group": "频段与使用边界",
+    "name": "民用无人驾驶航空器运行安全管理规则",
+    "scope": "国务院公报",
+    "note": "涉及运行环境、通信链路检查与指挥控制链路。示例上行服务率不用于判定真实运行安全性。",
+    "url": "https://www.gov.cn/gongbao/2024/issue_11246/202403/content_6941841.html"
+  },
+  {
+    "group": "视频与时序",
+    "name": "ITU-T H.264 · 视频编码",
+    "scope": "编码标准",
+    "note": "解释视频编解码背景。平台以已编码帧大小作为输入，未执行视频压缩或解码。",
+    "url": "https://www.itu.int/rec/T-REC-H.264/en"
+  },
+  {
+    "group": "视频与时序",
+    "name": "RFC 6184 · H.264 的 RTP 负载格式",
+    "scope": "协议文档",
+    "note": "第 4 节中 IDR 图像可断开更早的解码依赖。平台将 key_frame=1 定义为可独立恢复点，普通 I 帧不一定满足该条件。",
+    "url": "https://www.rfc-editor.org/rfc/rfc6184.txt"
+  },
+  {
+    "group": "视频与时序",
+    "name": "RFC 3550 · RTP",
+    "scope": "协议文档",
+    "note": "第 5.1 节区分时间戳与网络送达时间。请先对齐采集、编码入队与接收时钟，不能直接把 RTP 时钟值用作秒。",
+    "url": "https://www.rfc-editor.org/rfc/rfc3550.txt"
+  },
+  {
+    "group": "视频与时序",
+    "name": "ITU-T G.1010 · 多媒体业务质量分类",
+    "scope": "业务参考",
+    "note": "媒体时延、丢失与业务体验是不同指标。时限与参考依赖由用户设置，不使用通用体验等级推定特定设备。",
+    "url": "https://www.itu.int/rec/T-REC-G.1010-200111-I/en"
+  },
+  {
+    "group": "公开数据与实测",
+    "name": "UCSB · 2.4 GHz 飞行测量数据目录",
+    "scope": "元数据",
+    "note": "数据目录可核查项目背景。本次高度对照使用已发表论文表 1 的估计值，未取得逐包原始日志。",
+    "url": "https://doi.org/10.25349/D9KS3W"
+  }
+]

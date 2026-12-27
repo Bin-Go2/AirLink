@@ -1,0 +1,679 @@
+{
+  "type": "FeatureCollection",
+  "units": "m",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "role": "ground"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0,
+          0,
+          1.6
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "times_s": [
+          0,
+          13,
+          30,
+          47,
+          62,
+          76,
+          96,
+          112,
+          123
+        ],
+        "yaw_deg": [
+          29,
+          58,
+          94,
+          112,
+          139,
+          236,
+          281,
+          288,
+          294
+        ],
+        "pitch_deg": [
+          -4,
+          -7,
+          -4,
+          -6,
+          -4,
+          -6,
+          -4,
+          -5,
+          0
+        ],
+        "roll_deg": [
+          0,
+          12,
+          0,
+          5,
+          15,
+          24,
+          5,
+          -9,
+          0
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74,
+            -19,
+            35
+          ],
+          [
+            181,
+            144,
+            58
+          ],
+          [
+            417,
+            181,
+            74
+          ],
+          [
+            650,
+            120,
+            78
+          ],
+          [
+            838,
+            25,
+            91
+          ],
+          [
+            767,
+            -159,
+            68
+          ],
+          [
+            472,
+            -193,
+            54
+          ],
+          [
+            236,
+            -126,
+            44
+          ],
+          [
+            90,
+            -64,
+            37
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "办公楼 A",
+        "height": 24,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              163,
+              37
+            ],
+            [
+              216,
+              37
+            ],
+            [
+              216,
+              72
+            ],
+            [
+              163,
+              72
+            ],
+            [
+              163,
+              37
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "连廊",
+        "height": 10,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              223,
+              55
+            ],
+            [
+              262,
+              55
+            ],
+            [
+              262,
+              73
+            ],
+            [
+              223,
+              73
+            ],
+            [
+              223,
+              55
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "厂房 B",
+        "height": 33,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              315,
+              29
+            ],
+            [
+              376,
+              29
+            ],
+            [
+              376,
+              81
+            ],
+            [
+              315,
+              81
+            ],
+            [
+              315,
+              29
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "仓库",
+        "height": 15,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              405,
+              56
+            ],
+            [
+              441,
+              56
+            ],
+            [
+              441,
+              83
+            ],
+            [
+              405,
+              83
+            ],
+            [
+              405,
+              56
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "园区北楼",
+        "height": 49,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              536,
+              154
+            ],
+            [
+              601,
+              154
+            ],
+            [
+              601,
+              187
+            ],
+            [
+              536,
+              187
+            ],
+            [
+              536,
+              154
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "研究楼",
+        "height": 35,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              450,
+              -132
+            ],
+            [
+              504,
+              -132
+            ],
+            [
+              504,
+              -84
+            ],
+            [
+              450,
+              -84
+            ],
+            [
+              450,
+              -132
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "会展中心",
+        "height": 29,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              552,
+              -83
+            ],
+            [
+              645,
+              -83
+            ],
+            [
+              645,
+              -37
+            ],
+            [
+              552,
+              -37
+            ],
+            [
+              552,
+              -83
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "商业楼",
+        "height": 27,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              326,
+              -144
+            ],
+            [
+              376,
+              -144
+            ],
+            [
+              376,
+              -91
+            ],
+            [
+              326,
+              -91
+            ],
+            [
+              326,
+              -144
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "停车楼",
+        "height": 24,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              700,
+              56
+            ],
+            [
+              745,
+              56
+            ],
+            [
+              745,
+              95
+            ],
+            [
+              700,
+              95
+            ],
+            [
+              700,
+              56
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "南区厂房",
+        "height": 18,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              674,
+              -134
+            ],
+            [
+              710,
+              -134
+            ],
+            [
+              710,
+              -82
+            ],
+            [
+              674,
+              -82
+            ],
+            [
+              674,
+              -134
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "展览馆",
+        "height": 28,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              788,
+              -73
+            ],
+            [
+              849,
+              -73
+            ],
+            [
+              849,
+              -31
+            ],
+            [
+              788,
+              -31
+            ],
+            [
+              788,
+              -73
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "码头仓库",
+        "height": 9,
+        "kind": "roof"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              60,
+              163
+            ],
+            [
+              110,
+              163
+            ],
+            [
+              110,
+              182
+            ],
+            [
+              60,
+              182
+            ],
+            [
+              60,
+              163
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "沿路树带",
+        "height": 10,
+        "kind": "trees"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              99,
+              -37
+            ],
+            [
+              164,
+              -37
+            ],
+            [
+              164,
+              -24
+            ],
+            [
+              99,
+              -24
+            ],
+            [
+              99,
+              -37
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "行道树",
+        "height": 14,
+        "kind": "trees"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              383,
+              96
+            ],
+            [
+              455,
+              96
+            ],
+            [
+              455,
+              111
+            ],
+            [
+              383,
+              111
+            ],
+            [
+              383,
+              96
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "林地",
+        "height": 19,
+        "kind": "trees"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              581,
+              -175
+            ],
+            [
+              653,
+              -175
+            ],
+            [
+              653,
+              -126
+            ],
+            [
+              581,
+              -126
+            ],
+            [
+              581,
+              -175
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "河岸林",
+        "height": 12,
+        "kind": "trees"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              260,
+              185
+            ],
+            [
+              334,
+              185
+            ],
+            [
+              334,
+              209
+            ],
+            [
+              260,
+              209
+            ],
+            [
+              260,
+              185
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

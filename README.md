@@ -1,0 +1,78 @@
+# 空链 AirLink
+
+**无人机图传信道与干扰实验室**　[English](README.en.md) · [下载发行版](https://github.com/Bin-Go2/AirLink/releases/latest) · [操作指南](USER_GUIDE.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
+
+一条图传链路卡住了，究竟是信号变弱、干扰变强，还是接收端的恢复过程耗时过长？AirLink 把这个问题分成三步。先在同一航迹上做可重复的仿真，再用公开测试数据核查假设，最后把自己采集的双频记录与画面逐次对齐。
+
+[![空链实验室的三个入口与无硬件练习](docs/assets/overview.png)](https://github.com/Bin-Go2/AirLink/releases/latest)
+
+## 三分钟上手
+
+1. 下载 [离线应用](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-Offline.zip) 或 [完整项目](https://github.com/Bin-Go2/AirLink/archive/refs/heads/main.zip)，**先解压整个目录，再双击 `Start.html`**。使用桌面 Chrome 或 Edge，无需登录。GitHub 的 HTML 文件页仅显示源码。
+2. 进入“点对点信道仿真”，用同一条航迹对比短突发与长突发。相同的平均干扰功率可能带来不同的帧超时结果。
+3. 进入“第一次使用”的双探头试算，依次选择“弱干扰”和“位置改变”。观察同一设定干扰如何从只能给上限变成区间很窄却偏离真值。
+4. 在“单次停帧回放”里加载 `measure/Practice/Sync-test.mp4`，核对画面停更和射频时标。示例均为合成数据。
+
+若浏览器限制本地文件，安装 Node.js 20 以上版本，在项目根目录运行 `node tools/serve.mjs --lab` 并访问 [本机入口](http://127.0.0.1:3000/)。该命令只提供固定的网页和资料，默认只监听本机。
+
+## 如何选择工具
+
+| 要研究的问题 | 可运行的入口 | 参考资料 |
+| --- | --- | --- |
+| 遮挡、反射、频谱重叠怎样影响 SINR、容量与视频帧？ | [仿真工作台](dist/index.html) | [图解手册](docs/manual.pdf) · [模型与假设](docs/model.md) · [数值检查](docs/results.md) |
+| Air 3、Air 3S 和 RC 2 的公开发射参数能说明什么？ | [O4 实证工作台](dist/AirLink-O4.html) | [实证手册](docs/O4-Guide.pdf) · [公开数据分析](docs/o4-data.md) · [分组盲测](docs/o4.md) |
+| 如何同步记录 2.4 / 5.8 GHz 和屏幕上的异常？ | [RF8 采集程序](measure/) · [标尺与复核](dist/O4-Field.html) | [操作手册](measure/docs/Guide.pdf) · [接线](measure/docs/Hardware.md) · [预算](measure/BOM.xlsx) |
+| 信号与干扰还能否分开？ | [双探头试算](measure/Design.html) · [回放](measure/Example.html) | [校准与判废](measure/docs/Calibration.md) · [软件检查](measure/docs/Checks.md) |
+
+### 证据边界
+
+- **仿真**使用可编辑的传播、频谱与视频服务模型。工程假设、预设门限和合成样本均不代表 DJI 的私有算法。
+- **公开实测**包括 [414 条发射测试记录](results/o4_power.csv)和 [NIST 环境观测的派生结果](docs/o4_iq_sources.csv)。发射台架功率、环境能量与遥控器内部接收功率是不同的量。
+- **外部测量**首先得到混合功率。只有在排除遥控器自身发射、测得噪声与两路传递范围、完成独立验证后，才在限定台架条件下报告 S、I 和 SINR 区间。正常飞行模式不反演分量。
+- **真机验证仍待完成**。尚无满足要求的 Air 3 / Air 3S + RC 2 同步射频和画面故障真值。现有材料无法给出卡顿、花屏、图传中断或遥控失联的预测准确率，不能用于飞行安全决策。
+
+<details>
+<summary>查看仿真界面</summary>
+
+![点对点仿真工作台](docs/assets/dashboard.png)
+
+</details>
+
+## 运行与开发
+
+预构建网页和命令行都已随仓库提供。前两个命令在新目录写入结果，请勿复用已有测量目录。
+
+```sh
+node dist/airlink.mjs 0 run/sim
+node dist/o4.mjs demo run/o4
+node dist/o4.mjs --help
+```
+
+只需进行仿真或浏览器回放时可以跳过下面的安装。前端开发推荐 Node.js 24，Python 推荐 3.12。
+
+```sh
+npm ci
+npm run check
+npm test
+npm run build
+npm run lab
+```
+
+RF8 可以单独运行。从仓库根目录进入 `measure`，在独立的 Python 环境执行下列命令。第一条演示无需串口和射频设备，光学演练另需带 libx264 的 FFmpeg 和 ffprobe。
+
+```sh
+cd measure
+python -m pip install -r requirements.txt
+python -m rfmeasure demo demo01
+python -m tools.rehearsal practice01
+```
+
+完整的检查、浏览器测试、复算和构建发行包见 [开发与验证](CONTRIBUTING.md)。内置检验数据见 [results](results/) 和 [RF8 灵敏度分析](measure/analysis/method.md)。
+
+## 材料与使用条件
+
+[AI-CHANNEX 与信道建模索引](docs/research.md) · [O4 资料目录](docs/o4_sources.csv) · [射频器件与采购来源](measure/docs/Sources.csv) · [版本记录](CHANGELOG.md) · [引用方式](CITATION.cff)
+
+仅在获授权环境开展被动观测。拆桨台架不得启动电机。正常飞行由独立人员负责记录，不主动施加干扰或制造失联。请将原片、精确坐标、序列号和私有实验记录保存在仓库外，提交前参阅[安全与隐私](SECURITY.md)。
+
+本项目与 DJI、北京交通大学、NIST 及仪器供应商无隶属关系。原创代码与文档默认采用 [MIT](LICENSE)，[实验室接收机目录](measure/lab/)采用 [GPL-3.0-or-later](measure/lab/COPYING.txt)。第三方代码、数据和商标保留原有条件，详见[全项目声明](THIRD_PARTY_NOTICES.md)与 [RF8 声明](measure/THIRD_PARTY_NOTICES.md)。

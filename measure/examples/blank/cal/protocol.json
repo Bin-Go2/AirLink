@@ -1,0 +1,22 @@
+{
+  "kind": "bench",
+  "channels": 8,
+  "rig": "SET_RIG_ID",
+  "profile": "SET_PROFILE_ID",
+  "absolute": false,
+  "gating": false,
+  "quiet_noise": false,
+  "separation": false,
+  "before_after_reference": "TODO",
+  "level_evidence": "TODO",
+  "direction_evidence": "TODO",
+  "geometry": "TODO",
+  "isolation_evidence": "TODO",
+  "incoherent_addition": "TODO",
+  "noise_evidence": "TODO",
+  "holdout_reference": "TODO",
+  "u_instrument_and_drift_db": null,
+  "ratio_guard_db": null,
+  "truth_error_db": null,
+  "max_width_db": 6
+}

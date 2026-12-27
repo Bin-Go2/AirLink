@@ -1,0 +1,13 @@
+﻿run_id,video_filename_alias,optical_refresh_hz,camera_capture_fps,playback_speed,screen_record_on,aircraft,air_fw,rc_fw,fly_version,region,profile_id,mode,view_fps,transmission_bit_depth,enhanced_4g,rc_wifi,rc_bt,air_temp_C,ambient_temp_C,power_state,separation_m,height_m,ground_yaw,air_yaw,pattern,observer,analyst,cal_id,stopping_reason
+PSU01R1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU01R2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU01R3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU01R4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU01R5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU01R6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU02R1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU02R2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU02R3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU02R4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU02R5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PSU02R6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

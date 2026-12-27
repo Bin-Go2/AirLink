@@ -1,0 +1,2 @@
+run_id,last_update_ms,first_new_ms,nominal_extra_ms,lower_ms,upper_ms,check,source_observed
+SIM_A3S,3200.0,3700.0,466.6667,458.3337,474.9997,above_nominal_min,True

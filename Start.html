@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>空链 AirLink · 无人机图传实验室</title>
+<meta name="theme-color" content="#0d2841">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d2841'/%3E%3Cpath d='M5 24 15 6h3l10 18h-6L16 13l-5 11z' fill='%235cdec5'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f3f6f9;--base:#102d48;--muted:#456078;--border:#d5e0e9;--white:#fff;--accent:#007569;--link:#175bb4;--hero:#0d2841}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--base);margin:0;font:15px/1.72 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+header{background:var(--hero);color:#fff}.wrap,main{width:min(1140px,92%);margin:auto}
+.wrap{padding:21px 0 34px}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap}
+nav{padding-bottom:16px;border-bottom:1px solid #34526b;color:#b8d2e7;font-size:13px;letter-spacing:.055em}
+nav b{color:#7eead4;font-size:16px;letter-spacing:.18em}.hero{display:grid;grid-template-columns:1.27fr 1fr;align-items:center;gap:30px;margin:30px 0 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.45vw,43px);letter-spacing:.025em;line-height:1.32}
+.hero p{margin-top:14px;color:#cae1f2;font-size:16px;max-width:530px}svg{display:block;width:100%;height:auto}
+main{padding:28px 0 15px}.row h2{font-size:20px}small,footer{color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 20px}
+article{border:1px solid var(--border);border-radius:13px;padding:22px;background:var(--white);display:flex;flex-direction:column;min-width:0}
+.num{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+h3{font-size:22px;line-height:1.45;margin:7px 0 8px}article p{color:var(--muted);flex:1}
+a{color:var(--link);text-decoration-thickness:.075em;text-underline-offset:.2em}a:hover{text-decoration:underline;text-decoration-thickness:.14em}a:focus-visible{outline:3px solid #e88925;outline-offset:4px}
+.go{text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:3px;border-radius:7px;padding:9px 14px;font-weight:600;background:var(--base);color:var(--white);margin:20px 0 15px}
+.go:hover{background:var(--accent)}.go::after{content:'→';font-size:20px;line-height:1}
+.actions{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14px}
+aside{background:var(--white);border:1px solid var(--border);border-radius:13px;padding:18px 22px}
+aside h2{font-size:17px}ol{padding:0;margin:10px 0 0;list-style-position:inside;color:var(--muted)}li{padding:3px 0}li::marker{color:var(--accent);font-weight:700}
+.note{margin:18px 0;padding:0 12px;border-left:3px solid var(--accent);color:var(--muted);font-size:14px}.note b{color:var(--base)}footer{border-top:1px solid var(--border);padding:12px 0 4px}
+@media(max-width:900px){.hero{grid-template-columns:1fr 40%;gap:20px}.cards{gap:10px}article{padding:16px}h3{font-size:19px}.go{padding-inline:10px}.actions{gap:4px 10px}}
+@media(max-width:740px){.hero,.cards{grid-template-columns:1fr}.hero{margin-top:20px}.hero p{font-size:14px}.hero svg{max-width:360px;justify-self:center}.wrap{padding-bottom:20px}main{padding-top:20px}h1{font-size:clamp(23px,6.4vw,32px)}article h3{font-size:20px}.go{margin:14px 0 9px;padding:10px 14px}.actions a{padding:7px 0}.row small{font-size:12px}aside{padding:16px}nav{padding-bottom:13px}li{padding:6px 0}}
+@media(prefers-color-scheme:dark){:root{--base:#e5f2ff;--paper:#0a1927;--muted:#bcd1e3;--link:#91c9fd;--accent:#74e6d3;--white:#142c3e;--border:#345269;--hero:#0c2235}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="版本"><b>◩ AIRLINK</b><span>v1.2.0　/　离线实验室</span></nav>
+<div class="hero"><div>
+<h1>无人机图传信道与干扰</h1>
+<p>从一条飞行轨迹开始，观察信号、干扰和噪声怎样影响画面。用公开数据检查假设，再用自己的记录验证。</p></div>
+<svg viewBox="0 0 426 148" role="img" aria-label="示意图。两条频带记录和一个画面事件共用同一时间轴。">
+<g stroke="#36526b" stroke-width="1"><path d="M68 10V132 M132 10V132 M196 10V132 M260 10V132 M324 10V132 M388 10V132 M68 34H410 M68 80H410"/></g>
+<path d="M235 8H291V132H235Z" fill="#e4bc73" opacity=".14"/>
+<path fill="none" stroke="#6bdccd" stroke-width="2" stroke-linejoin="round" d="M68 36h14l6-5 6 9 8-4h9v-15h17v14l14 4 8-10 5 6 12-2 5 3 9-2 8-9 6 10h10l6 5 7-5h9V15h10v20h5V19h18v15h12v-7h11v8h9l7 3 6-7 8 5 10-3 7 5 8-11 7 8h10V24h14v11l12 4 9-7 6 4h18"/>
+<path fill="none" stroke="#80b4ff" stroke-width="2" stroke-linejoin="round" d="M68 83h7l6-9 7 9h13v-8h6v7l15 2 6-6 8 4 6-3 13 4V64h22v19h12l7-6 10 7 9-3 6-14 5 15h6v-9h6v10h24l4-4 8 5h14V59h23v23l5 2 6-4 10 2h9v-6h7v6l12 3 9-6h8l6 3 10-3 8 4h9"/>
+<path d="M68 110H410V125H68Z" fill="#48728d"/><path d="M235 110H292V125H235Z" fill="#efb45f"/>
+<path d="M235 7V133" stroke="#efb45f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g fill="#c7dbea" font-size="13" font-family="system-ui,sans-serif">
+<text x="0" y="38">2.4 GHz</text><text x="0" y="85">5.8 GHz</text><text x="0" y="122">画面</text><text x="244" y="146" fill="#efbe75">事件</text><text x="407" y="146" text-anchor="end">示意 · 时间 →</text></g>
+</svg></div></div></header>
+<main>
+<div class="row"><h2>选择实验</h2><small>解压后双击 Start.html 即可使用　·　无需账号</small></div>
+<div class="cards">
+<article><span class="num">01　/　SIMULATE</span><h3>点对点信道仿真</h3><p>在同一航迹上改变传播环境、收发方向和干扰占用。比较 SINR、数据传输时限与逐帧解码结果。</p>
+<a class="go" href="dist/index.html">打开仿真工作台</a>
+<div class="actions"><a href="docs/manual.pdf">图解手册</a><a href="dist/O4-Field.html">动态光学标尺</a></div></article>
+<article><span class="num">02　/　EVIDENCE</span><h3>Air 3 与 Air 3S</h3><p>查阅 O4 发射台架数据，比较两处背景测量的差异。用合成配对样本练习训练、封存与揭盲。</p>
+<a class="go" href="dist/AirLink-O4.html">打开 O4 实证工作台</a>
+<div class="actions"><a href="docs/O4-Guide.pdf">实证手册</a><a href="dist/O4-Field.html">录像复核</a></div></article>
+<article><span class="num">03　/　MEASURE</span><h3>RF8 双频测量</h3><p>试算两个探头能否分离信号与干扰。把外部射频时标和屏幕录像对齐，逐次复核卡顿、花屏与中断。</p>
+<a class="go" href="measure/Example.html">打开合成事件回放</a>
+<div class="actions"><a href="measure/docs/Guide.pdf">接线与采集</a><a href="measure/BOM.xlsx" download>采购预算</a></div></article>
+</div>
+<aside><h2>第一次使用，先做一次无硬件练习</h2>
+<ol><li>在<a href="measure/Design.html">双探头选型试算</a>里切换“弱干扰”和“位置改变”，观察接收比例失准时区间怎样偏离真值。</li>
+<li>打开<a href="measure/Practice/Replay.html">单次停帧回放</a>，点“联动本地原片”，选择 <a href="measure/Practice/Sync-test.mp4" download>Sync-test.mp4</a>。练习片在 measure/Practice 目录。</li>
+<li>对照直视标尺和模拟屏幕，检查停帧起点、时间误差与两段射频记录。练习片只适用于第二步的回放。</li></ol>
+</aside>
+<p class="note"><b>证据边界</b>　公开发射测试与实测环境背景不能提供 DJI 接收机内部 SINR。暂无配对真机故障验证，结果不可用于飞行安全决策。实际采集仅限合规、获授权的被动观测。</p>
+<footer><span>AirLink contributors　·　2026</span><span>本地处理　/　<a href="measure/docs/Sources.csv" download>测量资料索引</a></span></footer>
+</main></body></html>

@@ -1,0 +1,13 @@
+﻿run_id,record_id,selection_order,predefined_start_reference,observed_seconds,stop_reason,rc_screen_evidence,onboard_source_evidence,source_to_display_alignment,relative_timing_error_ms,clock_evidence,rf_available,rf_isolation_record,phase,aircraft_alias,rc_alias,scene_class,visibility,orientation_evidence,movement_ambiguities,independent_site,reviewer_a,reviewer_b,adjudication_record,consent_reference,notes
+OSU000001R1,,1,,,,,,,,,,,,,,,,,,,,,,,
+OSU000002R1,,2,,,,,,,,,,,,,,,,,,,,,,,
+OSU000003R1,,3,,,,,,,,,,,,,,,,,,,,,,,
+OSU000004R1,,4,,,,,,,,,,,,,,,,,,,,,,,
+OSU000005R1,,5,,,,,,,,,,,,,,,,,,,,,,,
+OSU000006R1,,6,,,,,,,,,,,,,,,,,,,,,,,
+OSU000007R1,,7,,,,,,,,,,,,,,,,,,,,,,,
+OSU000008R1,,8,,,,,,,,,,,,,,,,,,,,,,,
+OSU000009R1,,9,,,,,,,,,,,,,,,,,,,,,,,
+OSU000010R1,,10,,,,,,,,,,,,,,,,,,,,,,,
+OSU000011R1,,11,,,,,,,,,,,,,,,,,,,,,,,
+OSU000012R1,,12,,,,,,,,,,,,,,,,,,,,,,,

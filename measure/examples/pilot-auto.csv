@@ -1,0 +1,13 @@
+﻿run_id,time_block,scene,planned_mode,planned_band_code,seconds,observed_band,mode_evidence,air_fw,rc_fw,fly_version,rig,temperature_c,enhanced_4g,raw_file,video_file,review_a,review_b,exceptions
+A01,1,bench,auto,unknown,60,,,,,,,,,,,,,
+A02,1,bench,auto,unknown,60,,,,,,,,,,,,,
+A03,1,bench,auto,unknown,60,,,,,,,,,,,,,
+A04,1,bench,auto,unknown,60,,,,,,,,,,,,,
+A05,2,bench,auto,unknown,60,,,,,,,,,,,,,
+A06,2,bench,auto,unknown,60,,,,,,,,,,,,,
+A07,2,bench,auto,unknown,60,,,,,,,,,,,,,
+A08,2,bench,auto,unknown,60,,,,,,,,,,,,,
+A09,3,bench,auto,unknown,60,,,,,,,,,,,,,
+A10,3,bench,auto,unknown,60,,,,,,,,,,,,,
+A11,3,bench,auto,unknown,60,,,,,,,,,,,,,
+A12,3,bench,auto,unknown,60,,,,,,,,,,,,,

@@ -1,0 +1,44 @@
+test_forecast (test_o4_blocks.BlockTests.test_forecast) ... ok
+test_frozen_selection (test_o4_blocks.BlockTests.test_frozen_selection) ... ok
+test_no_false_between_record_predictions (test_o4_blocks.BlockTests.test_no_false_between_record_predictions) ... ok
+test_locked_review (test_o4_cli.Blind.test_locked_review) ... ok
+test_agreement_and_mask (test_o4_field.Audit.test_agreement_and_mask) ... ok
+test_plan_balance (test_o4_field.Audit.test_plan_balance) ... ok
+test_frequency_filters_and_transfer (test_o4_iq.Temporal.test_frequency_filters_and_transfer) ... ok
+test_markov_wasserstein_matches_brute_force_recursion (test_o4_iq.Temporal.test_markov_wasserstein_matches_brute_force_recursion) ... ok
+test_no_future_ages_or_synthetic_runs_between_captures (test_o4_iq.Temporal.test_no_future_ages_or_synthetic_runs_between_captures) ... ok
+test_power_and_scaling (test_o4_iq.Temporal.test_power_and_scaling) ... ok
+test_temporal_averaging (test_o4_iq.Temporal.test_temporal_averaging) ... ok
+test_test_partition_does_not_set_prior_or_age_bins (test_o4_iq.Temporal.test_test_partition_does_not_set_prior_or_age_bins) ... ok
+test_disjoint (test_o4_long.LongWindowTest.test_disjoint) ... ok
+test_exact_frame_coverage (test_o4_long.LongWindowTest.test_exact_frame_coverage) ... ok
+test_partial_cells_against_binary_enumeration (test_o4_long.LongWindowTest.test_partial_cells_against_binary_enumeration) ... ok
+test_phase_weight_vs_explicit_finite_block_draws (test_o4_long.LongWindowTest.test_phase_weight_vs_explicit_finite_block_draws) ... ok
+test_published_raw_sources (test_o4_long.LongWindowTest.test_published_raw_sources) ... ok
+test_background_only (test_o4_monitor.Monitor.test_background_only) ... ok
+test_clip_and_join (test_o4_monitor.Monitor.test_clip_and_join) ... ok
+test_duplicate_or_gapped_psd (test_o4_monitor.Monitor.test_duplicate_or_gapped_psd) ... ok
+test_floor_subtraction_before_clipping (test_o4_monitor.Monitor.test_floor_subtraction_before_clipping) ... ok
+test_spectral_energy_and_trace (test_o4_monitor.Monitor.test_spectral_energy_and_trace) ... ok
+test_bracketing_prevents_ambiguous_duration_and_unknown_start (test_o4_optical.OpticalTests.test_bracketing_prevents_ambiguous_duration_and_unknown_start) ... ok
+test_end_to_end (test_o4_optical.OpticalTests.test_end_to_end) ... ok
+test_partial_and_left_censored_stalls (test_o4_optical.OpticalTests.test_partial_and_left_censored_stalls) ... ok
+test_pts_mask (test_o4_optical.OpticalTests.test_pts_mask) ... ok
+test_symbol_and_bad_parity (test_o4_optical.OpticalTests.test_symbol_and_bad_parity) ... ok
+test_extension (test_o4_pool.Pooled.test_extension) ... ok
+test_observation (test_o4_pool.Pooled.test_observation) ... ok
+test_two_batches (test_o4_pool.Pooled.test_two_batches) ... ok
+test_led_and_error_budget (test_o4_sync.Markers.test_led_and_error_budget) ... ok
+test_video_to_sync (test_o4_sync.Markers.test_video_to_sync) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 73.207s
+
+OK
+synthetic only: freeze Counter({'no_threshold': 61})
+synthetic only: artifact Counter({'miss': 31, 'ignored': 1})
+synthetic only: video_down Counter({'no_model': 2})
+synthetic only: rc_lost Counter({'no_model': 1})
+matched blind predictions 14097 extra forecasts beyond labelled horizon 80
+manifest.json 06c45aaea609789a425fbcec4399b01bf5274656412e475ede654a05e59eb10f
+pooled.json fdabae4f42c648981a88d13a9f12230c017f824d95602c1ba297c138f95d53f7

@@ -1,0 +1,16 @@
+Testing Chromium 156.0.8078.79
+PASS scene, dashboard widths, policy data, 6 exports and print
+PASS timeline, transport, policy and direction
+PASS heatmap CSV, fullscreen, grid, zoom, drag two pins and undo
+PASS finite-prefix OFDM, per-tone exports, public AWGN comparison and mobile
+PASS settings bounds, activity upload, channel, spectra and baseband
+PASS four independent, reproducible occupancy and burst examples
+PASS source/time attribution, 9 variants, Monte Carlo, subslots and cache invalidation
+PASS frame queue, chain, playback exports, custom trace, error recovery and direction
+PASS paired power measurement bounds, export and replay
+PASS fit, residual export, RSSI rejection, CIR, PSD merge, direction guard, JSON, ENU and GeoJSON
+Browser vs Node holdout summary max ABS difference 2.984279490192421e-13
+PASS dual-band holdout without replay, grouped metrics, invalid inputs and three exports
+PASS BJTU catalogue, NIST window statistics, literature filters, validation and mobile layouts
+PASS standalone HTML in an offline context, dedicated worker and switching presets
+PASS zero external HTTP requests, browser exceptions, dialogs or console errors

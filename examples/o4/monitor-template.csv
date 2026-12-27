@@ -1,0 +1,1 @@
+start_ms,end_ms,freq_mhz,bw_mhz,signal_dbm,rx_noise_dbm,bin_center_mhz,bin_width_mhz,background_dbm_hz,monitor_noise_dbm_hz,transfer_db,filter_db,rx_gate,status

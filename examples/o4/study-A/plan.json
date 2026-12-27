@@ -1,0 +1,12 @@
+{
+  "aircraft": "Air3",
+  "mode": "fixed",
+  "phase": "study",
+  "seed": 404,
+  "total_runs": 180,
+  "scheduled_seconds": 32400,
+  "video_GB_at_100Mbps": 405.0,
+  "RF_intervals_at_1ms": 32400000,
+  "schedule_sha256": "8e2da40b6fcb4a1400e33ba839c28776c2423ab1eb38785a9cf78ddf35073b28",
+  "scope": "Plan only. Pilot rows are deliberately ineligible for risk fitting. Verify actual channels. Preassign independent site-days. Archive all attempts, including failed runs."
+}

@@ -1,0 +1,13 @@
+﻿run_id,block_id,split,aircraft,rc,mode,position,paired_layout,planned_GHz,planned_seconds,planned_direct_mark_seconds,site_id,date,actual_GHz,actual_center_MHz,actual_width_MHz,verified_by,actual_duration_ms,mean_background_class,qc_status,notes
+OAU000001R1,OAU000001,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000002R1,OAU000002,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000003R1,OAU000003,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000004R1,OAU000004,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000005R1,OAU000005,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000006R1,OAU000006,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000007R1,OAU000007,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000008R1,OAU000008,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000009R1,OAU000009,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000010R1,OAU000010,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000011R1,OAU000011,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OAU000012R1,OAU000012,test,Air3,RC2,auto,1,observed,auto,180,,,,,,,,,,,

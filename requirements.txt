@@ -1,0 +1,8 @@
+# Optional study and CLI cross-checks. The browser app does not need Python.
+numpy==2.3.5
+pandas==2.2.3
+# Optional browser and PDF checks. Install Chromium or set CHROMIUM.
+playwright==1.62.0
+pypdf==6.21.4
+# Only needed for acquiring the original NIST HDF5 file indices.
+h5py==3.16.0

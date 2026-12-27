@@ -1,0 +1,13 @@
+﻿run_id,block_id,split,aircraft,rc,mode,position,paired_layout,planned_GHz,planned_seconds,planned_direct_mark_seconds,site_id,date,actual_GHz,actual_center_MHz,actual_width_MHz,verified_by,actual_duration_ms,mean_background_class,qc_status,notes
+OSU000001R1,OSU000001,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000002R1,OSU000002,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000003R1,OSU000003,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000004R1,OSU000004,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000005R1,OSU000005,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000006R1,OSU000006,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000007R1,OSU000007,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000008R1,OSU000008,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000009R1,OSU000009,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000010R1,OSU000010,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000011R1,OSU000011,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
+OSU000012R1,OSU000012,test,Air3S,RC2,auto,1,observed,auto,180,,,,,,,,,,,
