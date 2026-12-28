@@ -2,10 +2,21 @@ name: Verify AirLink
 on:
   workflow_call:
     inputs:
+      automatic:
+        type: boolean
+        default: false
       release_tag:
         type: string
         default: ''
     outputs:
+      mode:
+        value: ${{ jobs.reproduce.outputs.mode }}
+      tag:
+        value: ${{ jobs.reproduce.outputs.tag }}
+      commit:
+        value: ${{ jobs.reproduce.outputs.commit }}
+      epoch:
+        value: ${{ jobs.reproduce.outputs.epoch }}
       site_id:
         value: ${{ jobs.reproduce.outputs.site_id }}
       release_id:
@@ -19,6 +30,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      tag: ${{ steps.plan.outputs.tag }}
+      commit: ${{ steps.plan.outputs.commit }}
+      epoch: ${{ steps.plan.outputs.epoch }}
       site_id: ${{ steps.upload.outputs.artifact-id }}
       release_id: ${{ steps.archives.outputs.artifact-id }}
     env:
@@ -29,7 +44,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ inputs.release_tag && '0' || '1' }}
+          ref: ${{ github.sha }}
+          fetch-depth: ${{ (inputs.automatic || inputs.release_tag) && '0' || '1' }}
+      - name: Read published release history for the site or changelog
+        if: github.repository == 'Bin-Go2/AirLink' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -s '[.[][] | select(.draft == false) | {tag_name, name, published_at, prerelease, body, target_commitish}]' \
+            > "$RUNNER_TEMP/releases.json"
+      - name: Prepare an isolated version commit and local tag
+        id: plan
+        if: inputs.automatic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/autoversion.py prepare "$RUNNER_TEMP/releases.json"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
@@ -76,24 +108,15 @@ jobs:
           python -m unittest discover -s tests -v
           python -m rfmeasure demo ../run/demo
           python -m tools.rehearsal ../run/practice
-      - name: Read published release history for the site or changelog
-        if: github.repository == 'Bin-Go2/AirLink' && github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
-            jq -s '[.[][] | select(.draft == false) | {tag_name, name, published_at, prerelease, body}]' \
-            > "$RUNNER_TEMP/releases.json"
       - name: Build all editions and verify local links, public data and checksums
         env:
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ inputs.release_tag || steps.plan.outputs.tag }}
         shell: bash
         run: |
           set -euo pipefail
           args=()
           if [[ -n "$RELEASE_TAG" ]]; then
+            git diff --exit-code HEAD --
             args=(--tag "$RELEASE_TAG" --releases "$RUNNER_TEMP/releases.json")
           fi
           python tools/release.py --output "$RUNNER_TEMP/airlink-release" "${args[@]}"
@@ -114,10 +137,12 @@ jobs:
           if [[ -f "$RUNNER_TEMP/releases.json" ]]; then
             args=(--releases "$RUNNER_TEMP/releases.json")
           fi
-          python tests/pages_smoke.py --export "$RUNNER_TEMP/site" "${args[@]}"
+          GITHUB_SHA="$(git rev-parse HEAD)" python tests/pages_smoke.py --export "$RUNNER_TEMP/site" "${args[@]}"
       - name: Preserve the verified packages and generated release notes
         id: archives
-        if: inputs.release_tag != '' && github.ref_type == 'tag'
+        if: >-
+          (inputs.release_tag != '' && github.ref_type == 'tag') ||
+          (inputs.automatic && steps.plan.outputs.tag != '')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: airlink-packages-${{ github.run_attempt }}
@@ -128,7 +153,7 @@ jobs:
         id: upload
         if: >-
           github.repository == 'Bin-Go2/AirLink' && github.ref == 'refs/heads/main' &&
-          (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+          github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: airlink-pages-${{ github.run_attempt }}

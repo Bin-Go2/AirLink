@@ -3,6 +3,11 @@ on:
   push:
     tags: ["v*.*.*"]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      automatic:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,11 +20,13 @@ concurrency:
 jobs:
   verify:
     if: >-
-      github.repository == 'Bin-Go2/AirLink' && github.ref_type == 'tag' &&
-      !github.event.deleted && !github.event.forced
+      github.repository == 'Bin-Go2/AirLink' && !github.event.deleted &&
+      ((inputs.automatic && github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+       (!inputs.automatic && github.ref_type == 'tag' && !github.event.forced))
     uses: ./.github/workflows/verify.yml
     with:
-      release_tag: ${{ github.ref_name }}
+      automatic: ${{ inputs.automatic || false }}
+      release_tag: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 
   publish:
     name: Verify draft downloads and publish
@@ -36,26 +43,37 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: |
-            tools/publish_release.py
-            tools/versions.py
-          sparse-checkout-cone-mode: false
+          fetch-depth: ${{ inputs.automatic && '0' || '1' }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.verify.outputs.release_id }}
           merge-multiple: true
           digest-mismatch: error
           path: ${{ runner.temp }}/packages
-      - name: Verify the tag, upload missing assets, compare downloads and publish
+      - name: Install the tested version, check every download and publish
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/publish_release.py "$RUNNER_TEMP/packages"
+          AUTOMATIC: ${{ inputs.automatic || false }}
+          TESTED_TAG: ${{ needs.verify.outputs.tag }}
+          TESTED_COMMIT: ${{ needs.verify.outputs.commit }}
+          TESTED_EPOCH: ${{ needs.verify.outputs.epoch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$AUTOMATIC" == true ]]; then
+            python3 tools/autoversion.py publish "$RUNNER_TEMP/packages"
+          else
+            python3 tools/publish_release.py "$RUNNER_TEMP/packages"
+          fi
 
   refresh:
     name: Refresh release history from current main
-    needs: publish
-    if: needs.publish.outputs.stable == 'true'
+    needs: [verify, publish]
+    if: >-
+      !cancelled() && needs.verify.result == 'success' &&
+      (needs.publish.outputs.stable == 'true' ||
+       (inputs.automatic && needs.verify.outputs.mode == 'unchanged'))
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
@@ -83,11 +101,17 @@ jobs:
             sleep 10
           done
           test "$(jq -r .conclusion <<< "$info")" = success
+          checked_sha="$(jq -er .head_sha <<< "$info")"
           latest="$(gh api "$api/releases/latest" --jq .tag_name)"
           for attempt in {1..40}; do
+            if [[ "$(gh api "$api/git/ref/heads/main" --jq .object.sha)" != "$checked_sha" ]]; then
+              echo "A newer main push superseded this Pages build." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
             if curl -fsS --connect-timeout 8 --max-time 20 \
               "https://bin-go2.github.io/AirLink/version.json?release=$GITHUB_SHA&attempt=$attempt" |
-              jq -e --arg tag "$latest" '.release == $tag and .history[0].tag == $tag' >/dev/null; then
+              jq -e --arg tag "$latest" --arg sha "$checked_sha" \
+                '.commit == $sha and .release == $tag and .history[0].tag == $tag' >/dev/null; then
               echo "Confirmed the public homepage links to $latest." >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi

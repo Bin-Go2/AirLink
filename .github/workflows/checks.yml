@@ -10,7 +10,21 @@ permissions:
   contents: read
 
 jobs:
+  # One path for main pushes. The post-release workflow_dispatch below only
+  # verifies and deploys Pages, so it can never start another version bump.
+  release:
+    if: >-
+      github.repository == 'Bin-Go2/AirLink' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'push' && !github.event.deleted
+    permissions:
+      contents: write
+      actions: write
+    uses: ./.github/workflows/release.yml
+    with:
+      automatic: true
+
   reproduce:
+    if: github.event_name != 'push' || github.repository != 'Bin-Go2/AirLink'
     uses: ./.github/workflows/verify.yml
 
   deploy:
@@ -19,7 +33,7 @@ jobs:
     if: >-
       needs.reproduce.result == 'success' && github.repository == 'Bin-Go2/AirLink' &&
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
