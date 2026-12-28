@@ -6,7 +6,7 @@
     "dist/index.html": "cb9728b2129089ef4c7c9af22d8d8f77dfbece56e4dc9a7b290454145fcf23c9",
     "dist/manual.pdf": "003605c0832354a6138c0c2d118a16173a37274391e82b0db4e99e61572aa55f",
     "docs/O4-Guide.pdf": "0d16082f5e22355b03c1ad83fa149bf9a927a68cff8cf57740da33d26566c256",
-    "index.html": "4c7dfed22fe08fff8f5a729f97e9e259097e835cca13811261eb81ee36ec4953",
+    "index.html": "a41706123d54896892da958fb214b95e95394e6e3a73167cb38206f2ff42b158",
     "measure/BOM.xlsx": "130dd361f36a202cc9176e7d864496495e165be10caabece2261a4bdd5185303",
     "measure/Design.html": "2c37f2492e21ca83099523d79d15f92a41930aa559803d9ecee4d9619f8cf77f",
     "measure/Example.html": "b4d438ef9fa1cfd0891031f3a79371fe43c7c0053c21652c62b07b39113a7899",
@@ -15,6 +15,15 @@
     "measure/docs/Sources.csv": "9e4a25309bcb2c04f81624908d2189d46309ffe55e446544e24ae77b38428211"
   },
   "history": [
+    {
+      "changes": [
+        "\u5728\u7ebf\u5b9e\u9a8c\u5ba4\u5f00\u653e\u516d\u4e2a\u5de5\u5177\uff0c\u62d6\u52a8\u5e72\u6270\u529f\u7387\u5373\u53ef\u89c2\u5bdf SINR \u53d8\u5316\uff0c\u5408\u6210\u505c\u5e27\u793a\u4f8b\u4f1a\u81ea\u52a8\u8f7d\u5165\u89c6\u9891\u3002",
+        "\u9996\u9875\u65b0\u589e\u6b63\u5f0f\u7248\u672c\u3001\u66f4\u65b0\u8bb0\u5f55\u548c\u7ebf\u4e0a\u6784\u5efa\u94fe\u63a5\uff0c\u65b9\u4fbf\u590d\u73b0\u5b9e\u9a8c\u65f6\u6838\u5bf9\u6240\u7528\u7248\u672c\u3002",
+        "\u4e3b\u5206\u652f\u901a\u8fc7\u6d4b\u8bd5\u540e\u81ea\u52a8\u90e8\u7f72\uff0c\u7248\u672c\u6807\u7b7e\u901a\u8fc7\u540c\u4e00\u5957\u6d4b\u8bd5\u540e\u81ea\u52a8\u751f\u6210\u66f4\u65b0\u65e5\u5fd7\u3001\u6821\u9a8c\u4e0b\u8f7d\u5305\u5e76\u53d1\u5e03\u3002"
+      ],
+      "date": "2026-12-28",
+      "tag": "v1.3.0"
+    },
     {
       "changes": [
         "\u65b0\u589e Start.html\uff0c\u652f\u6301\u53cc\u51fb\u6253\u5f00\u548c\u672c\u673a\u56fa\u5b9a\u8def\u5f84\u670d\u52a1\u3002",
@@ -26,5 +35,5 @@
       "tag": "v1.2.0"
     }
   ],
-  "release": "v1.2.0"
+  "release": "v1.3.0"
 }
