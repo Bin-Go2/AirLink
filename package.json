@@ -1,6 +1,6 @@
 {
   "name": "airlink-lab",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "description": "AirLink · 无人机图传信道、干扰建模与双频被动测量",
