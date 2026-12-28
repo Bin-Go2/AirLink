@@ -3,9 +3,13 @@
 import argparse
 from base64 import b64encode
 from hashlib import sha256
+from html import escape
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
+
+import versions
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIP = "measure/Practice/Sync-test.mp4"
@@ -133,8 +137,43 @@ def validate(files):
         raise ValueError(f"Unlinked resources: {set(files) - visited - {'.nojekyll'}}")
 
 
-def build(output):
-    files = {"index.html": source("web/index.html.in"), ".nojekyll": b""}
+def homepage(entries, revision=None):
+    """Pre-render published summaries. Visitors never call the GitHub API."""
+    if not entries:
+        raise ValueError("Release history is empty")
+    cards = []
+    for i, record in enumerate(entries[:6]):
+        tag = record["tag"]
+        if versions.version(tag)[1]:
+            raise ValueError("The homepage must use stable versions")
+        day = escape(record["date"])
+        changes = "".join(f"<li>{escape(line)}</li>" for line in record["changes"])
+        badge = '<span class="stable">最新正式版</span>' if i == 0 else ""
+        attrs = " open" if i == 0 else ""
+        cards.append(
+            f'<details{attrs}><summary><b>{tag}</b>{badge}<time datetime="{day}">{day}</time>'
+            '<span class="disclosure" aria-hidden="true"></span></summary>'
+            f'<div class="release-body"><ul>{changes}</ul>'
+            f'<a href="{versions.URL}/releases/tag/{tag}">查看 {tag} 详情与下载 ↗</a></div></details>'
+        )
+    build_link = ""
+    if revision:
+        if not versions.SHA.fullmatch(revision):
+            raise ValueError("Invalid site revision")
+        build_link = (
+            f'<a class="build-id" href="{versions.URL}/commit/{revision}">'
+            f'线上构建 <code>{revision[:8]}</code></a>'
+        )
+    text = source("web/index.html.in").decode("utf-8")
+    text = patch(text, "<!--release-version-->", entries[0]["tag"])
+    text = patch(text, "<!--build-link-->", build_link)
+    return patch(text, "<!--release-history-->", "\n".join(cards)).encode("utf-8")
+
+
+def build(output, entries=None, revision=None):
+    if entries is None:
+        entries = versions.history()
+    files = {"index.html": homepage(entries, revision), ".nojekyll": b""}
     for dest, src in STATIC.items():
         files[dest] = source(src)
     for name, manual in TOOLS.items():
@@ -151,4 +190,8 @@ def build(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New empty site directory to create")
-    build(parser.parse_args().output)
+    parser.add_argument("--releases", type=Path, help="Published GitHub releases JSON")
+    parser.add_argument("--commit", help="Source commit for the online build")
+    args = parser.parse_args()
+    records = json.loads(args.releases.read_text("utf-8")) if args.releases else None
+    build(args.output, versions.history(records), args.commit)

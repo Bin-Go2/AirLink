@@ -4,7 +4,7 @@
 
 **[▶ 在线体验 AirLink](https://bin-go2.github.io/AirLink/)**　无需下载、安装或登录。打开浏览器即可仿真、试算与回放。
 
-[English](README.en.md) · [离线发行版](https://github.com/Bin-Go2/AirLink/releases/latest) · [操作指南](USER_GUIDE.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
+[English](README.en.md) · [首页更新记录](https://bin-go2.github.io/AirLink/#updates) · [离线发行版](https://github.com/Bin-Go2/AirLink/releases/latest) · [操作指南](USER_GUIDE.zh-CN.md) · [参与贡献](CONTRIBUTING.md)
 
 一条无人机图传链路卡住了，究竟是信号变弱、干扰变强，还是接收端恢复画面耗时过长？在同一航迹上反复仿真，用公开测试数据核查假设，再把双频记录与画面逐次对齐。
 
@@ -80,13 +80,17 @@ python -m rfmeasure demo demo01
 python -m tools.rehearsal practice01
 ```
 
-`main` 的更新通过 [GitHub Actions 检查](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)后自动发布到 GitHub Pages。[线上版本清单](https://bin-go2.github.io/AirLink/version.json)记录来源提交和文件摘要。
+## 版本与自动发布
+
+[首页更新记录](https://bin-go2.github.io/AirLink/#updates)展示最新正式版、历史摘要及对应下载入口。网页跟随 `main`，[检查通过](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)后自动部署，可能包含正式版之后的改动。复现实验时请记录“线上构建”的提交号，或使用指定标签的离线包。[线上版本清单](https://bin-go2.github.io/AirLink/version.json)提供提交号、版本历史和文件摘要。
+
+维护者推送 `vX.Y.Z` 标签后，[AirLink Release](https://github.com/Bin-Go2/AirLink/actions/workflows/release.yml)自动测试、生成[更新日志](https://github.com/Bin-Go2/AirLink/releases/latest/download/CHANGELOG.md)和三个 ZIP，重新下载并核对 SHA-256，再正式发布并刷新首页。`vX.Y.Z-rc.1` 等预发布版保留独立下载页。
 
 完整的检查、浏览器测试、复算和构建发行包见 [开发与验证](CONTRIBUTING.md)。内置检验数据见 [results](results/) 和 [RF8 灵敏度分析](measure/analysis/method.md)。
 
 ## 材料与使用条件
 
-[AI-CHANNEX 与信道建模索引](docs/research.md) · [O4 资料目录](docs/o4_sources.csv) · [射频器件与采购来源](measure/docs/Sources.csv) · [版本记录](CHANGELOG.md) · [引用方式](CITATION.cff)
+[AI-CHANNEX 与信道建模索引](docs/research.md) · [O4 资料目录](docs/o4_sources.csv) · [射频器件与采购来源](measure/docs/Sources.csv) · [仓库内版本摘要](CHANGELOG.md) · [引用方式](CITATION.cff)
 
 仅在获授权环境开展被动观测。拆桨台架不得启动电机。正常飞行由独立人员负责记录，不主动施加干扰或制造失联。请将原片、精确坐标、序列号和私有实验记录保存在仓库外，提交前参阅[安全与隐私](SECURITY.md)。
 

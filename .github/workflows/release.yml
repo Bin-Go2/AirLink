@@ -1,4 +1,4 @@
-name: Attach verified release archives
+name: AirLink Release
 on:
   push:
     tags: ["v*.*.*"]
@@ -7,45 +7,91 @@ on:
 permissions:
   contents: read
 
+# Serialize versions so a backport or a retry cannot move "Latest" backwards.
+concurrency:
+  group: airlink-release
+  queue: max
+
 jobs:
-  prepare:
-    if: github.ref_type == 'tag'
+  verify:
+    if: >-
+      github.repository == 'Bin-Go2/AirLink' && github.ref_type == 'tag' &&
+      !github.event.deleted && !github.event.forced
+    uses: ./.github/workflows/verify.yml
+    with:
+      release_tag: ${{ github.ref_name }}
+
+  publish:
+    name: Verify draft downloads and publish
+    needs: verify
+    if: needs.verify.result == 'success' && needs.verify.outputs.release_id != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
+    outputs:
+      stable: ${{ steps.release.outputs.stable }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+          sparse-checkout: |
+            tools/publish_release.py
+            tools/versions.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          python-version: "3.12"
-      - name: Match the tagged version and build from the checked-out commit
-        run: |
-          set -euo pipefail
-          test "v$(python -c 'import json; print(json.load(open("package.json"))["version"])')" = "$GITHUB_REF_NAME"
-          python tools/release.py --output "$RUNNER_TEMP/packages"
-          (cd "$RUNNER_TEMP/packages" && sha256sum -c SHA256SUMS.txt)
-      - name: Attach files only to the matching draft
+          artifact-ids: ${{ needs.verify.outputs.release_id }}
+          merge-multiple: true
+          digest-mismatch: error
+          path: ${{ runner.temp }}/packages
+      - name: Verify the tag, upload missing assets, compare downloads and publish
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
+        run: python3 tools/publish_release.py "$RUNNER_TEMP/packages"
+
+  refresh:
+    name: Refresh release history from current main
+    needs: publish
+    if: needs.publish.outputs.stable == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch main checks and follow the resulting Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
           set -euo pipefail
-          version="$GITHUB_REF_NAME"
-          repo="$GITHUB_REPOSITORY"
-          sha="$(git rev-parse HEAD)"
-          test "$(gh release view "$version" -R "$repo" --json isDraft --jq .isDraft)" = true
-          test "$(gh release view "$version" -R "$repo" --json targetCommitish --jq .targetCommitish)" = "$sha"
-          cd "$RUNNER_TEMP/packages"
-          for file in AirLink.zip AirLink-Offline.zip AirLink-RF8.zip SHA256SUMS.txt; do
-            existing="$(gh release view "$version" -R "$repo" --json assets --jq '.assets[].name')"
-            if grep -Fxq "$file" <<<"$existing"; then
-              mkdir -p check
-              gh release download "$version" -R "$repo" --pattern "$file" --dir check
-              cmp "$file" "check/$file"
-            else
-              gh release upload "$version" -R "$repo" "$file"
+          api="repos/$GITHUB_REPOSITORY"
+          # Explicit dispatch is supported for GITHUB_TOKEN, unlike a release-event chain.
+          response="$(gh api --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
+            "$api/actions/workflows/checks.yml/dispatches" -f ref=main)"
+          run="$(jq -er '.workflow_run_id | numbers' <<< "$response")"
+          echo "[Follow the Pages refresh]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run)" >> "$GITHUB_STEP_SUMMARY"
+          for attempt in {1..210}; do
+            info="$(gh api "$api/actions/runs/$run")"
+            if [[ "$(jq -r .status <<< "$info")" == completed ]]; then
+              test "$(jq -r .conclusion <<< "$info")" = success
+              break
             fi
+            sleep 10
           done
-          sha256sum AirLink*.zip SHA256SUMS.txt
+          test "$(jq -r .conclusion <<< "$info")" = success
+          latest="$(gh api "$api/releases/latest" --jq .tag_name)"
+          for attempt in {1..40}; do
+            if curl -fsS --connect-timeout 8 --max-time 20 \
+              "https://bin-go2.github.io/AirLink/version.json?release=$GITHUB_SHA&attempt=$attempt" |
+              jq -e --arg tag "$latest" '.release == $tag and .history[0].tag == $tag' >/dev/null; then
+              echo "Confirmed the public homepage links to $latest." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "::error::Release is public, but Pages did not confirm $latest"
+          exit 1

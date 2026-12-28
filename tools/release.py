@@ -1,7 +1,7 @@
 """Build audited offline archives from an explicit inventory, never a working directory glob.
 
 Run from any directory with Python 3.11+. The Windows checkout preserves byte-exact
-CSV fixtures through .gitattributes. A .git directory is needed only for --refresh.
+CSV fixtures through .gitattributes. Refreshing the inventory or building a tagged release also requires a Git checkout.
 """
 
 import argparse
@@ -19,6 +19,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from bundle import ROOT, collect, digest
 from o4_bundle import check as check_legacy
+import versions
 
 INDEX = "tools/release-files.txt"
 MEDIA = "measure/Practice/Sync-test.mp4"
@@ -215,7 +216,7 @@ def check_local_links(files):
 
 def compact_notices(files, directory):
     """Link references to omitted source files to the same public release tag."""
-    version = json.loads((ROOT / "package.json").read_text(encoding="utf8"))["version"]
+    version = json.loads(files["package-lock.json"].read_text(encoding="utf8"))["version"]
     base = f"https://github.com/Bin-Go2/AirLink/blob/v{version}/"
 
     def rewrite(match, current):
@@ -268,7 +269,7 @@ def archive(path, root, files):
     print(path.name, len(files), "files + manifest,", path.stat().st_size, "bytes")
 
 
-def package(out, files, links):
+def package(out, files, links, report=None):
     out = out.resolve()
     ensure(
         not out.is_relative_to(ROOT), "Choose a new directory outside the source tree"
@@ -310,12 +311,20 @@ def package(out, files, links):
         "AirLink-Offline": {k: files[k] for k in offline},
         "AirLink-RF8": rx,
     }
+    if report:
+        for subset in sets.values():
+            subset["CHANGELOG.md"] = files["CHANGELOG.md"]
     with TemporaryDirectory(dir=out) as staging:
         compact_notices(sets["AirLink-Offline"], Path(staging))
         for name, subset in sets.items():
             print(name, check_local_links(subset), "internal links checked")
             archive(out / (name + ".zip"), name, subset)
-    sums = digest({p.name: p for p in out.glob("*.zip")})
+    assets = {name: out / name for name in versions.ZIPS}
+    if report:
+        (out / "RELEASE.md").write_bytes(report.notes.encode("utf-8"))
+        (out / "CHANGELOG.md").write_bytes(report.changelog.encode("utf-8"))
+        assets["CHANGELOG.md"] = out / "CHANGELOG.md"
+    sums = digest(assets)
     (out / "SHA256SUMS.txt").write_bytes(sums.encode())
     print(sums, end="")
 
@@ -330,7 +339,11 @@ def main():
     )
     g.add_argument("--check", action="store_true")
     g.add_argument("--output", type=Path)
+    p.add_argument("--tag", help="Stamp the checked-out tag into the packages")
+    p.add_argument("--releases", type=Path, help="Published GitHub release metadata as JSON")
     opts = p.parse_args()
+    if bool(opts.tag) != bool(opts.releases) or (opts.tag and not opts.output):
+        p.error("Use --tag and --releases together with --output")
     if opts.refresh:
         names = tracked() | {INDEX}
         valid_names(names)
@@ -338,7 +351,13 @@ def main():
         print(f"Review {len(names)} paths in {INDEX} and stage the manifest.")
         return
     files, links = check_project()
-    if opts.output:
+    if opts.tag:
+        records = json.loads(opts.releases.read_text(encoding="utf-8"))
+        report = versions.generate(opts.tag, records)
+        with TemporaryDirectory() as tmp:
+            stamped = versions.stamp(files, Path(tmp), report)
+            package(opts.output, stamped, links, report)
+    elif opts.output:
         package(opts.output, files, links)
 
 

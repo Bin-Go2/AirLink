@@ -4,6 +4,7 @@
 .github/pull_request_template.md
 .github/workflows/checks.yml
 .github/workflows/release.yml
+.github/workflows/verify.yml
 .gitignore
 .prettierrc.json
 CHANGELOG.md
@@ -398,6 +399,7 @@ tests/test_o4_monitor.py
 tests/test_o4_optical.py
 tests/test_o4_pool.py
 tests/test_o4_sync.py
+tests/test_release.py
 tests/video.test.ts
 tools/awgn.ts
 tools/build.mjs
@@ -435,6 +437,7 @@ tools/pages.py
 tools/pairs.ts
 tools/prepare_spectrum.py
 tools/probe.ts
+tools/publish_release.py
 tools/refinement.ts
 tools/release-files.txt
 tools/release.py
@@ -443,6 +446,7 @@ tools/serve.mjs
 tools/sim.ts
 tools/studies.ts
 tools/verify.py
+tools/versions.py
 tools/video.ts
 tools/video_study.ts
 tsconfig.json

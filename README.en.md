@@ -4,7 +4,7 @@
 
 **[▶ Open the live AirLink lab](https://bin-go2.github.io/AirLink/)**　No download, installation or sign-in required.
 
-[简体中文](README.md) · [Releases](https://github.com/Bin-Go2/AirLink/releases/latest) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
+[简体中文](README.md) · [What’s new](https://bin-go2.github.io/AirLink/#updates) · [Releases](https://github.com/Bin-Go2/AirLink/releases/latest) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
 A browser-based lab for UAV point-to-point video links, also available offline. Explore how propagation, burst interference and video deadlines interact. Compare the assumptions against public transmitter tests and environmental measurements, then align your own passive observations with the controller display. The applications and detailed manuals are in Simplified Chinese.
 
@@ -14,7 +14,7 @@ A browser-based lab for UAV point-to-point video links, also available offline. 
 
 Drag the interference slider on the [live homepage](https://bin-go2.github.io/AirLink/) to see how SINR responds with fixed signal and noise powers. The web tools run in your browser. Live RF8 acquisition requires local software and hardware. Use the offline edition for sensitive field data.
 
-**Offline use**　Download the [offline edition](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-Offline.zip) or [the full source tree](https://github.com/Bin-Go2/AirLink/archive/refs/heads/main.zip). Extract the whole directory. Open **Start.html** in a desktop browser. No account, radio or server is required. If local files are restricted, run `node tools/serve.mjs --lab` in the project directory, then visit [localhost](http://127.0.0.1:3000/).
+**Offline use**　Download the [offline edition](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink-Offline.zip) or [the complete release](https://github.com/Bin-Go2/AirLink/releases/latest/download/AirLink.zip). Extract the whole directory. Open **Start.html** in a desktop browser. No account, radio or server is required. If local files are restricted, run `node tools/serve.mjs --lab` in the project directory, then visit [localhost](http://127.0.0.1:3000/).
 
 | Question | Experiment |
 | --- | --- |
@@ -47,7 +47,11 @@ python -m rfmeasure demo demo01
 python -m tools.rehearsal practice01
 ```
 
-Updates to `main` deploy to GitHub Pages after [checks pass](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml). The [live manifest](https://bin-go2.github.io/AirLink/version.json) lists the source commit and SHA-256 hashes.
+## Releases and live builds
+
+The [homepage history](https://bin-go2.github.io/AirLink/#updates) lists the latest stable version and links to previous releases. Updates to `main` deploy after [checks pass](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml), so the live site can be ahead of a release. To reproduce a run, record the exact build commit from the [live manifest](https://bin-go2.github.io/AirLink/version.json) or use the archives for a specific tag.
+
+Pushing a `vX.Y.Z` tag starts [AirLink Release](https://github.com/Bin-Go2/AirLink/actions/workflows/release.yml). It runs the same tests, generates the [changelog](https://github.com/Bin-Go2/AirLink/releases/latest/download/CHANGELOG.md), builds three ZIP files and verifies their downloads before publishing. A stable release triggers a refresh of the homepage. Tags such as `vX.Y.Z-rc.1` produce separate prereleases.
 
 ## Limits, scope and licensing
 

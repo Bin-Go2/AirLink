@@ -11,80 +11,7 @@ permissions:
 
 jobs:
   reproduce:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    outputs:
-      site_id: ${{ steps.upload.outputs.artifact-id }}
-    env:
-      PYTHONUTF8: "1"
-      OPENBLAS_NUM_THREADS: "1"
-      OMP_NUM_THREADS: "1"
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "24"
-          cache: npm
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: |
-            requirements.txt
-            measure/requirements*.txt
-      - name: Install application and test dependencies
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          python -m pip install -r requirements.txt -r measure/requirements-test.txt
-          if ! command -v ffmpeg || ! command -v ffprobe; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-      - name: Type check, build, and run simulation tests
-        run: |
-          npm run check
-          npm run build
-          git diff --exit-code -- dist measure/O4-Field.html
-          npm test
-      - name: O4 data replay and evaluation
-        run: |
-          python -m unittest discover -s tests -p "test_o4*.py" -v
-          python tools/o4_verify.py
-      - name: RF8 acquisition and optical timing, no hardware
-        working-directory: measure
-        run: |
-          python -m unittest discover -s tests -v
-          python -m rfmeasure demo ../run/demo
-          python -m tools.rehearsal ../run/practice
-      - name: Build all editions and verify local links, public data and checksums
-        run: |
-          python tools/release.py --output "$RUNNER_TEMP/airlink-release"
-          cd "$RUNNER_TEMP/airlink-release"
-          sha256sum --check SHA256SUMS.txt
-      - name: Open offline launch page in the runner's browser
-        run: |
-          export CHROMIUM="$(command -v google-chrome)"
-          python tests/project_hub.py
-          cd measure
-          python tests/design.py
-      - name: Check Pages in a project subdirectory, including embedded video playback
-        run: |
-          export CHROMIUM="$(command -v google-chrome)"
-          python tests/pages_smoke.py --export "$RUNNER_TEMP/site"
-      - name: Save the exact site that passed browser checks
-        id: upload
-        if: >-
-          github.repository == 'Bin-Go2/AirLink' && github.ref == 'refs/heads/main' &&
-          (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: airlink-pages-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/site
-          if-no-files-found: error
-          include-hidden-files: true # .nojekyll, in a dedicated allowlisted directory
-          retention-days: 7
+    uses: ./.github/workflows/verify.yml
 
   deploy:
     name: Publish and verify GitHub Pages
@@ -142,6 +69,12 @@ jobs:
           head="$(gh api "$api/git/ref/heads/main" --jq .object.sha)"
           if [[ "$head" != "$GITHUB_SHA" ]]; then
             echo "Skipped superseded commit $GITHUB_SHA. Current main is $head." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # A tag may have been published while this same main revision was being tested.
+          latest_tag="$(gh api "$api/releases/latest" --jq .tag_name)"
+          if [[ "$(jq -r .release "$site/version.json")" != "$latest_tag" ]]; then
+            echo "Skipped obsolete release history. Current stable tag is $latest_tag." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git -c 'credential.https://github.com.helper=!gh auth git-credential' \

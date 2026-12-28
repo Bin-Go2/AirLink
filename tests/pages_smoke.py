@@ -14,12 +14,14 @@ from contextlib import contextmanager
 from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.request import urlopen
 
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import pages  # noqa: E402
+import versions  # noqa: E402
 
 LIVE = "https://bin-go2.github.io/AirLink/"
 
@@ -126,7 +128,33 @@ def playback(page):
     loaded()
 
 
-def check(site, url):
+def updates(page, entries, revision):
+    tag = entries[0]["tag"]
+    expect(page.locator(".version-link b")).to_have_text(tag)
+    page.locator(".version-link").click()
+    assert page.url.endswith("#updates")
+    items = page.locator("#updates details")
+    expect(items).to_have_count(len(entries))
+    assert items.first.evaluate("e=>e.open")
+    if revision:
+        expect(page.locator(".build-id")).to_have_attribute(
+            "href", versions.URL + "/commit/" + revision
+        )
+    for i, record in enumerate(entries):
+        item = items.nth(i)
+        if i:
+            item.locator("summary").click()
+        expect(item.locator("summary b")).to_have_text(record["tag"])
+        expect(item.locator("time")).to_have_text(record["date"])
+        expect(item.locator("li")).to_have_text(record["changes"])
+        expect(item.locator("a")).to_have_attribute(
+            "href", versions.URL + "/releases/tag/" + record["tag"]
+        )
+    layout(page)
+    page.evaluate("window.scrollTo(0,0)")
+
+
+def check(site, url, entries, revision):
     actions = {
         pages.SIM: simulate,
         pages.O4: evidence,
@@ -159,6 +187,8 @@ def check(site, url):
         assert p.locator("a.go").count() == 3
         layout(p)
         meter(p)
+        updates(p, entries, revision)
+        print("PASS version and update history", entries[0]["tag"], flush=True)
         print("PASS project home, linear SINR and keyboard control", flush=True)
         for path, action in actions.items():
             with p.expect_response(url + path) as response:
@@ -177,7 +207,7 @@ def check(site, url):
         browser.close()
 
 
-def export_site(site, output, commit):
+def export_site(site, output, commit, entries):
     """Pass exactly the tested files to the next job, with a deterministic receipt."""
     if not re.fullmatch("[0-9a-f]{40}", commit):
         raise ValueError("A full source commit SHA is required")
@@ -187,6 +217,8 @@ def export_site(site, output, commit):
         raise ValueError("Unexpected Pages artifact contents")
     receipt = {
         "commit": commit,
+        "release": entries[0]["tag"],
+        "history": entries,
         "files": {
             name: sha256((site / name).read_bytes()).hexdigest()
             for name in sorted(allowed - {".nojekyll"})
@@ -203,17 +235,30 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true", help=f"Verify {LIVE} after deployment")
     mode.add_argument("--export", type=Path, help="Save the verified site for deployment")
+    parser.add_argument("--releases", type=Path, help="Published GitHub releases JSON")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as root:
         site = Path(root) / "AirLink"
-        pages.build(site)
         if args.live:
-            check(site, LIVE)
+            with urlopen(LIVE + "version.json", timeout=30) as r:
+                manifest = json.load(r)
+            entries, revision = manifest["history"], manifest["commit"]
+            assert entries[0]["tag"] == manifest["release"]
+            pages.build(site, entries, revision)
+            for name, digest in manifest["files"].items():
+                file = (site / name).resolve()
+                assert file.is_relative_to(site.resolve())
+                assert sha256(file.read_bytes()).hexdigest() == digest, name
+            check(site, LIVE, entries, revision)
         else:
+            records = json.loads(args.releases.read_text("utf-8")) if args.releases else None
+            entries = versions.history(records)[:6]
+            revision = os.environ["GITHUB_SHA"] if args.export else None
+            pages.build(site, entries, revision)
             with serve(site) as url:
-                check(site, url)
+                check(site, url, entries, revision)
             if args.export:
-                export_site(site, args.export, os.environ["GITHUB_SHA"])
+                export_site(site, args.export, revision, entries)
 
 
 if __name__ == "__main__":
