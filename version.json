@@ -1,12 +1,12 @@
 {
-  "commit": "429e4cf41ca56524fe0d934f9119a74dcdee8947",
+  "commit": "e035d41e53f14a65f2590b43d587329cd7a3a58f",
   "files": {
     "dist/AirLink-O4.html": "b122315de49df4b06590a1607fd93c88cf177769a03373fff870e5477ced4a09",
     "dist/O4-Field.html": "98061536408dce3967ad2ab7c98600cba1370c384c477482ea76b6713deb1df9",
     "dist/index.html": "cb9728b2129089ef4c7c9af22d8d8f77dfbece56e4dc9a7b290454145fcf23c9",
     "dist/manual.pdf": "003605c0832354a6138c0c2d118a16173a37274391e82b0db4e99e61572aa55f",
     "docs/O4-Guide.pdf": "0d16082f5e22355b03c1ad83fa149bf9a927a68cff8cf57740da33d26566c256",
-    "index.html": "a41706123d54896892da958fb214b95e95394e6e3a73167cb38206f2ff42b158",
+    "index.html": "e63c38e4998ddfd32b883571153b01a43932697138345b28ba9e166c0e338027",
     "measure/BOM.xlsx": "130dd361f36a202cc9176e7d864496495e165be10caabece2261a4bdd5185303",
     "measure/Design.html": "2c37f2492e21ca83099523d79d15f92a41930aa559803d9ecee4d9619f8cf77f",
     "measure/Example.html": "b4d438ef9fa1cfd0891031f3a79371fe43c7c0053c21652c62b07b39113a7899",
@@ -15,6 +15,15 @@
     "measure/docs/Sources.csv": "9e4a25309bcb2c04f81624908d2189d46309ffe55e446544e24ae77b38428211"
   },
   "history": [
+    {
+      "changes": [
+        "\u4e3b\u5206\u652f\u901a\u8fc7\u6d4b\u8bd5\u540e\u81ea\u52a8\u63d0\u4ea4\u7248\u672c\u4fe1\u606f\u3001\u6253\u6807\u7b7e\u3001\u53d1\u5e03\u5e76\u540c\u6b65\u5728\u7ebf\u5b9e\u9a8c\u5ba4",
+        "\u6839\u636e\u4e2d\u82f1\u6587\u63d0\u4ea4\u8bf4\u660e\u81ea\u52a8\u9009\u62e9\u7248\u672c\u53f7\uff0c\u652f\u6301\u672c\u5730\u9884\u89c8",
+        "\u8865\u5145\u7248\u672c\u7ea7\u522b\u793a\u4f8b\u3001\u5e76\u53d1\u5904\u7406\u548c\u4e2d\u65ad\u6062\u590d\u6307\u5357"
+      ],
+      "date": "2026-12-28",
+      "tag": "v1.4.0"
+    },
     {
       "changes": [
         "\u5728\u7ebf\u5b9e\u9a8c\u5ba4\u5f00\u653e\u516d\u4e2a\u5de5\u5177\uff0c\u62d6\u52a8\u5e72\u6270\u529f\u7387\u5373\u53ef\u89c2\u5bdf SINR \u53d8\u5316\uff0c\u5408\u6210\u505c\u5e27\u793a\u4f8b\u4f1a\u81ea\u52a8\u8f7d\u5165\u89c6\u9891\u3002",
@@ -35,5 +44,5 @@
       "tag": "v1.2.0"
     }
   ],
-  "release": "v1.3.0"
+  "release": "v1.4.0"
 }
