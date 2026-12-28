@@ -1,0 +1,17 @@
+{
+  "commit": "b572844ee013162c3e5e13a1cebb7d0e9e0f0ca4",
+  "files": {
+    "dist/AirLink-O4.html": "b122315de49df4b06590a1607fd93c88cf177769a03373fff870e5477ced4a09",
+    "dist/O4-Field.html": "98061536408dce3967ad2ab7c98600cba1370c384c477482ea76b6713deb1df9",
+    "dist/index.html": "cb9728b2129089ef4c7c9af22d8d8f77dfbece56e4dc9a7b290454145fcf23c9",
+    "dist/manual.pdf": "003605c0832354a6138c0c2d118a16173a37274391e82b0db4e99e61572aa55f",
+    "docs/O4-Guide.pdf": "0d16082f5e22355b03c1ad83fa149bf9a927a68cff8cf57740da33d26566c256",
+    "index.html": "12db78cf2d17955240272434be515bf260a7a52e06b0bbdc556093767bfae60b",
+    "measure/BOM.xlsx": "130dd361f36a202cc9176e7d864496495e165be10caabece2261a4bdd5185303",
+    "measure/Design.html": "2c37f2492e21ca83099523d79d15f92a41930aa559803d9ecee4d9619f8cf77f",
+    "measure/Example.html": "b4d438ef9fa1cfd0891031f3a79371fe43c7c0053c21652c62b07b39113a7899",
+    "measure/Practice/Replay.html": "916e471ab2ccfe0cc56fa96f631036af3a197ba5e991f7c18cd3be4f7dbe6b2c",
+    "measure/docs/Guide.pdf": "9c12879da482dde321232362340d186694abccdbf25d8c53dec6091e7f92d4ca",
+    "measure/docs/Sources.csv": "9e4a25309bcb2c04f81624908d2189d46309ffe55e446544e24ae77b38428211"
+  }
+}
