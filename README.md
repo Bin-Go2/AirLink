@@ -82,9 +82,17 @@ python -m tools.rehearsal practice01
 
 ## 版本与自动发布
 
-[首页更新记录](https://bin-go2.github.io/AirLink/#updates)展示最新正式版、历史摘要及对应下载入口。网页跟随 `main`，[检查通过](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)后自动部署，可能包含正式版之后的改动。复现实验时请记录“线上构建”的提交号，或使用指定标签的离线包。[线上版本清单](https://bin-go2.github.io/AirLink/version.json)提供提交号、版本历史和文件摘要。
+**更新 `main` 即可发版。** 直接推送和合并 PR 都会触发 [AirLink checks](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)。工作流读取上次正式版以来的提交，按最高影响级别升一次版本。测试通过后自动提交版本信息、创建标签、发布三个 ZIP 和[更新日志](https://github.com/Bin-Go2/AirLink/releases/latest/download/CHANGELOG.md)，再同步在线实验室。
 
-维护者推送 `vX.Y.Z` 标签后，[AirLink Release](https://github.com/Bin-Go2/AirLink/actions/workflows/release.yml)自动测试、生成[更新日志](https://github.com/Bin-Go2/AirLink/releases/latest/download/CHANGELOG.md)和三个 ZIP，重新下载并核对 SHA-256，再正式发布并刷新首页。`vX.Y.Z-rc.1` 等预发布版保留独立下载页。
+| 提交标题或说明 | 影响 | 从 v1.3.0 出发的示例 |
+| --- | --- | --- |
+| `fix: 修复频谱单位` 或 `修复功率标尺` | 修复 | v1.3.1 |
+| `feat: 增加双频对比` 或 `新增对照实验` | 新功能 | v1.4.0 |
+| `feat(api)!: 替换旧接口` 或单独一行 `BREAKING CHANGE: 修改数据格式` | 不兼容变更 | v2.0.0 |
+
+普通描述、性能优化和文档变更默认升修复版。与上个正式版文件完全相同则跳过发版。无需手改版本或打标签。版本提交由机器人写回 `main`，下次本地开发前先同步分支。详见[版本规则与重试方法](CONTRIBUTING.md#自动版本与发行)。
+
+[首页更新记录](https://bin-go2.github.io/AirLink/#updates)展示正式版和历史下载入口。[线上版本清单](https://bin-go2.github.io/AirLink/version.json)提供实际构建提交、版本历史和文件摘要。复现实验时请记录“线上构建”的提交号或使用指定版本的离线包。
 
 完整的检查、浏览器测试、复算和构建发行包见 [开发与验证](CONTRIBUTING.md)。内置检验数据见 [results](results/) 和 [RF8 灵敏度分析](measure/analysis/method.md)。
 

@@ -78,34 +78,44 @@ cd ..
 4. 运行 `python tools/release.py --check`。发行维护者可执行 `python tools/release.py --output ../release`。使用不存在的目录。完整包、离线应用包和 RF8 独立包均带文件摘要。
 5. 提交 Pull Request，说明使用的命令、通过结果和未能执行的硬件测试。提交的原创改动应与对应文件的许可证一致。
 
-### GitHub 发行流程
+### 自动版本与发行
 
-维护者选定已审阅的提交，推送一个新的版本标签即可。以下以 `v1.3.1` 为例。请替换为实际版本号，并确认当前提交是要发布的版本。
+**日常操作只有更新 `main`。** 提交前请写明改动目的。合并 PR 时也请检查最终提交标题，尤其是 squash 合并。机器人会在测试通过后向 `main` 追加一次版本提交。使用本地 Git 时，下次开发前在干净的 `main` 上执行 `git pull --ff-only`，或把主题分支同步到最新主线。
+
+| 最高影响 | 识别规则与示例 | 假设上一版为 v2.9.7 |
+| --- | --- | --- |
+| 大版本 | `feat(api)!: 更换输入格式`、`fix!: 移除旧字段`，或单独一行 `BREAKING CHANGE: 不再兼容旧数据`、`破坏性变更：修改采样协议` | v3.0.0 |
+| 小版本 | `feat: 增加频谱图`、`feat(o4): 新增图表`、`新增对照试验`、`支持导出报告`、`Add a replay tool` | v2.10.0 |
+| 修复版 | `fix: 修正单位`、`修复标尺`、`perf: 减少计算量`、`docs: 更新手册` 和其他普通描述 | v2.9.8 |
+
+[版本判断脚本](tools/version_plan.py)读取最新已发布正式版到本次提交之间的完整 Git 历史，包括合并进来的分支提交。常规 GitHub 合并也会读取 PR 标题。一次推送有多个提交时按最高级别升一次，低位归零。连续推送时，已被新提交取代的旧任务会跳过写入，新任务仍涵盖所有未发布改动。最终文件树与上个正式版一致时只同步站点。
+
+这是对提交说明的规则判断，无法仅凭代码差异可靠推断兼容性。接口、文件格式或命令行参数失去兼容性时，请明确使用 `!` 或 `BREAKING CHANGE:`。提交说明会进入公开日志，请勿包含敏感信息。
+
+**只读预览**　可在已提交的本地分支运行 `python tools/version_plan.py`。默认以本地可达的最高正式标签估算。要与线上正式版目录核对，可在完整克隆中运行以下命令，依赖 GitHub CLI 和 jq。
 
 ```sh
-git switch main
-git pull --ff-only
-git log -1 --oneline
-git tag -a v1.3.1 -m "AirLink v1.3.1"
-git push origin refs/tags/v1.3.1
+git fetch origin --tags
+gh api --paginate 'repos/Bin-Go2/AirLink/releases?per_page=100' | jq -s 'add' > ../airlink-releases.json
+python tools/version_plan.py --releases ../airlink-releases.json
 ```
 
-- `vX.Y.Z` 发布正式版。`vX.Y.Z-rc.1` 等带后缀的标签发布预发布版，保留单独下载页。数字段不补前导零。支持轻量和附注标签。每次推送一个标签，不要移动已发布的标签。
-- [AirLink Release](https://github.com/Bin-Go2/AirLink/actions/workflows/release.yml)在标签指向的提交上调用与主分支相同的[检查流程](.github/workflows/verify.yml)。测试、打包和浏览器检查均通过后，独立的发布任务才会拿到仓库写权限。使用 GitHub 自带的 `GITHUB_TOKEN`，无需额外密钥或手动创建草稿。
-- [更新日志生成器](tools/versions.py)选取版本较低且属于当前提交历史的最近正式版作为比较基准。发行说明列出提交与完整比较链接。可选地在 [CHANGELOG.md](CHANGELOG.md) 新增 `## X.Y.Z · YYYY-MM-DD` 小节，以 `- ` 撰写摘要。没有对应小节时自动提取提交标题，请写清用户能感受到的变化。
-- 标签决定下载包版本。完整包里的包清单、锁文件、引用信息和离线首页会在打包时写入对应版本。三个 ZIP 都附有生成的 `CHANGELOG.md`。工作流不修改标签和 `main` 源文件。可从[最新正式版](https://github.com/Bin-Go2/AirLink/releases/latest)下载更新日志、三个 ZIP 和 `SHA256SUMS.txt`，在同一目录执行 `sha256sum -c SHA256SUMS.txt`。
-- [发布脚本](tools/publish_release.py)先核对远程标签和构建文件，再创建草稿、上传附件、下载全部五个附件并逐个比对。再次核对标签后才正式公开。只有更高的正式版本才会成为 Latest。
-- 正式版公开后，工作流自动触发当前 `main` 的检查与部署并核实公网版本号。发布历史版本的修复包时，线上应用仍跟随 `main`。首页展示最近六个正式版，每版最多四条摘要，可跳转至各版详情及全部历史。
+1. [AirLink checks](.github/workflows/checks.yml)对 PR 只运行验证。主仓库 `main` 的推送直接调用 [AirLink Release](.github/workflows/release.yml)。所有发版任务排队执行，共用 GitHub 自带的 `GITHUB_TOKEN`。
+2. [只读测试任务](.github/workflows/verify.yml)在临时检出目录生成候选提交和本地标签，更新 `package.json`、`package-lock.json`、`CITATION.cff`、`Start.html` 和 `CHANGELOG.md`。候选内容经过构建、测试、三种打包及浏览器检查。此时远程仓库未发生版本变更。
+3. [发布任务](tools/autoversion.py)在独立检出目录重建候选提交，核对版本号、SHA 和发行文件。确认主线仍指向本次提交后，使用 `git push --atomic` 一起更新 `main` 和新标签。分支只能快进。现有标签不会被移动。若以后为 `main` 配置分支保护或标签规则，请确保受信任的发布身份仍具备相应写权限。
+4. [发布脚本](tools/publish_release.py)创建草稿，上传三个 ZIP、`CHANGELOG.md`、`SHA256SUMS.txt`，重新下载并核对五个文件，再公开发行版。可从[最新正式版](https://github.com/Bin-Go2/AirLink/releases/latest)下载全部附件，在同一目录执行 `sha256sum -c SHA256SUMS.txt`。
+5. GitHub 默认不为 `GITHUB_TOKEN` 推送的标签再次触发推送工作流。当前任务会直接完成发布，再显式请求主线验证与 Pages 部署。这个刷新请求不会升版。首页展示最近六个正式版，每版最多四条摘要。完整说明提供变更明细和比较链接。
 
-### 重试与核验
+### 手动标签与故障恢复
 
-- 短暂故障可在对应 Actions 运行页选择 **Re-run failed jobs**。如果构建产物已过期，可执行 `gh workflow run release.yml --ref v1.3.1`，注意使用原标签。默认分支上的手动运行不会发布。
-- 匹配的草稿只补传缺失文件。已有公开版本只做核对。遇到人工修改、标签指向变化或附件不一致时会停止，请先查明原因。已发布的代码需要修正时，使用新版本号发布修复。
-- 若发布已成功而首页刷新失败，发行版已经可以下载。单独重试下节的主分支工作流即可。
+- 如需预发布，可在尚未合入 `main` 的受信任提交上单独推送 `vX.Y.Z-rc.1` 标签。手动标签使用标签指向的源码，打包时写入相应版本，保留独立下载页。预发布版不会替换 Latest 或改变首页正式版。日常更新无需另推正式标签。
+- 测试阶段失败不会留下远程标签。短暂故障可在原运行页选择 **Re-run failed jobs**。若标签已写入而上传中断，重试会沿用原标签，只补缺失附件。已有公开版本只做核对。遇到同名标签、草稿被修改或附件不一致时，先核查来源，切勿覆盖旧版。
+- 若原构建产物已过期而标签已经存在，执行 `gh workflow run release.yml --ref vX.Y.Z`，将示例替换为原标签。若后续提交已到达主线，完成中断版本的发布后再重跑相应主线任务。已发布的代码需要修正时，按正常流程提交修复。
+- 若发行成功而首页部署失败，已公开的文件可继续下载。只需重试下节的站点工作流。
 
 ## 5　自动发布在线实验室
 
-向 `main` 推送或合并代码就会触发 [AirLink checks](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)。发布使用同次运行中通过检查的文件，无需手动复制到发布分支，也无需设置个人访问令牌。普通代码推送只更新站点。推送版本标签会按第 4 节发布发行包。
+正式版公开后会自动调用 [AirLink checks](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml) 的 `workflow_dispatch` 入口，检查当前主线并同步 GitHub Pages。此入口也可以手动运行。无需复制文件到发布分支或配置个人令牌。
 
 1. `reproduce` 只读检出源码，执行类型检查、构建、仿真与测量测试、打包检查及浏览器测试。网页检查在项目子路径下运行，覆盖首页与六个工具。PR 只做检查。
 2. 主仓库 `main` 通过检查后，Actions 将已验证的站点保存为当次运行的构建产物，保留 7 天。只允许公开页面、指定资料、`.nojekyll` 和自动生成的 `version.json`。合成练习片在嵌入前会核对 SHA-256。

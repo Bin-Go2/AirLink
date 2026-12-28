@@ -49,9 +49,11 @@ python -m tools.rehearsal practice01
 
 ## Releases and live builds
 
-The [homepage history](https://bin-go2.github.io/AirLink/#updates) lists the latest stable version and links to previous releases. Updates to `main` deploy after [checks pass](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml), so the live site can be ahead of a release. To reproduce a run, record the exact build commit from the [live manifest](https://bin-go2.github.io/AirLink/version.json) or use the archives for a specific tag.
+A push or merged PR to `main` triggers [AirLink checks](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml). The highest impact since the last stable release wins. Use `fix:` for patches, `feat:` for minor additions and `feat(api)!:` or a standalone `BREAKING CHANGE:` line for major changes. Chinese titles such as `修复` and `新增` are supported. Unclassified changes, including documentation, default to a patch. Unchanged trees skip publication.
 
-Pushing a `vX.Y.Z` tag starts [AirLink Release](https://github.com/Bin-Go2/AirLink/actions/workflows/release.yml). It runs the same tests, generates the [changelog](https://github.com/Bin-Go2/AirLink/releases/latest/download/CHANGELOG.md), builds three ZIP files and verifies their downloads before publishing. A stable release triggers a refresh of the homepage. Tags such as `vX.Y.Z-rc.1` produce separate prereleases.
+After tests pass, the bot pushes the version commit and tag together, publishes the [changelog](https://github.com/Bin-Go2/AirLink/releases/latest/download/CHANGELOG.md) and three verified ZIP files, then refreshes the [homepage history](https://bin-go2.github.io/AirLink/#updates). Sync your local `main` before starting the next change. You can preview the decision using `python tools/version_plan.py`. Manual prerelease tags such as `vX.Y.Z-rc.1` keep their own download pages.
+
+For reproducibility, use the archives for a specific tag or record the exact build commit from the [live manifest](https://bin-go2.github.io/AirLink/version.json).
 
 ## Limits, scope and licensing
 

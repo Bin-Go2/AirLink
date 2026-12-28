@@ -1,3 +1,6 @@
+<!-- 合并标题会参与自动升版。修复用 fix，新增用 feat，不兼容变更可用 feat(api)!。
+     The merged title affects the next release. Mark breaking changes explicitly. -->
+
 ## 变更及动机 / What and why
 
 ## 验证 / Validation
