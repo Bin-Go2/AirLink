@@ -80,6 +80,8 @@ python -m rfmeasure demo demo01
 python -m tools.rehearsal practice01
 ```
 
+`main` 的更新通过 [GitHub Actions 检查](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)后自动发布到 GitHub Pages。[线上版本清单](https://bin-go2.github.io/AirLink/version.json)记录来源提交和文件摘要。
+
 完整的检查、浏览器测试、复算和构建发行包见 [开发与验证](CONTRIBUTING.md)。内置检验数据见 [results](results/) 和 [RF8 灵敏度分析](measure/analysis/method.md)。
 
 ## 材料与使用条件

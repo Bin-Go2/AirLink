@@ -81,23 +81,18 @@ cd ..
 
 发布维护者在 main 检查通过后，先建与 `package.json` 版本匹配的草稿，目标必须填完整的提交 SHA。推送同一提交的 `vX.Y.Z` 标签后，[附件工作流](.github/workflows/release.yml)会检查版本和目标提交，从该标签重建并核验三个压缩包，只向匹配的草稿添加文件。已有同名文件仅进行内容比对，不会覆盖。工作流不负责正式发布。维护者复核 SHA-256、试用下载内容和检查说明后再公开发行版。
 
-## 5　发布在线实验室
+## 5　自动发布在线实验室
 
-[GitHub Pages](https://bin-go2.github.io/AirLink/) 从独立的 `gh-pages` 分支根目录发布，目录内的 `.nojekyll` 保留原始静态文件。源码在 `main`。常规提交会检查网页，站点在更新 `gh-pages` 后发布。离线版继续使用 `Start.html`。
+向 `main` 推送或合并代码就会触发 [AirLink checks](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)。发布使用同次运行中通过检查的文件，无需手动复制到发布分支，也无需设置个人访问令牌。离线发行版仍按第 4 节单独发布。
 
-`python tools/pages.py run/site` 生成一份静态站点，目标目录须为新目录。脚本只复制指定的应用、手册和资料。它会核对合成片的 SHA-256，将它嵌入练习页面，并检查站内链接能否从项目子路径访问。发布前执行 `python tests/pages_smoke.py`，测试在本机临时目录进行，无需生产站点。
+1. `reproduce` 只读检出源码，执行类型检查、构建、仿真与测量测试、打包检查及浏览器测试。网页检查在项目子路径下运行，覆盖首页与六个工具。PR 只做检查。
+2. 主仓库 `main` 通过检查后，Actions 将已验证的站点保存为当次运行的构建产物，保留 7 天。只允许公开页面、指定资料、`.nojekyll` 和自动生成的 `version.json`。合成练习片在嵌入前会核对 SHA-256。
+3. `Publish and verify GitHub Pages` 串行发布，按产物 ID 获取同一次运行的文件，校验摘要与来源提交。若 `main` 已有更新的提交，旧任务会跳过推送。该任务仅用 GitHub 自带的 `GITHUB_TOKEN` 获得仓库内容与 Pages 写权限，保留 `gh-pages` 提交历史。
+4. GitHub Pages 使用 `Deploy from a branch → gh-pages → / (root)`。推送后，工作流先按发布分支的提交号查看 Pages 构建状态。如果约 20 秒后仍没有对应构建或构建已报错，才会补发一次请求。构建完成后，部署任务会等待[线上版本清单](https://bin-go2.github.io/AirLink/version.json)更新，并逐一比对公网首页、应用和资料。全部一致后才显示成功。
 
-发布维护者可在已通过检查的 `main` 根目录执行下列命令。使用新的工作树目录并检查待提交的文件。若有移除的页面，在发布分支中核对后同步移除，避免旧地址继续返回过期内容。
+### 核对与恢复
 
-```sh
-git fetch origin gh-pages
-git worktree add --detach ../airlink-publish origin/gh-pages
-python tools/pages.py run/pages-build
-cp -R run/pages-build/. ../airlink-publish/
-git -C ../airlink-publish add --all
-git -C ../airlink-publish diff --cached --stat
-git -C ../airlink-publish commit -m "Update AirLink web lab"
-git -C ../airlink-publish push origin HEAD:gh-pages
-```
-
-在 [Actions](https://github.com/Bin-Go2/AirLink/actions) 中确认 Pages 部署完成，再从同一源码版本运行 `python tests/pages_smoke.py --live`。该选项会访问公开站点并核对页面内容。不要把整个源码目录、私有录像、采集输出或令牌复制到发布分支。
+- 对比[版本清单](https://bin-go2.github.io/AirLink/version.json)中的 `commit` 与 [main 最新提交](https://github.com/Bin-Go2/AirLink/commits/main/)的完整 SHA。清单里的 `files` 是各公开文件的 SHA-256。`gh-pages` 分支有独立的提交号。
+- 测试失败时不会发布，修复后重新推送即可。若部署或公网核验失败，先查看 [Actions 日志](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml)和 [Pages 构建记录](https://github.com/Bin-Go2/AirLink/actions/workflows/pages/pages-build-deployment)。发布失败可能发生在分支推送之后，请用清单确认实际在线版本。
+- 短暂故障恢复后，可在 `Actions → AirLink checks → Run workflow` 选择 `main`，重新检查并发布当前版本。需要回退时，在 `main` 上还原出问题的变更并通过检查。请勿手动编辑 `gh-pages`，下次发布会同步移除未列入构建的文件。
+- 本机使用 `python tools/pages.py run/site` 创建新目录，或运行 `python tests/pages_smoke.py` 在临时目录检查。要从与线上相同的源码验证真实交互，运行 `python tests/pages_smoke.py --live`。不要提交真实录像、采集输出、令牌或个人数据。

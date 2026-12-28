@@ -47,6 +47,8 @@ python -m rfmeasure demo demo01
 python -m tools.rehearsal practice01
 ```
 
+Updates to `main` deploy to GitHub Pages after [checks pass](https://github.com/Bin-Go2/AirLink/actions/workflows/checks.yml). The [live manifest](https://bin-go2.github.io/AirLink/version.json) lists the source commit and SHA-256 hashes.
+
 ## Limits, scope and licensing
 
 The public records do not contain paired, ground-truth DJI receive measurements and labelled display failures. No field accuracy for stutter, corruption, video outages or control loss has been established. The passive sensors see total energy, including nearby controller transmissions. Only a fixed, independently calibrated setup can produce conditional component estimates. Field mode does not infer the active link or recover internal receiver SINR. Do not use model outputs for safety decisions.
