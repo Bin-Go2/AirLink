@@ -400,7 +400,9 @@ tests/test_o4_optical.py
 tests/test_o4_pool.py
 tests/test_o4_sync.py
 tests/test_release.py
+tests/test_release_versioning.py
 tests/video.test.ts
+tools/autoversion.py
 tools/awgn.ts
 tools/build.mjs
 tools/bundle.py
@@ -446,6 +448,7 @@ tools/serve.mjs
 tools/sim.ts
 tools/studies.ts
 tools/verify.py
+tools/version_plan.py
 tools/versions.py
 tools/video.ts
 tools/video_study.ts

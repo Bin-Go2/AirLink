@@ -6,13 +6,13 @@ stable releases may populate the public homepage. No writes to the source tree.
 
 from __future__ import annotations
 
+import json
+import re
+import subprocess
 from dataclasses import dataclass
 from datetime import date
 from html import escape, unescape
-import json
 from pathlib import Path
-import re
-import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Bin-Go2/AirLink"
@@ -21,9 +21,10 @@ SITE = "https://bin-go2.github.io/AirLink/"
 NUMBER = r"(?:0|[1-9][0-9]*)"
 TAG = re.compile(rf"v({NUMBER})\.({NUMBER})\.({NUMBER})(?:-([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*))?")
 SHA = re.compile("[0-9a-f]{40}")
-SECTION = re.compile(r"^## (\d+\.\d+(?:\.\d+)?(?:-[\w.-]+)?) · (\d{4}-\d\d-\d\d)\s*$", re.M)
+SECTION = re.compile(r"^## (\d+\.\d+(?:\.\d+)?(?:-[\w.-]+)?) · (\d{4}-\d\d-\d\d)\s*$", re.MULTILINE)
 ZIPS = ("AirLink.zip", "AirLink-Offline.zip", "AirLink-RF8.zip")
 ASSETS = (*ZIPS, "CHANGELOG.md", "SHA256SUMS.txt")
+METADATA = ("CHANGELOG.md", "package.json", "package-lock.json", "Start.html", "CITATION.cff")
 
 
 def version(tag: str):
@@ -84,7 +85,7 @@ def history(records=None, content=None):
     for item in stable(records):
         tag = item["tag_name"]
         body = (item.get("body") or "").replace("\r\n", "\n")
-        summary = re.search(r"^## 本版更新\n(.*?)(?=^## |\Z)", body, re.M | re.S)
+        summary = re.search(r"^## 本版更新\n(.*?)(?=^## |\Z)", body, re.MULTILINE | re.DOTALL)
         lines = bullets(summary[1]) if summary else []
         lines = lines or local.get(tag, (None, []))[1]
         if not lines:
@@ -121,7 +122,7 @@ def previous(tag, records, root=ROOT):
         # Release checkouts fetch all refs. An unrelated maintenance line is not a base.
         result = subprocess.run(
             ["git", "merge-base", "--is-ancestor", f"refs/tags/{candidate}^{{commit}}", "HEAD"],
-            cwd=root,
+            cwd=root, check=False,
         )
         if result.returncode == 0:
             return candidate
@@ -161,6 +162,8 @@ def generate(tag, records, root=ROOT):
         oid, _, subject = row.partition("\t")
         if not SHA.fullmatch(oid):
             raise ValueError("Unexpected git log format")
+        if oid == sha and subject == f"chore(release): {tag}":
+            continue  # The generated metadata commit is not a user-facing change.
         commits.append((oid, " ".join(subject.split())[:210] or oid[:9]))
     local = (root / "CHANGELOG.md").read_text(encoding="utf-8")
     journal_entries = {key: (stamp, value) for key, stamp, value in journal(local)}
@@ -223,7 +226,14 @@ def generate(tag, records, root=ROOT):
 
 
 def stamp(files, folder, report):
-    """Set release metadata inside the archives without committing changes to main."""
+    """Set release metadata in a staging directory for the archives."""
+    return write_metadata(files, folder, report.tag, report.day, report.changelog)
+
+
+def write_metadata(files, folder, tag, day, changelog):
+    """Use the same five version fields in the source tree and all distributions."""
+    version(tag)
+    date.fromisoformat(day)
     files = files.copy()
 
     def put(name, data):
@@ -231,8 +241,8 @@ def stamp(files, folder, report):
         target.write_bytes(data.encode("utf-8"))
         files[name] = target
 
-    label = report.tag[1:]
-    put("CHANGELOG.md", report.changelog)
+    label = tag[1:]
+    put("CHANGELOG.md", changelog)
     for name in ["package.json", "package-lock.json"]:
         data = json.loads(files[name].read_text(encoding="utf-8"))
         data["version"] = label
@@ -240,17 +250,17 @@ def stamp(files, folder, report):
             data["packages"][""]["version"] = label
         put(name, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     start = files["Start.html"].read_text("utf-8")
-    start, count = re.subn(r"v[\w.-]+(?=　/　离线实验室)", report.tag, start)
+    start, count = re.subn(r"v[\w.-]+(?=　/　离线实验室)", tag, start)
     if count != 1:
         raise ValueError("Missing offline version field")
     put("Start.html", start)
     citation = files["CITATION.cff"].read_text("utf-8")
     for key, value in [
         ("version", f'"{label}"'),
-        ("date-released", report.day),
-        ("url", f'"{URL}/releases/tag/{report.tag}"'),
+        ("date-released", day),
+        ("url", f'"{URL}/releases/tag/{tag}"'),
     ]:
-        citation, count = re.subn(f"^{key}: .*", f"{key}: {value}", citation, flags=re.M)
+        citation, count = re.subn(f"^{key}: .*", f"{key}: {value}", citation, flags=re.MULTILINE)
         if count != 1:
             raise ValueError(f"Missing {key} in citation")
     put("CITATION.cff", citation)

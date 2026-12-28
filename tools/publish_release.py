@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from hashlib import sha256
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from hashlib import sha256
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from versions import ASSETS, REPO, SHA, marker, stable, version
@@ -158,10 +158,14 @@ def main():
     url, pre = publish(
         GitHub(), os.environ["GITHUB_REF_NAME"], os.environ["GITHUB_SHA"], Path(sys.argv[1])
     )
+    report_result(os.environ["GITHUB_REF_NAME"], url, pre)
+
+
+def report_result(tag, url, pre):
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
         print(f"stable={str(not pre).lower()}", file=out)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-        print(f"Verified all {len(ASSETS)} assets at [AirLink {os.environ['GITHUB_REF_NAME']}]({url}).",
+        print(f"Verified all {len(ASSETS)} assets at [AirLink {tag}]({url}).",
               file=summary)
     print(url)
 
