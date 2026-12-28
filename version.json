@@ -1,17 +1,30 @@
 {
-  "commit": "1f06455bebaaa7e49d7a0b3c0755175de3a19c48",
+  "commit": "429e4cf41ca56524fe0d934f9119a74dcdee8947",
   "files": {
     "dist/AirLink-O4.html": "b122315de49df4b06590a1607fd93c88cf177769a03373fff870e5477ced4a09",
     "dist/O4-Field.html": "98061536408dce3967ad2ab7c98600cba1370c384c477482ea76b6713deb1df9",
     "dist/index.html": "cb9728b2129089ef4c7c9af22d8d8f77dfbece56e4dc9a7b290454145fcf23c9",
     "dist/manual.pdf": "003605c0832354a6138c0c2d118a16173a37274391e82b0db4e99e61572aa55f",
     "docs/O4-Guide.pdf": "0d16082f5e22355b03c1ad83fa149bf9a927a68cff8cf57740da33d26566c256",
-    "index.html": "12db78cf2d17955240272434be515bf260a7a52e06b0bbdc556093767bfae60b",
+    "index.html": "4c7dfed22fe08fff8f5a729f97e9e259097e835cca13811261eb81ee36ec4953",
     "measure/BOM.xlsx": "130dd361f36a202cc9176e7d864496495e165be10caabece2261a4bdd5185303",
     "measure/Design.html": "2c37f2492e21ca83099523d79d15f92a41930aa559803d9ecee4d9619f8cf77f",
     "measure/Example.html": "b4d438ef9fa1cfd0891031f3a79371fe43c7c0053c21652c62b07b39113a7899",
     "measure/Practice/Replay.html": "916e471ab2ccfe0cc56fa96f631036af3a197ba5e991f7c18cd3be4f7dbe6b2c",
     "measure/docs/Guide.pdf": "9c12879da482dde321232362340d186694abccdbf25d8c53dec6091e7f92d4ca",
     "measure/docs/Sources.csv": "9e4a25309bcb2c04f81624908d2189d46309ffe55e446544e24ae77b38428211"
-  }
+  },
+  "history": [
+    {
+      "changes": [
+        "\u65b0\u589e Start.html\uff0c\u652f\u6301\u53cc\u51fb\u6253\u5f00\u548c\u672c\u673a\u56fa\u5b9a\u8def\u5f84\u670d\u52a1\u3002",
+        "\u7eb3\u5165 RF8 1.0 \u7684\u786c\u4ef6\u6e05\u5355\u3001\u516b\u8def Pico \u56fa\u4ef6\u3001\u53cc\u9891\u91c7\u96c6\u3001\u4e94\u70b9\u65f6\u949f\u6821\u6b63\u3001\u4e8b\u4ef6\u590d\u6838\u548c\u6761\u4ef6\u5206\u79bb\u3002",
+        "\u901a\u8fc7 \u4ea4\u4e92\u8bd5\u7b97\u6bd4\u8f83\u4eea\u8868\u8bef\u5dee\u3001\u65b9\u5411\u5dee\u3001\u4f20\u9012\u6bd4\u4f8b\u5931\u914d\u4e0e\u5355\u8fb9\u754c\u3002",
+        "\u6dfb\u52a0\u516c\u5171\u4ed3\u5e93\u7684\u4e2d\u82f1\u6587\u5165\u53e3\u3001\u8bb8\u53ef\u8bc1\u8bf4\u660e\u3001\u5f00\u53d1\u68c0\u67e5\u4e0e\u5e26\u5b8c\u6574\u6027\u6458\u8981\u7684\u53d1\u884c\u5305\u3002"
+      ],
+      "date": "2026-12-27",
+      "tag": "v1.2.0"
+    }
+  ],
+  "release": "v1.2.0"
 }

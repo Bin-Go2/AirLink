@@ -41,13 +41,42 @@ footer.container{margin-top:21px;padding:14px 0 20px;border-top:1px solid var(--
 @media(max-width:780px){.hero,.cards,.guide{grid-template-columns:1fr}.hero{gap:23px;padding:24px 0 22px}.intro p{max-width:100%}.intro .references{margin-top:16px}.cards{gap:14px}h1{font-size:clamp(24px,6.1vw,36px)}main.container{padding-top:19px}.row small{font-size:12px}h3{font-size:20px}.go{margin:13px 0 8px}.references a:not(.cta){padding:5px 0}.stat output{font-size:21px}nav{gap:8px;font-size:13px}nav div{gap:14px}nav strong span{font-size:13px}nav strong{font-size:16px;gap:6px}.line{grid-template-columns:63px auto 78px}.cta{gap:15px}.guide{gap:16px}}
 @media(max-width:450px){.intro .references{gap:10px 14px}nav strong span{display:none}nav strong svg{width:21px}nav strong{font-size:15px}nav div{gap:12px}nav{padding:13px 0}.meter{padding:14px}.cta{padding:9px 13px}.row{gap:3px}.stat{gap:3px}.stat h2{font-size:13px}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e3f1fc;--muted:#bdd2e4;--line:#304c62;--page:#091a29;--paper:#142c3e;--teal:#74e6d3;--link:#93c8ff}}
+nav .identity{gap:10px;flex-wrap:nowrap}
+.version-link{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border:1px solid #3c6d77;border-radius:6px;color:var(--mint);font-size:13px;background:#143649;white-space:nowrap}
+.version-link b{font:650 13px/1.45 ui-monospace,monospace;white-space:normal;overflow-wrap:anywhere}.version-link:hover{color:#fff;border-color:var(--mint);text-decoration:none}
+.version-link span{font-size:12px;color:#d6edf3}
+#updates{margin:26px 0 20px;scroll-margin-top:18px}
+#updates .row{margin-bottom:12px}#updates .references{font-size:13px}
+.build-id{color:var(--muted)}.build-id code{color:var(--link);font-size:13px}
+.journal{border-radius:13px;border:1px solid var(--line);background:var(--paper);overflow:hidden}
+.journal details+details{border-top:1px solid var(--line)}
+.journal summary{display:flex;gap:12px;align-items:center;list-style:none;padding:14px 21px;cursor:pointer;flex-wrap:wrap;line-height:1.45}
+.journal summary::-webkit-details-marker{display:none}.journal summary:focus-visible{outline:3px solid #e99231;outline-offset:-4px}
+.journal summary b{font:650 17px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+.journal summary:hover b,.journal details[open] summary b{color:var(--teal)}
+.journal .stable{border-radius:5px;background:#def6ef;color:#066b5f;font-size:12px;font-weight:600;padding:3px 9px}
+.journal time{font-size:13px;color:var(--muted);margin-left:auto}
+.disclosure{display:inline-block;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 3px 5px}
+.journal details[open] .disclosure{transform:rotate(225deg);margin-top:5px}
+.release-body{color:var(--muted);font-size:14px;padding:0 21px 16px;overflow-wrap:anywhere}
+.release-body ul{padding-left:20px;margin:0 0 8px}.release-body li{margin-bottom:4px}.release-body li::marker{color:var(--teal)}
+@media(max-width:620px){nav .identity{width:100%;justify-content:space-between}nav strong span{display:inline}
+nav .links{width:100%;justify-content:space-between;gap:12px}
+.journal summary{padding:13px;gap:7px}.journal summary b{font-size:15px}.journal time{font-size:12px}
+.journal .stable{font-size:11px;padding:3px 6px}.release-body{padding:0 14px 15px}
+#updates .references{font-size:12px;gap:12px}#updates .row{gap:4px 12px}}
+@media(max-width:380px){nav .identity strong span{display:none}.version-link{gap:6px;padding:5px 8px}}
+@media(prefers-color-scheme:dark){.journal .stable{background:#1c484b;color:var(--mint)}}
 </style>
 </head>
 <body>
 <header><div class="container">
 <nav aria-label="项目链接">
+<div class="identity">
 <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 26 15 4h3l12 22h-7L16 13 9 26z"/><circle cx="16" cy="24" r="3" fill="#fff"/></svg>空链 <span>AIRLINK</span></strong>
-<div><a href="https://github.com/Bin-Go2/AirLink/blob/main/USER_GUIDE.zh-CN.md">使用指南</a><a href="https://github.com/Bin-Go2/AirLink/releases/latest">离线版</a><a href="https://github.com/Bin-Go2/AirLink">GitHub ↗</a></div>
+<a class="version-link" href="#updates"><span>正式版</span><b>v1.2.0</b><span>更新记录 ↓</span></a>
+</div>
+<div class="links"><a href="https://github.com/Bin-Go2/AirLink/blob/main/USER_GUIDE.zh-CN.md">使用指南</a><a href="https://github.com/Bin-Go2/AirLink/releases/latest">离线版</a><a href="https://github.com/Bin-Go2/AirLink">GitHub ↗</a></div>
 </nav>
 <div class="hero">
 <div class="intro">
@@ -80,6 +109,10 @@ footer.container{margin-top:21px;padding:14px 0 20px;border-top:1px solid var(--
 <section><h2>从 467 毫秒的停帧开始</h2><p>进入<a href="measure/Practice/Replay.html">合成停帧示例</a>，练习片会自动载入。播放视频，对照上方持续更新的标尺与下方短暂停住的模拟屏幕，再检查相同时间的两条射频曲线。</p></section>
 <section><h2>测量与验证范围</h2><p>公开资料无法给出 DJI 接收机内部 SINR。真机故障预测准确率尚未验证，请勿据此做飞行安全决策。连接设备采集需在本机运行 <a href="https://github.com/Bin-Go2/AirLink/tree/main/measure">RF8 软件</a>。</p></section>
 </div>
+<section id="updates" aria-labelledby="updates-title" tabindex="-1">
+<div class="row"><h2 id="updates-title">更新记录</h2><div class="references"><a class="build-id" href="https://github.com/Bin-Go2/AirLink/commit/429e4cf41ca56524fe0d934f9119a74dcdee8947">线上构建 <code>429e4cf4</code></a><a href="https://github.com/Bin-Go2/AirLink/releases">全部版本 ↗</a></div></div>
+<div class="journal"><details open><summary><b>v1.2.0</b><span class="stable">最新正式版</span><time datetime="2026-12-27">2026-12-27</time><span class="disclosure" aria-hidden="true"></span></summary><div class="release-body"><ul><li>新增 Start.html，支持双击打开和本机固定路径服务。</li><li>纳入 RF8 1.0 的硬件清单、八路 Pico 固件、双频采集、五点时钟校正、事件复核和条件分离。</li><li>通过 交互试算比较仪表误差、方向差、传递比例失配与单边界。</li><li>添加公共仓库的中英文入口、许可证说明、开发检查与带完整性摘要的发行包。</li></ul><a href="https://github.com/Bin-Go2/AirLink/releases/tag/v1.2.0">查看 v1.2.0 详情与下载 ↗</a></div></details></div>
+</section>
 </main>
 <footer class="container"><span>空链 AirLink　·　独立研究项目</span>
 <div class="references"><a href="measure/docs/Guide.pdf">采集手册</a><a href="measure/BOM.xlsx" download>采购预算</a><a href="measure/docs/Sources.csv" download>资料索引</a><a href="https://github.com/Bin-Go2/AirLink/blob/main/THIRD_PARTY_NOTICES.md">许可与来源</a></div>
