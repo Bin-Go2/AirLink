@@ -2,13 +2,16 @@
 
 import argparse
 import functools
+import json
 import math
 import os
+import re
 import shutil
 import sys
 import tempfile
 import threading
 from contextlib import contextmanager
+from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -174,9 +177,32 @@ def check(site, url):
         browser.close()
 
 
+def export_site(site, output, commit):
+    """Pass exactly the tested files to the next job, with a deterministic receipt."""
+    if not re.fullmatch("[0-9a-f]{40}", commit):
+        raise ValueError("A full source commit SHA is required")
+    allowed = {"index.html", ".nojekyll", *pages.TOOLS, *pages.STATIC}
+    files = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
+    if files != allowed or any(p.is_symlink() for p in site.rglob("*")):
+        raise ValueError("Unexpected Pages artifact contents")
+    receipt = {
+        "commit": commit,
+        "files": {
+            name: sha256((site / name).read_bytes()).hexdigest()
+            for name in sorted(allowed - {".nojekyll"})
+        },
+    }
+    shutil.copytree(site, output)
+    (output / "version.json").write_text(
+        json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live", action="store_true", help=f"Verify {LIVE} after deployment")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true", help=f"Verify {LIVE} after deployment")
+    mode.add_argument("--export", type=Path, help="Save the verified site for deployment")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as root:
         site = Path(root) / "AirLink"
@@ -186,6 +212,8 @@ def main():
         else:
             with serve(site) as url:
                 check(site, url)
+            if args.export:
+                export_site(site, args.export, os.environ["GITHUB_SHA"])
 
 
 if __name__ == "__main__":

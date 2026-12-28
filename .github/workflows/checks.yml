@@ -13,6 +13,8 @@ jobs:
   reproduce:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      site_id: ${{ steps.upload.outputs.artifact-id }}
     env:
       PYTHONUTF8: "1"
       OPENBLAS_NUM_THREADS: "1"
@@ -70,4 +72,110 @@ jobs:
       - name: Check Pages in a project subdirectory, including embedded video playback
         run: |
           export CHROMIUM="$(command -v google-chrome)"
-          python tests/pages_smoke.py
+          python tests/pages_smoke.py --export "$RUNNER_TEMP/site"
+      - name: Save the exact site that passed browser checks
+        id: upload
+        if: >-
+          github.repository == 'Bin-Go2/AirLink' && github.ref == 'refs/heads/main' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: airlink-pages-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/site
+          if-no-files-found: error
+          include-hidden-files: true # .nojekyll, in a dedicated allowlisted directory
+          retention-days: 7
+
+  deploy:
+    name: Publish and verify GitHub Pages
+    needs: reproduce
+    if: >-
+      needs.reproduce.result == 'success' && github.repository == 'Bin-Go2/AirLink' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: airlink-pages-publish
+      queue: max
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - name: Retrieve the tested files from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.reproduce.outputs.site_id }}
+          merge-multiple: true
+          digest-mismatch: error
+          path: ${{ runner.temp }}/site
+      - name: Update the Pages branch and request a build
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/site"
+          api="repos/$GITHUB_REPOSITORY"
+          test -f "$site/.nojekyll"
+          test ! -e "$site/.git"
+          jq -e --arg sha "$GITHUB_SHA" '.commit == $sha' "$site/version.json" >/dev/null
+          (cd "$site" && jq -r '.files | to_entries[] | "\(.value)  \(.key)"' version.json | sha256sum --check --strict -)
+          gh api "$api/pages" | jq -e '
+            .build_type == "legacy" and .source.branch == "gh-pages" and .source.path == "/"
+          ' >/dev/null
+
+          # A fresh worktree omits files removed by this build. Keep history and never force push.
+          git clone -q --depth 1 --branch gh-pages --no-checkout \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/publish"
+          cd "$RUNNER_TEMP/publish"
+          cp -R "$site/." .
+          git add -f --all
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -qm "Deploy AirLink from $GITHUB_SHA"
+          fi
+
+          # Runs may finish out of order. Also protect against re-running an old workflow.
+          head="$(gh api "$api/git/ref/heads/main" --jq .object.sha)"
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "Skipped superseded commit $GITHUB_SHA. Current main is $head." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -c 'credential.https://github.com.helper=!gh auth git-credential' \
+            push origin HEAD:refs/heads/gh-pages
+          # GITHUB_TOKEN pushes by themselves do not trigger a branch-based Pages build.
+          gh api --method POST "$api/pages/builds" --jq .status
+          echo "published=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the public commit and every hosted file
+        if: steps.publish.outputs.published != ''
+        shell: bash
+        env:
+          PAGES_COMMIT: ${{ steps.publish.outputs.published }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/site"
+          url="https://bin-go2.github.io/AirLink/"
+          verify_live_file() {
+            local file="$1" path="$2" attempts="$3" n
+            for ((n=1; n<=attempts; n++)); do
+              if curl -fsS --connect-timeout 8 --max-time 30 \
+                "${url}${path}?rev=$GITHUB_SHA&attempt=$n" -o "$RUNNER_TEMP/live" &&
+                cmp -s "$file" "$RUNNER_TEMP/live"; then
+                echo "Verified $file"
+                return 0
+              fi
+              sleep 6
+            done
+            echo "::error::Published $file does not match the tested artifact for $GITHUB_SHA"
+            return 1
+          }
+          verify_live_file version.json version.json 60
+          verify_live_file index.html "" 5
+          jq -r '.files | keys[]' version.json | while IFS= read -r file; do
+            verify_live_file "$file" "$file" 5
+          done
+          echo "Verified [AirLink]($url) from main $GITHUB_SHA via gh-pages $PAGES_COMMIT." >> "$GITHUB_STEP_SUMMARY"
